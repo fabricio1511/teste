@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <!-- Só o servidor do robô fornece código e dados (gerar_apk.mjs troca o endereço). 'wasm-unsafe-eval': reconhecimento da câmera. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' http://192.168.3.10:3000 'wasm-unsafe-eval'; style-src 'self' http://192.168.3.10:3000 'unsafe-inline'; connect-src http://192.168.3.10:3000; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; worker-src 'self' blob:; font-src 'self' http://192.168.3.10:3000; object-src 'none'; base-uri 'self'">
+  <title>Robertron Motion Control</title>
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <main class="caixa" id="casca">
+    <div class="logo" aria-hidden="true">R</div>
+    <h1>Robertron Motion Control</h1>
+    <p class="sub">Robô Robertron no celular</p>
+    <p id="estado" role="status" aria-live="polite">Procurando o servidor na rede local…</p>
+    <div class="acoes" id="acoes" hidden>
+      <button id="controlar" class="principal">Controlar pelo celular</button>
+      <button id="acompanhar" class="secundario">Só acompanhar</button>
+      <p class="aviso">Controlar exige aprovação no PC do robô. O PC sempre pode pausar e tomar o controle; a parada de emergência é o corte físico.</p>
+    </div>
+    <button id="tentar" hidden>Tentar de novo</button>
+    <p class="nota" id="endereco"></p>
+  </main>
+  <div id="raiz"></div>
+  <script src="config.js"></script>
+  <script src="inicio.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": "V5.24-SEGURANCA-TEMP-2026-11-18",
+  "installed": false,
+  "bytes": 1077440,
+  "sha256": "dec28741b82f596ee3accb3b921bd70607c96e7ca46d37a2ef06316135311b31",
+  "compile": "PASS",
+  "esptool_image_validation": "PASS",
+  "target_slot_pending_recheck": {
+    "name": "app0",
+    "offset": "0x10000",
+    "size": 1310720
+  },
+  "preserve": "V5.23/app1; bootloader; partitions; backups",
+  "hardware_tests": "PENDING",
+  "servo_commands_sent": false
+}

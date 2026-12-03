@@ -1,0 +1,116 @@
+{
+  "mac": "88:57:21:E0:7F:0C",
+  "port": "COM8",
+  "backup": {
+    "bytes": 4194304,
+    "sha256": "f4f723d501c4307c17062367157043bf6ca57ed1b33d293c73742b0b65f84c3c",
+    "device_digest_verified": true
+  },
+  "partitions": [
+    {
+      "type": 1,
+      "subtype": 2,
+      "name": "nvs",
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "type": 1,
+      "subtype": 0,
+      "name": "otadata",
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "type": 0,
+      "subtype": 16,
+      "name": "app0",
+      "offset": 65536,
+      "size": 1310720
+    },
+    {
+      "type": 0,
+      "subtype": 17,
+      "name": "app1",
+      "offset": 1376256,
+      "size": 1310720
+    },
+    {
+      "type": 1,
+      "subtype": 130,
+      "name": "spiffs",
+      "offset": 2686976,
+      "size": 1441792
+    },
+    {
+      "type": 1,
+      "subtype": 3,
+      "name": "coredump",
+      "offset": 4128768,
+      "size": 65536
+    }
+  ],
+  "otadata": [
+    {
+      "offset": "0xe000",
+      "seq": 1,
+      "state": 4294967295,
+      "crc_ok": true
+    },
+    {
+      "offset": "0xf000",
+      "seq": 0,
+      "state": 4294967295,
+      "crc_ok": true
+    }
+  ],
+  "expected_left_v6_serial_marker_in_flash": false,
+  "motor_commands_sent": false,
+  "source_document": "MD historico, ESP-02/ESP-03",
+  "historical_document_sha256": "8f4aefe1126e304d1376adf1668ad95a1aed1b9e44ef52d1debc75fcbb6eec88",
+  "installed_serial_identification": "BRACO ESQUERDO V5; manual serial; no Wi-Fi/OTA ready message during12s boot capture",
+  "ota_of_installed_app": "NOT_CONFIRMED; user assumption differs from observed boot",
+  "flash_bytes_detected": 4194304,
+  "hardware_migration_reported": {
+    "biceps_pca": 9,
+    "rotacao_pca": 8,
+    "old_gpio18_19_disconnected": true,
+    "oe_extra_connection": false
+  },
+  "power_condition": "user confirmed external supplies/PCA whole/servos OFF, left ESP32 USB ONLY",
+  "regression_tests": 264,
+  "arduino_compile": true,
+  "server_pid": 3144,
+  "http": {
+    "/health": {
+      "status": 200,
+      "bytes": 349
+    },
+    "/painel": {
+      "status": 200,
+      "bytes": 29715
+    },
+    "/painel/assets/bracos.js": {
+      "status": 200,
+      "bytes": 6751
+    },
+    "/painel/api/v1/arms/e/status": {
+      "status": 200,
+      "bytes": 1716,
+      "axes": 8,
+      "can_control": false,
+      "state": "not_configured",
+      "right_pending": false
+    },
+    "/painel/api/v1/arms/d/status": {
+      "status": 200,
+      "bytes": 1707,
+      "axes": 8,
+      "can_control": false,
+      "state": "not_checked",
+      "right_pending": true
+    }
+  },
+  "firmware_upload_executed": false,
+  "controls_gate_enabled": false
+}

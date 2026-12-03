@@ -1,0 +1,16 @@
+{
+  "appId": "br.senai.headtech.robertron.acompanhamento",
+  "appName": "Robertron Motion Control",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "allowNavigation": [
+      "192.168.3.10"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

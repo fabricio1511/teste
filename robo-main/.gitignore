@@ -1,0 +1,22 @@
+
+# Configuracao privada, backups e artefatos locais do Robertao
+.env
+backups_locais/
+logs_locais/
+__pycache__/
+**/build/
+tts_pc_cache/
+falas/
+teste_*.wav
+yolo11n.pt
+vozes/*.onnx
+
+cabeca_tracking_local.json
+dados_locais/
+
+# Credenciais e resultados de compilacao
+**/config_local.h
+firmware/**/artefatos_locais/
+*.elf
+*.bin
+*.map

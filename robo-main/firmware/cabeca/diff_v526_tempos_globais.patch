@@ -1,0 +1,34 @@
+--- firmware/cabeca/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18.ino
++++ firmware/cabeca/ROBERTAO_CABECA_V5_26_TEMPOS_GLOBAIS_2026_11_19/ROBERTAO_CABECA_V5_26_TEMPOS_GLOBAIS_2026_11_19.ino
+@@ -2 +2 @@
+-  ROBERTAO V5.25-FLUXO-SIMPLES-2026-11-18
++  ROBERTAO V5.26-TEMPOS-GLOBAIS-2026-11-19
+--- firmware/cabeca/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18/seguranca_temporaria.h
++++ firmware/cabeca/ROBERTAO_CABECA_V5_26_TEMPOS_GLOBAIS_2026_11_19/seguranca_temporaria.h
+@@ -2 +2 @@
+-bool segExcecao=false,segContato=true,segWifi=true,segPrazo=true;
++bool segSemPrazo=false,segExcecao=false,segContato=true,segWifi=true,segPrazo=true;
+@@ -7,2 +7,2 @@
+-void restaurarSeguranca(){segExcecao=false;segContato=true;segWifi=true;segPrazo=true;segDuracao=0;}
+-void atualizarSeguranca(uint32_t agora){if(segExcecao && segExpirou(agora,segInicio,segDuracao))restaurarSeguranca();}
++void restaurarSeguranca(){segSemPrazo=false;segExcecao=false;segContato=true;segWifi=true;segPrazo=true;segDuracao=0;}
++void atualizarSeguranca(uint32_t agora){if(segExcecao && !segSemPrazo && segExpirou(agora,segInicio,segDuracao))restaurarSeguranca();}
+@@ -11 +11 @@
+- json+=String(",\"seguranca\":{\"api\":1,\"excecao_ativa\":")+(segExcecao?"true":"false")+",\"contato\":"+(segContato?"true":"false")+",\"wifi\":"+(segWifi?"true":"false")+",\"prazo\":"+(segPrazo?"true":"false")+",\"restante_ms\":"+(segExcecao?segDuracao-uint32_t(agora-segInicio):0)+",\"limites_sempre_ativos\":true,\"parada_manual_sempre_ativa\":true}";
++ json+=String(",\"seguranca\":{\"api\":2,\"excecao_ativa\":")+(segExcecao?"true":"false")+",\"contato\":"+(segContato?"true":"false")+",\"wifi\":"+(segWifi?"true":"false")+",\"prazo\":"+(segPrazo?"true":"false")+",\"restante_ms\":"+(segExcecao&&!segSemPrazo?segDuracao-uint32_t(agora-segInicio):0)+",\"sem_prazo\":"+(segSemPrazo?"true":"false")+",\"limites_sempre_ativos\":true,\"parada_manual_sempre_ativa\":true}";
+--- firmware/cabeca/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18/tracking_olhos.h
++++ firmware/cabeca/ROBERTAO_CABECA_V5_26_TEMPOS_GLOBAIS_2026_11_19/tracking_olhos.h
+@@ -5 +5 @@
+-constexpr const char* TRACKING_FIRMWARE = "V5.25-FLUXO-SIMPLES-2026-11-18";
++constexpr const char* TRACKING_FIRMWARE = "V5.26-TEMPOS-GLOBAIS-2026-11-19";
+--- firmware/cabeca/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18/unificado.h
++++ firmware/cabeca/ROBERTAO_CABECA_V5_26_TEMPOS_GLOBAIS_2026_11_19/unificado.h
+@@ -48 +48 @@
+-  json+=String(",\"unificado\":{\"api\":5,\"cancelamento_pwm_api\":1,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
++  json+=String(",\"unificado\":{\"api\":6,\"cancelamento_pwm_api\":1,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
+@@ -101 +101 @@
+-    if((c!="0"&&c!="1") || (w!="0"&&w!="1") || (p!="0"&&p!="1") || !trackingInteiro(servidorControle.arg("excecao_s"),dur) || !(dur==0||dur==15||dur==30||dur==60)){
++    if((c!="0"&&c!="1") || (w!="0"&&w!="1") || (p!="0"&&p!="1") || !trackingInteiro(servidorControle.arg("excecao_s"),dur) || !(dur==0||dur==15||dur==30||dur==60||dur==UINT32_MAX)){
+@@ -106 +106 @@
+-    if(dur && (c=="0"||w=="0"||p=="0")){segContato=c=="1";segWifi=w=="1";segPrazo=p=="1";segInicio=millis();segDuracao=dur*1000;segExcecao=true;}
++    if(dur && (c=="0"||w=="0"||p=="0")){segContato=c=="1";segWifi=w=="1";segPrazo=p=="1";segInicio=millis();segSemPrazo=dur==UINT32_MAX;segDuracao=segSemPrazo?0:dur*1000;segExcecao=true;}

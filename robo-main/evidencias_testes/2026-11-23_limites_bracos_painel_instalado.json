@@ -1,0 +1,42 @@
+{
+  "status": "BRACOS_INSTALADOS_TRONCO_ADIADO",
+  "panel": {
+    "e": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V7.3-LIMITES-ESQUERDO-2026-11-23",
+      "mac": "88:57:21:E0:7F:0C",
+      "slot": "app0",
+      "ota_estado": 2,
+      "limites_configuraveis_api": 1,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    },
+    "d": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V6.2-LIMITES-DIREITO-2026-11-23",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app1",
+      "ota_estado": 2,
+      "limites_configuraveis_api": 1,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    }
+  },
+  "calibration_unchanged_since_preparation": true,
+  "calibration_revision": 15,
+  "limits_saved_by_agent": false,
+  "motor_commands_sent": false,
+  "trunk_deferred_by_user": true,
+  "trunk_upload_attempted": false,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1"
+}

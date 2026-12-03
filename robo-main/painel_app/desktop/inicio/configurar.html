@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+  <title>Robertron Motion Control · Configurar servidor</title>
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <main class="caixa">
+    <div class="logo" aria-hidden="true">R</div>
+    <h1>Robertron Motion Control</h1>
+    <p class="sub">Controle de movimentos do robô Robertron</p>
+    <form id="form">
+      <label for="endereco">Endereço do servidor do robô (IP e porta)</label>
+      <input id="endereco" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.3.10:3000" required>
+      <p class="dica">Use o IP deste PC na rede do robô, com a porta 3000. Os comandos só são aceitos a partir do PC do servidor.</p>
+      <div class="linha">
+        <button type="button" id="testar">Testar conexão</button>
+        <button type="submit" id="salvar" class="primario" disabled>Salvar e abrir</button>
+      </div>
+      <p id="estado" role="status" aria-live="polite"></p>
+    </form>
+    <p class="nota">Testar só lê o estado do servidor. Nada é enviado ao robô.</p>
+  </main>
+  <script src="configurar.js"></script>
+</body>
+</html>

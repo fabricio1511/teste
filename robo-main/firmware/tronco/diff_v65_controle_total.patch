@@ -1,0 +1,28 @@
+--- firmware/tronco/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19/bancada_tronco.h
++++ firmware/tronco/ROBERTAO_TRONCO_V6_5_CONTROLE_TOTAL_2026_11_19/bancada_tronco.h
+@@ -7 +7 @@
+-constexpr char TRONCO_FIRMWARE[]="V6.4-PADRAO-TRONCO-2026-11-19";
++constexpr char TRONCO_FIRMWARE[]="V6.5-CONTROLE-TOTAL-2026-11-19";
+@@ -69 +69 @@
+- if(!numeroBancada(http.arg("velocidade"),speed)||speed<1||speed>180){erroBancada(422,"velocidade_invalida");return;}
++ if(!numeroBancada(http.arg("velocidade"),speed)||speed>180){erroBancada(422,"velocidade_invalida");return;}
+@@ -99 +99 @@
+- for(int i=0;i<6;++i){Eixo &e=eixos[i];uint64_t credit=uint64_t(uint32_t(agora-normalLast[i]))*bancVelocidade+normalResto[i];normalLast[i]=agora;normalResto[i]=credit%1000;int step=min(int(credit/1000),abs(e.destino-e.atual));if(step){int v=e.atual+(e.destino>e.atual?step:-step);if(!dentroBancada(i,v)||!escreverAngulo(e,v)){travarPorFalhaPCA();return;}e.atual=v;}yield();}
++ for(int i=0;i<6;++i){Eixo &e=eixos[i];uint64_t credit=uint64_t(uint32_t(agora-normalLast[i]))*bancVelocidade+normalResto[i];normalLast[i]=agora;normalResto[i]=credit%1000;int step=bancVelocidade==0?abs(e.destino-e.atual):min(int(credit/1000),abs(e.destino-e.atual));if(step){int v=e.atual+(e.destino>e.atual?step:-step);if(!dentroBancada(i,v)||!escreverAngulo(e,v)){travarPorFalhaPCA();return;}e.atual=v;}yield();}
+@@ -102 +102 @@
+- s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":3,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":false,\"modo_padrao\":true";
++ s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":4,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":false,\"modo_padrao\":true";
+--- firmware/tronco/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19.ino
++++ firmware/tronco/ROBERTAO_TRONCO_V6_5_CONTROLE_TOTAL_2026_11_19/ROBERTAO_TRONCO_V6_5_CONTROLE_TOTAL_2026_11_19.ino
+@@ -11 +11 @@
+-// ROBERTAO TRONCO V6.4 PADRAO - derivado do V6.1 recebido em18/11/2026.
++// ROBERTAO TRONCO V6.5 CONTROLE TOTAL - derivado do V6.1 recebido em18/11/2026.
+@@ -18 +18 @@
+-// Faixas reais com calibracao no Python; velocidade1-180. Tempos ativos por padrao, suspensao autenticada.
++// Faixas reais com calibracao no Python; velocidade0-180. Tempos ativos por padrao, suspensao autenticada.
+@@ -606 +606 @@
+-  Serial.println("TRONCO V6.4 PADRAO: seis eixos, limites reais, velocidade1-180, watchdog1s por padrao");
++  Serial.println("TRONCO V6.5 CONTROLE TOTAL: seis eixos, limites reais, velocidade0-180, watchdog1s por padrao");
+@@ -671 +671 @@
+-  Serial.println("PRONTO: manutencao sem I2C/PWM. Habilitacao individual somente pelo painel.");
++  Serial.println("PRONTO: manutencao sem I2C/PWM. Habilitacao conjunta dos seis canais pelo painel.");

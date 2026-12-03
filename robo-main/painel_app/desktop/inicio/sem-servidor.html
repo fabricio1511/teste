@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>Robertron Motion Control · Servidor sem resposta</title>
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <main class="caixa">
+    <div class="logo" aria-hidden="true">R</div>
+    <h1>Servidor sem resposta</h1>
+    <p id="detalhe" class="erro" role="alert"></p>
+    <p class="dica">Confira se o servidor do robô está ligado neste PC. Sem o servidor, nenhum comando chega ao robô; as placas pausam sozinhas sem contato.</p>
+    <div class="linha">
+      <button id="tentar" class="primario">Tentar de novo</button>
+      <button id="configurar">Configurar servidor</button>
+    </div>
+  </main>
+  <script src="sem-servidor.js"></script>
+</body>
+</html>

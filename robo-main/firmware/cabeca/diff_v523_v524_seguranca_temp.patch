@@ -1,0 +1,121 @@
+--- V5.23/manutencao.h
++++ V5.24/manutencao.h
+@@ -13,6 +13,7 @@
+ }
+ 
+ void entrarManutencao(const char* motivo) {
++  restaurarSeguranca();
+   if (atuadoresHabilitados) {
+     desabilitarPwmCabeca();
+     return;
+--- V5.23/ROBERTAO_CABECA_V5_23_MANUTENCAO25_2026_11_18.ino
++++ V5.24/ROBERTAO_CABECA_V5_24_SEGURANCA_TEMP_2026_11_18.ino
+@@ -1,5 +1,5 @@
+ /*
+-  ROBERTAO V5.22-FILA-TEMPORARIA-2026-11-17
++  ROBERTAO V5.24-SEGURANCA-TEMP-2026-11-18
+   Testa direita: GPIO25, referencia119..137/neutro137 preservada.
+   PCA CH9: reservado ao pescoco vertical, sem calibracao, SEM MOVIMENTO.
+   Mandibula: PCA CH13,115 fechada/125 centro/160 aberta.
+@@ -291,6 +291,7 @@
+ bool unificadoAtivo=false,unificadoPausado=false;
+ bool pausarUnificado(const char* motivo);
+ void cancelarFilaTemporaria();
++void restaurarSeguranca();
+ void pararOutrosUnificados();
+ void statusUnificado(String &json);
+ bool mandibulaProtecaoAtiva=false,mandibulaLiberacaoConferida=false;
+--- V5.23/seguranca_temporaria.h
++++ V5.24/seguranca_temporaria.h
+@@ -0,0 +1,12 @@
++#pragma once
++bool segExcecao=false,segContato=true,segWifi=true,segPrazo=true;
++uint32_t segInicio=0,segDuracao=0;
++constexpr bool segExpirou(uint32_t agora,uint32_t inicio,uint32_t duracao){return uint32_t(agora-inicio)>=duracao;}
++static_assert(!segExpirou(29999,0,30000) && segExpirou(30000,0,30000),"Expiracao local independente do PC");
++static_assert(segExpirou(10,UINT32_MAX-9,20),"Wrap do relogio");
++void restaurarSeguranca(){segExcecao=false;segContato=true;segWifi=true;segPrazo=true;segDuracao=0;}
++void atualizarSeguranca(uint32_t agora){if(segExcecao && segExpirou(agora,segInicio,segDuracao))restaurarSeguranca();}
++void statusSeguranca(String &json){
++ const uint32_t agora=millis();atualizarSeguranca(agora);
++ json+=String(",\"seguranca\":{\"api\":1,\"excecao_ativa\":")+(segExcecao?"true":"false")+",\"contato\":"+(segContato?"true":"false")+",\"wifi\":"+(segWifi?"true":"false")+",\"prazo\":"+(segPrazo?"true":"false")+",\"restante_ms\":"+(segExcecao?segDuracao-uint32_t(agora-segInicio):0)+",\"limites_sempre_ativos\":true,\"parada_manual_sempre_ativa\":true}";
++}
+--- V5.23/servos_pwm.h
++++ V5.24/servos_pwm.h
+@@ -1,4 +1,5 @@
+ #pragma once
++#include "seguranca_temporaria.h"
+ 
+ // FULL-OFF: datasheet NXP PCA9685, secoes 7.3.3/7.3.5.
+ // ALL_LED_OFF_H e somente escrita; conferir LEDn_OFF_H de cada canal.
+@@ -55,11 +56,14 @@
+ }
+ 
+ void cuidarSessaoPwm(uint32_t agora) {
++  atualizarSeguranca(agora);
+   if(mandibulaProtecaoAtiva || unificadoPausado)return;
+-  if (atuadoresHabilitados && (WiFi.status() != WL_CONNECTED ||
+-                             prazoPwmExpirado(agora, pwmInicioSessao, pwmDuracaoSessaoMs))) {
+-    registrarEventoBancada(WiFi.status() != WL_CONNECTED ? "perda_wifi" : "prazo_sessao");
+-    if(!iniciarProtecaoMandibula(WiFi.status()!=WL_CONNECTED?"perda_wifi":"prazo_sessao"))desabilitarPwmCabeca();
++  const bool falhaWifi=segWifi && WiFi.status()!=WL_CONNECTED;
++  const bool prazo=segPrazo && prazoPwmExpirado(agora,pwmInicioSessao,pwmDuracaoSessaoMs);
++  if(atuadoresHabilitados && (falhaWifi || prazo)){
++    const char* motivo=falhaWifi?"perda_wifi":"prazo_sessao";
++    registrarEventoBancada(motivo);
++    if(!iniciarProtecaoMandibula(motivo))desabilitarPwmCabeca();
+   }
+ }
+ 
+--- V5.23/tracking_olhos.h
++++ V5.24/tracking_olhos.h
+@@ -2,7 +2,7 @@
+ #include "tracking_incremental.h"
+ 
+ // Somente os dois horizontais. Centros/extremos/limites vem do codigo V5.6.
+-constexpr const char* TRACKING_FIRMWARE = "V5.23-MANUTENCAO25-2026-11-18";
++constexpr const char* TRACKING_FIRMWARE = "V5.24-SEGURANCA-TEMP-2026-11-18";
+ constexpr uint32_t TRACKING_WATCHDOG_MS = 1200;
+ constexpr uint32_t TRACKING_SESSAO_MAX_MS = 30000;
+ constexpr uint32_t TRACKING_PASSO_MS = 100;
+--- V5.23/unificado.h
++++ V5.24/unificado.h
+@@ -45,16 +45,18 @@
+ }
+ void pararOutrosUnificados(){pausarUnificado("parada");}
+ void statusUnificado(String &json){
+-  json+=String(",\"unificado\":{\"api\":3,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
++  json+=String(",\"unificado\":{\"api\":4,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
+   for(int i=0;i<17;++i){if(i)json+=",";json+=String("\"")+uniNome(i)+"\":"+uniAtual(i);}
+   json+="},\"alvos\":{";
+   for(int i=0;i<17;++i){if(i)json+=",";json+=String("\"")+uniNome(i)+"\":"+uniAlvo(i);}
+   json+=String("},\"fila_temporaria_api\":1,\"proxima_pose_pendente\":")+(uniRetornoPendente?"true":"false")+",\"max_escritas_ciclo\":"+UNI_MAX_ESCRITAS_CICLO+",\"escritas_ultimo_ciclo\":"+uniEscritasUltimoCiclo+",\"ciclo_max_us\":"+uniCicloMaxUs+",\"i2c_timeout_ms\":10,\"rssi_dbm\":"+WiFi.RSSI()+",\"mapa\":";
+   json+="{\"testa_d\":{\"gpio\":25,\"canal_pca\":-1},\"pescoco_v\":{\"gpio\":-1,\"canal_pca\":9,\"calibrado\":false,\"habilitado\":false}}}";
++  statusSeguranca(json);
+ }
+ void cuidarUnificado(uint32_t agora){
+   if(!unificadoAtivo)return;
+-  if(uint32_t(agora-uniContato)>=1000){iniciarProtecaoMandibula("perda_contato_unificado");return;}
++  atualizarSeguranca(agora);
++  if(segContato && uint32_t(agora-uniContato)>=1000){iniciarProtecaoMandibula("perda_contato_unificado");return;}
+   const uint32_t inicio=micros();uniEscritasUltimoCiclo=0;
+   for(int visitados=0;visitados<17;++visitados){
+     const int i=uniCursor;uniCursor=(uniCursor+1)%17;
+@@ -92,6 +94,17 @@
+      !trackingInteiro(servidorControle.arg("comando_id"),seq)||seq<=pwmUltimoComando||
+      !trackingInteiro(servidorControle.arg("sessao_pwm"),sessao)||sessao!=pwmSessao||otaEmAndamento){
+     servidorControle.send(409,"application/json","{\"erro\":\"sessao_invalida\"}");return;
++  }
++  if(acao=="seguranca"){
++    uint32_t dur=0;
++    const String c=servidorControle.arg("seg_contato"),w=servidorControle.arg("seg_wifi"),p=servidorControle.arg("seg_prazo");
++    if((c!="0"&&c!="1") || (w!="0"&&w!="1") || (p!="0"&&p!="1") || !trackingInteiro(servidorControle.arg("excecao_s"),dur) || !(dur==0||dur==15||dur==30||dur==60)){
++      servidorControle.send(409,"application/json","{\"erro\":\"excecao_invalida\"}");return;
++    }
++    pwmUltimoComando=seq;
++    restaurarSeguranca();
++    if(dur && (c=="0"||w=="0"||p=="0")){segContato=c=="1";segWifi=w=="1";segPrazo=p=="1";segInicio=millis();segDuracao=dur*1000;segExcecao=true;}
++    responderServosPwmStatus();return;
+   }
+   if(acao=="parar"){
+     pwmUltimoComando=seq;if(!iniciarProtecaoMandibula("parada_manual"))desabilitarPwmCabeca();responderServosPwmStatus();return;

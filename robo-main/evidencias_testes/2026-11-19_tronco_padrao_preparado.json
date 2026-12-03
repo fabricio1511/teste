@@ -1,0 +1,69 @@
+{
+  "server_pid": 17024,
+  "tests": 238,
+  "hardware_upload": false,
+  "physical_commands_sent": false,
+  "http": {
+    "/health": {
+      "status": 200,
+      "bytes": 348
+    },
+    "/painel": {
+      "status": 200,
+      "bytes": 28497
+    },
+    "/painel/assets/tronco.js": {
+      "status": 200,
+      "bytes": 11858
+    },
+    "/painel/api/v1/trunk/status": {
+      "status": 200,
+      "bytes": 1513,
+      "state": "unavailable",
+      "standard_mode": false,
+      "axes": 6
+    },
+    "/painel/api/v1/control/catalog": {
+      "status": 200,
+      "bytes": 2587,
+      "trunk": {
+        "estomago.lateral_d": {
+          "min": 120,
+          "max": 180,
+          "rest": 180,
+          "initial": 180
+        },
+        "estomago.lateral_e": {
+          "min": 120,
+          "max": 180,
+          "rest": 180,
+          "initial": 180
+        },
+        "estomago.tronco": {
+          "min": 105,
+          "max": 150,
+          "rest": 129,
+          "initial": 129
+        },
+        "estomago.frente_d": {
+          "min": 90,
+          "max": 180,
+          "rest": 180,
+          "initial": 180
+        },
+        "estomago.frente_e": {
+          "min": 90,
+          "max": 180,
+          "rest": 180,
+          "initial": 180
+        },
+        "estomago.rotacao": {
+          "min": 0,
+          "max": 180,
+          "rest": 95,
+          "initial": 95
+        }
+      }
+    }
+  }
+}

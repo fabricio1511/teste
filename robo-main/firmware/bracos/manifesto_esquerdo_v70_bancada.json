@@ -1,0 +1,65 @@
+{
+  "version": "V7.0-BANCADA-PCA-ESQUERDO-2026-11-19",
+  "status": "INSTALADO_USB_VERIFICADO_SEM_MOVIMENTOS",
+  "target": {
+    "mac": "88:57:21:E0:7F:0C",
+    "port": "COM8",
+    "current_identified": "BRACO ESQUERDO V5 serial, OTA not confirmed",
+    "planned_method": "USB specifically authorized and completed",
+    "planned_app": "app1/0x150000",
+    "slot_bytes": 1310720,
+    "planned_selector": "F000/4096bytes/seq2/stateVALID written and verified"
+  },
+  "app_bytes": 1018336,
+  "app_sha256": "4be5db83953e9f155c5eb16f8fc7aa9d033647860134d35906d14deb2de44e49",
+  "compile": "PASS ArduinoESP32 core3.3.12",
+  "regression_tests": 264,
+  "baseline_tests": 246,
+  "backup": {
+    "bytes": 4194304,
+    "sha256": "f4f723d501c4307c17062367157043bf6ca57ed1b33d293c73742b0b65f84c3c",
+    "device_digest_verified": true,
+    "path": "artefatos_locais/backups_flash/braco_e_885721e07f0c_antes_v70_4MB.bin"
+  },
+  "motor_commands_sent": false,
+  "boot": "maintenance, no PCA/I2C/servo PWM, oldGPIO18/19 inputs",
+  "limits": "original MD angles, one axis per session,0direct/1-180deg/s; no amplitude selector",
+  "physical_test": "PENDING",
+  "preserve": [
+    "V5/app0",
+    "activeE000",
+    "bootloader",
+    "partitions",
+    "NVS",
+    "SPIFFS",
+    "full backup"
+  ],
+  "rollback_note": "old app uses GPIO18/19; review/restore wiring before powering servos on rollback",
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "decbd049f85499d38e9068fca4541cf8048c53fc454dc52e3bd24c5adc97f1be",
+    "ROBERTAO_BRACO_ESQUERDO_V7_0_PCA_BANCADA_2026_11_19.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "compile_report_bytes": 1018187,
+  "installation": {
+    "date": "2026-11-19",
+    "ip": "192.168.3.112",
+    "app": "app1/0x150000",
+    "runtime_ota_state": 2,
+    "app_digest_verified": true,
+    "selector_digest_verified": true,
+    "V5_app0_full_slot_digest_verified_before_and_after": true,
+    "old_E000_digest_verified": true,
+    "maintenance_boot_verified": true,
+    "http_contract_verified": true,
+    "panel_ready": true,
+    "manual_gate_enabled_with_specific_approval": true,
+    "right_controls_blocked": true,
+    "session": 0,
+    "command_id": 0,
+    "actuators_enabled": false,
+    "motor_commands_sent": false,
+    "real_safety_flags_changed": false,
+    "physical_test": "NOT_EXECUTED_BY_AGENT"
+  }
+}

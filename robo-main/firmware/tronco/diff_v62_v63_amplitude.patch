@@ -1,0 +1,55 @@
+--- V6.2/bancada_tronco.h
++++ V6.3/bancada_tronco.h
+@@ -7,6 +7,9 @@
+-constexpr char TRONCO_FIRMWARE[]="V6.2-BANCADA-TRONCO-2026-11-18";
+-constexpr int BANC_MIN[6]={178,178,178,178,127,93};
+-constexpr int BANC_MAX[6]={180,180,180,180,131,97};
+-constexpr bool dentroBancada(int id,int angulo){return id>=0&&id<6&&angulo>=BANC_MIN[id]&&angulo<=BANC_MAX[id];}
+-static_assert(dentroBancada(0,178)&&!dentroBancada(0,177)&&!dentroBancada(0,181),"Ombro limitado");
+-static_assert(dentroBancada(4,129)&&!dentroBancada(4,132)&&dentroBancada(5,95)&&!dentroBancada(5,98),"Tronco limitado");
++constexpr char TRONCO_FIRMWARE[]="V6.3-AMPLITUDE-TRONCO-2026-11-18";
++constexpr int janelaMin(int low,int center,int amp){return center-amp<low?low:center-amp;}
++constexpr int janelaMax(int high,int center,int amp){return center+amp>high?high:center+amp;}
++static_assert(janelaMin(120,180,60)==120&&janelaMax(180,180,60)==180,"Ombro dentro da calibracao");
++static_assert(janelaMin(105,129,24)==105&&janelaMax(150,129,24)==150,"Inclinacao assimetrica");
++static_assert(janelaMin(0,95,95)==0&&janelaMax(180,95,95)==180,"Rotacao respeita limites completos");
++int BANC_MIN[6]={178,178,178,178,127,93},BANC_MAX[6]={180,180,180,180,131,97};
++uint32_t BANC_AMPLITUDE[6]={2,2,2,2,2,2};
++bool dentroBancada(int id,int angulo){return id>=0&&id<6&&angulo>=BANC_MIN[id]&&angulo<=BANC_MAX[id]&&angulo>=eixos[id].minimo&&angulo<=eixos[id].maximo;}
+@@ -55 +58 @@
+- uint32_t boot,seq,sessao,id=0,angle=0,speed=1,dur=60;
++ uint32_t boot,seq,sessao,id=0,angle=0,speed=1,dur=60,amp=2;
+@@ -63,0 +67 @@
++ if(acao!="habilitar"&&http.hasArg("amplitude_graus")){erroBancada(422,"amplitude_somente_na_liberacao");return;}
+@@ -66,0 +71,3 @@
++  const Eixo &cal=eixos[id];const uint32_t maxAmp=max(cal.neutro-cal.minimo,cal.maximo-cal.neutro);
++  if((http.hasArg("amplitude_graus")&&!numeroBancada(http.arg("amplitude_graus"),amp))||amp<1||amp>maxAmp){erroBancada(422,"amplitude_fora_dos_limites_calibrados");return;}
++  const int novoMin=janelaMin(cal.minimo,cal.neutro,amp),novoMax=janelaMax(cal.maximo,cal.neutro,amp);
+@@ -69 +76,3 @@
+-   if(!bancPausada||bancEixo!=int(id)||!dentroBancada(id,eixos[id].atual)){erroBancada(409,"encerre_antes_de_trocar_eixo");return;}
++   if(!bancPausada||bancEixo!=int(id)||eixos[id].atual<novoMin||eixos[id].atual>novoMax){erroBancada(409,"encerre_antes_de_trocar_eixo");return;}
++   if(!verificarPCAParaComando()){erroBancada(503,"falha_pca");return;}
++   BANC_MIN[id]=novoMin;BANC_MAX[id]=novoMax;BANC_AMPLITUDE[id]=amp;
+@@ -73 +82 @@
+-   bancEixo=int(id);
++   bancEixo=int(id);BANC_MIN[id]=novoMin;BANC_MAX[id]=novoMax;BANC_AMPLITUDE[id]=amp;
+@@ -101 +110 @@
+- s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":1,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":true";
++ s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":2,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":true";
+--- V6.2/ROBERTAO_TRONCO_V6_2_BANCADA_2026_11_18.ino
++++ V6.3/ROBERTAO_TRONCO_V6_3_AMPLITUDE_2026_11_18.ino
+@@ -11 +11 @@
+-// ROBERTAO TRONCO V6.2 BANCADA - derivado do V6.1 recebido em18/11/2026.
++// ROBERTAO TRONCO V6.3 BANCADA - derivado do V6.1 recebido em18/11/2026.
+@@ -18 +18 @@
+-// Pequena faixa neutro +/-2 (recortada), velocidade1-5, watchdog local1s.
++// Amplitude selecionavel no neutro (padrao2), sempre dentro da calibracao; velocidade1-5, watchdog1s.
+@@ -430 +430 @@
+-  s += "{\"versao\":\"V6.2\",\"hostname\":\"robertao-tronco\"";
++  s += "{\"versao\":\"V6.3\",\"hostname\":\"robertao-tronco\"";
+@@ -450 +450 @@
+-    s += ",\"teste_min\":"+String(BANC_MIN[i])+",\"teste_max\":"+String(BANC_MAX[i]);
++    s += ",\"amplitude\":"+String(BANC_AMPLITUDE[i])+",\"teste_min\":"+String(BANC_MIN[i])+",\"teste_max\":"+String(BANC_MAX[i]);
+@@ -606 +606 @@
+-  Serial.println("TRONCO V6.2 BANCADA: um eixo, neutro +/-2, velocidade1-5, watchdog1s");
++  Serial.println("TRONCO V6.3 BANCADA: um eixo, amplitude ajustavel, velocidade1-5, watchdog1s");

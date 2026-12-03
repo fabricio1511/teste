@@ -1,0 +1,45 @@
+{
+  "status": "INSTALADO_OTA_AMBOS_VERIFICADOS",
+  "panel": {
+    "e": {
+      "can_control": true,
+      "standard_mode": true,
+      "one_axis_only": false,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V7.2-PADRAO-ESQUERDO-2026-11-19",
+      "mac": "88:57:21:E0:7F:0C",
+      "slot": "app1",
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    },
+    "d": {
+      "can_control": true,
+      "standard_mode": true,
+      "one_axis_only": false,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V6.1-PADRAO-DIREITO-2026-11-19",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    }
+  },
+  "calibration_unchanged": true,
+  "calibration_revision": 15,
+  "right_biceps_saved": {
+    "min": 25,
+    "max": 105,
+    "rest": 105,
+    "initial": 105
+  },
+  "motor_commands_sent": false,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1"
+}

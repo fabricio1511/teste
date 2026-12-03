@@ -1,0 +1,25 @@
+{
+  "firmware": "V5.25-FLUXO-SIMPLES-2026-11-18",
+  "bytes": 1077728,
+  "sha256": "a4ac8f312aa6ca861e50e78fa307349284530f8e3530456fdcfa6fa90f1f000b",
+  "installed": true,
+  "compile": "PASS",
+  "image_info": "PASS",
+  "target_pending_recheck": "app0/0x10000/1310720",
+  "preserve": "V5.23/app1; bootloader; partitions; backups",
+  "physical_test": "PENDING",
+  "motor_commands_sent_by_agent": false,
+  "installation": {
+    "method": "OTA explicitly authorized",
+    "return_code": 0,
+    "slot": "app0",
+    "offset": "0x10000",
+    "ota_state": "VALID",
+    "maintenance": true,
+    "actuators_enabled": false,
+    "pca_initialized": false,
+    "postflight_samples": 3,
+    "pwm_cancel_capability_recognized": true,
+    "physical_test": "NOT_EXECUTED"
+  }
+}

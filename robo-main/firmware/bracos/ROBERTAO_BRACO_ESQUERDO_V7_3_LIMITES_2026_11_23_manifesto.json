@@ -1,0 +1,53 @@
+{
+  "version": "V7.3-LIMITES-ESQUERDO-2026-11-23",
+  "status": "INSTALADO_OTA_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "88:57:21:E0:7F:0C",
+  "last_known_ip": "192.168.3.112",
+  "planned_slot": "app0/0x10000",
+  "slot_bytes": 1310720,
+  "rollback": "V7.2/app1",
+  "ota_port": 3232,
+  "app_path": "firmware\\bracos\\artefatos_locais\\esquerdo_v73_limites\\ROBERTAO_BRACO_ESQUERDO_V7_3_LIMITES_2026_11_23.ino.bin",
+  "app_bytes": 1019136,
+  "app_sha256": "f3c04cbb1d0be7cdf24fbed8ab827b85495c6c56adf6f6a925e086f9644075a3",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 294,
+  "recheck_required": true,
+  "motor_commands_sent": false,
+  "original_defaults_preserved": true,
+  "boot": "maintenance without PCA/PWM; trunk OE blocked",
+  "configurable_limits_api": 1,
+  "command_space": [
+    0,
+    180
+  ],
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "60ddbc3117a174d1243f039b87d388c4d224d8538b5527426841d5048df8952b",
+    "ROBERTAO_BRACO_ESQUERDO_V7_3_LIMITES_2026_11_23.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "installation": {
+    "source_commit": "5db653a",
+    "sdk_state": 2,
+    "slot": "app0",
+    "offset": 65536,
+    "panel": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V7.3-LIMITES-ESQUERDO-2026-11-23",
+      "mac": "88:57:21:E0:7F:0C",
+      "slot": "app0",
+      "ota_estado": 2,
+      "limites_configuraveis_api": 1,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    },
+    "motor_commands_sent": false,
+    "backup_preserved": true,
+    "no_new_full_flash_readback": true
+  }
+}

@@ -1,0 +1,159 @@
+#pragma once
+// Referencias: Markdown ESP-02 esquerdo V6. Nao herdar pulsos do direito.
+// Sem ESP32Servo, attach, LEDC, bibliotecas de movimentos ou sequencias salvas.
+// OE nao ligado: cancelamento por registradores, sem corte de potencia.
+constexpr char ARM_FIRMWARE[]="V7.1-BICEPS80-ESQUERDO-2026-11-19";
+constexpr uint32_t ARM_OSC=27000000,ARM_FREQ=50;
+constexpr uint8_t ARM_COUNT=8;
+struct ArmAxis{const char*name;uint8_t ch;int lo,hi,rest;};
+constexpr ArmAxis armAxes[ARM_COUNT]={
+ {"mindinho",13,30,180,180},{"anelar",11,30,180,180},
+ {"medio",15,65,180,180},{"indicador",12,30,180,180},
+ {"polegar",10,95,180,180},{"punho",14,0,180,180},
+ {"biceps",9,80,170,170},{"rotacao",8,90,180,90}
+};
+constexpr int armPulse(int angle){return 544+angle*(2400-544)/180;}
+static_assert(armPulse(90)==1472&&armPulse(170)==2296&&armPulse(180)==2400,"Referencia ESP32Servo 544-2400 preservada");
+static_assert(armAxes[6].ch==9&&armAxes[7].ch==8,"Migracao solicitada pelo usuario");
+Adafruit_PWMServoDriver armPca(0x40);
+WebServer armHttp(80);
+uint32_t armBoot=esp_random(),armSession=0,armCommand=0,armStarted=0,armContact=0,armLast=0,armFraction=0,armDuration=60000,armSpeed=10,armProbe=0,armWifiTry=0;
+int armCurrent[8]={-1,-1,-1,-1,-1,-1,-1,-1},armTarget[8]={-1,-1,-1,-1,-1,-1,-1,-1},armUs[8]={0},armAxis=-1,armLow=0,armHigh=180;
+bool armInitialized=false,armOnline=false,armFault=false,armArmed=false,armActive=false,armPaused=false,armOta=false,armOtaReady=false,armHttpReady=false;
+bool armSegContact=true,armSegWifi=true,armSegDeadline=true;
+uint8_t armPrescale=0,armOffCount=0;
+const char*armReason="manutencao";
+
+bool armRead(uint8_t reg,uint8_t&value){
+ Wire.beginTransmission(0x40);Wire.write(reg);
+ if(Wire.endTransmission(false)!=0||Wire.requestFrom(uint8_t(0x40),uint8_t(1))!=1)return false;
+ value=Wire.read();return true;
+}
+uint8_t armFullOff(){
+ if(!armInitialized)return 0;
+ Wire.beginTransmission(0x40);Wire.write(uint8_t(0xFD));Wire.write(uint8_t(0x10));
+ if(Wire.endTransmission()!=0)return 0;
+ uint8_t n=0,value;
+ for(uint8_t ch=0;ch<16;++ch)if(armRead(0x09+4*ch,value)&&(value&0x10))++n;
+ return n;
+}
+void armPause(const char*reason){if(!armArmed)return;armActive=false;armPaused=true;armReason=reason;armTarget[armAxis]=armCurrent[armAxis];armFraction=0;}
+void armLatch(){armFault=true;armOnline=false;armOffCount=armFullOff();armPause("falha_pca");}
+bool armCheck(){
+ if(!armInitialized||armFault)return false;
+ uint8_t prescale,mode;
+ bool ok=armRead(0xFE,prescale)&&prescale==armPrescale&&armRead(0x00,mode)&&!(mode&0x10);
+ if(ok&&armArmed){uint8_t value;for(int ch=0;ch<16;++ch)if(ch!=armAxes[armAxis].ch&&(!armRead(0x09+4*ch,value)||!(value&0x10))){ok=false;break;}}
+ if(!ok){armLatch();return false;}armOnline=true;return true;
+}
+bool armInitialize(){
+ if(armFault)return false;
+ if(armInitialized)return armCheck();
+ if(!Wire.begin(21,22))return false;
+ Wire.setClock(100000);Wire.setTimeOut(15);armInitialized=true;
+ if(armFullOff()!=16||!armPca.begin()){armLatch();return false;}
+ armPca.setOscillatorFrequency(ARM_OSC);armPca.setPWMFreq(ARM_FREQ);
+ armPrescale=armPca.readPrescale();armOffCount=armFullOff();
+ if(armOffCount!=16){armLatch();return false;}
+ return armCheck();
+}
+bool armWrite(int id,int angle){
+ if(id<0||id>=8||angle<armAxes[id].lo||angle>armAxes[id].hi||angle<armLow||angle>armHigh||id!=armAxis||!armOnline||armFault)return false;
+ const int us=armPulse(angle);
+ // Mesma conversao writeMicroseconds da biblioteca Adafruit, usando o prescale real.
+ uint16_t ticks=uint64_t(us)*ARM_OSC/(uint64_t(armPrescale+1)*1000000);
+ if(armPca.setPWM(armAxes[id].ch,0,ticks)!=0)return false;
+ uint8_t lo,hi;
+ if(!armRead(0x08+4*armAxes[id].ch,lo)||!armRead(0x09+4*armAxes[id].ch,hi)||((uint16_t(hi)<<8)|lo)!=ticks)return false;
+ armUs[id]=us;armOffCount=15;return true;
+}
+bool armDisable(){
+ armActive=false;armPaused=armArmed;if(armArmed)armTarget[armAxis]=armCurrent[armAxis];
+ armOffCount=armFullOff();
+ if(armOffCount!=16){armFault=true;armOnline=false;armReason="off_nao_confirmado";return false;}
+ armArmed=false;armPaused=false;armAxis=-1;armReason="cancelamento_manual";
+ for(int i=0;i<8;++i){armCurrent[i]=armTarget[i]=-1;armUs[i]=0;}
+ return true;
+}
+void armTick(uint32_t now){
+ if(!armActive||!armArmed)return;
+ if(armFault||!armOnline){armPause("falha_pca");return;}
+ if(armSegWifi&&WiFi.status()!=WL_CONNECTED){armPause("perda_wifi");return;}
+ if(armSegContact&&uint32_t(now-armContact)>=1000){armPause("perda_contato");return;}
+ if(armSegDeadline&&uint32_t(now-armStarted)>=armDuration){armPause("prazo_sessao");return;}
+ if(uint32_t(now-armProbe)>=500){armProbe=now;if(!armCheck())return;}
+ if(uint32_t(now-armLast)<20)return;
+ uint64_t credit=uint64_t(uint32_t(now-armLast))*armSpeed+armFraction;armLast=now;armFraction=credit%1000;
+ int delta=armTarget[armAxis]-armCurrent[armAxis];int step=armSpeed==0?abs(delta):min(abs(delta),int(credit/1000));
+ if(!step)return;int angle=armCurrent[armAxis]+(delta>0?step:-step);
+ if(!armWrite(armAxis,angle)){armLatch();return;}armCurrent[armAxis]=angle;
+}
+String armStatus(){
+ String s=String("{\"firmware\":\"")+ARM_FIRMWARE+"\",\"membro\":\"braco_e\",\"mac\":\""+WiFi.macAddress()+"\",\"braco_api\":1,\"boot_id\":"+armBoot+",\"sessao\":"+armSession+",\"sessao_pwm\":"+armSession+",\"ultimo_comando\":"+armCommand+",\"eixo_ativo\":"+armAxis;
+ s+=String(",\"armado\":")+(armArmed?"true":"false")+",\"ativa\":"+(armActive?"true":"false")+",\"pausada\":"+(armPaused?"true":"false")+",\"falha_pca_travada\":"+(armFault?"true":"false")+",\"pca_online\":"+(armOnline?"true":"false")+",\"pca_endereco\":64,\"frequencia_hz\":50,\"oscilador_hz\":27000000,\"pwm_direto\":false,\"pwm_off_confirmados\":"+armOffCount+",\"motivo\":\""+armReason+"\",\"velocidade\":"+armSpeed+",\"watchdog_ms\":1000,\"prazo_ms\":"+armDuration;
+ s+=String(",\"seguranca\":{\"api\":1,\"contato\":")+(armSegContact?"true":"false")+",\"wifi\":"+(armSegWifi?"true":"false")+",\"prazo\":"+(armSegDeadline?"true":"false")+"},\"eixos\":[";
+ for(int i=0;i<8;++i){const ArmAxis&a=armAxes[i];if(i)s+=",";
+ s+=String("{\"id\":")+i+",\"nome\":\""+a.name+"\",\"canal\":"+a.ch+",\"min\":"+a.lo+",\"max\":"+a.hi+",\"neutro\":"+a.rest+",\"pulso_min_us\":544,\"pulso_max_us\":2400,\"limite_min\":"+(i==armAxis?armLow:a.lo)+",\"limite_max\":"+(i==armAxis?armHigh:a.hi)+",\"atual_comandado\":"+armCurrent[i]+",\"destino\":"+armTarget[i]+",\"pulso_us_comandado\":"+armUs[i]+"}";}
+ const esp_partition_t *p=esp_ota_get_running_partition(),*next=esp_ota_get_next_update_partition(nullptr);
+ s+="]";if(p&&next)s+=String(",\"slot\":\"")+p->label+"\",\"slot_offset\":"+p->address+",\"slot_bytes\":"+p->size+",\"ota_bytes\":"+next->size;
+ esp_ota_img_states_t state;if(p&&esp_ota_get_state_partition(p,&state)==ESP_OK)s+=String(",\"ota_estado\":")+int(state);
+ s+="}";return s;
+}
+bool armAuth(){if(strlen(ROBERTAO_TOKEN_API)<32||armHttp.header("X-Robertao-Token")!=ROBERTAO_TOKEN_API){armHttp.send(401,"application/json","{\"erro\":\"nao_autorizado\"}");return false;}return true;}
+void armReply(){armHttp.sendHeader("Cache-Control","no-store");armHttp.send(200,"application/json",armStatus());}
+void armError(int code,const char*reason){armHttp.send(code,"application/json",String("{\"erro\":\"")+reason+"\"}");}
+bool armNumber(const String&s,uint32_t&value){if(!s.length()||s.length()>10)return false;uint64_t n=0;for(size_t i=0;i<s.length();++i){if(s[i]<'0'||s[i]>'9')return false;n=n*10+s[i]-'0';if(n>UINT32_MAX)return false;}value=n;return true;}
+void armControl(){
+ if(!armAuth())return;armTick(millis());
+ uint32_t boot,session,seq,axis,speed,duration;
+ if(armOta||!armNumber(armHttp.arg("boot_id"),boot)||boot!=armBoot||!armNumber(armHttp.arg("sessao_pwm"),session)||session!=armSession||!armNumber(armHttp.arg("comando_id"),seq)||seq<=armCommand){armError(409,"boot_sessao_sequencia_ou_ota");return;}
+ String action=armHttp.arg("acao");
+ if(action=="seguranca"){
+  String c=armHttp.arg("seg_contato"),w=armHttp.arg("seg_wifi"),p=armHttp.arg("seg_prazo");
+  if((c!="0"&&c!="1")||(w!="0"&&w!="1")||(p!="0"&&p!="1")){armError(422,"seguranca_invalida");return;}
+  armSegContact=c=="1";armSegWifi=w=="1";armSegDeadline=p=="1";armCommand=seq;armReply();return;
+ }
+ if(action=="parar"){armCommand=seq;armPause("parada_manual");armReply();return;}
+ if(action=="desabilitar_pwm"){armCommand=seq;if(!armDisable()){armError(503,"pca_off_nao_confirmado");return;}armReply();return;}
+ if(!armNumber(armHttp.arg("eixo"),axis)||axis>=8||!armNumber(armHttp.arg("velocidade"),speed)||speed>180){armError(422,"eixo_velocidade_invalido");return;}
+ for(int i=0;i<8;++i)if(i!=int(axis)&&armHttp.hasArg("t_"+String(i))){armError(422,"somente_um_servo");return;}
+ if(action=="habilitar"){
+  uint32_t lo,hi,initial;
+  if(armHttp.arg("confirmacao")!="BRACO_ESQUERDO_UM_SERVO_CONFERIDO"||!armNumber(armHttp.arg("duracao_s"),duration)||(duration!=15&&duration!=30&&duration!=60&&duration!=120&&duration!=300)||!armNumber(armHttp.arg("limite_min"),lo)||!armNumber(armHttp.arg("limite_max"),hi)||!armNumber(armHttp.arg("inicial"),initial)||lo<uint32_t(armAxes[axis].lo)||hi>uint32_t(armAxes[axis].hi)||lo>hi||initial<lo||initial>hi||(armArmed&&(!armPaused||armAxis!=int(axis)||armCurrent[axis]<int(lo)||armCurrent[axis]>int(hi)))){armError(409,"conferencia_calibracao_ou_sessao");return;}
+  if(armFault||!armInitialize()){armError(503,"pca_ausente_ou_travada");return;}
+  const bool resume=armArmed;
+  if(!resume&&armFullOff()!=16){armLatch();armError(503,"falha_habilitacao");return;}
+  armAxis=axis;armLow=lo;armHigh=hi;
+  if(!resume){if(!armWrite(axis,initial)){armLatch();armError(503,"falha_habilitacao");return;}armCurrent[axis]=initial;}
+  armTarget[axis]=armCurrent[axis];armArmed=armActive=true;armPaused=false;++armSession;armCommand=seq;armSpeed=speed;armDuration=duration*1000;armStarted=armContact=armLast=millis();armFraction=0;armReason="nenhum";armReply();return;
+ }
+ if((action!="alvos"&&action!="contato")||!armArmed||!armActive||armAxis!=int(axis)){armError(409,"controle_inativo");return;}
+ const String key="t_"+String(axis);uint32_t target;
+ if((action=="alvos"&&(!armNumber(armHttp.arg(key),target)||target<uint32_t(armLow)||target>uint32_t(armHigh)))||(action=="contato"&&armHttp.hasArg(key))){armError(422,"alvo_invalido");return;}
+ if(!armCheck()){armError(503,"falha_pca");return;}
+ if(action=="alvos")armTarget[axis]=target;
+ armSpeed=speed;armCommand=seq;armContact=millis();armReply();
+}
+void iniciarBraco(){
+ Serial.begin(115200);
+ // Nenhum Wire.begin/PCA.begin/attach/PWM no boot; GPIO18/19 sem sinal de servo.
+ pinMode(18,INPUT);pinMode(19,INPUT);
+ const char*headers[]={"X-Robertao-Token"};armHttp.collectHeaders(headers,1);
+ armHttp.on("/api/servos/status",HTTP_GET,[]{if(armAuth())armReply();});
+ armHttp.on("/api/manutencao/status",HTTP_GET,[]{if(armAuth())armReply();});
+ armHttp.on("/api/manual/controle",HTTP_POST,armControl);
+ armHttp.onNotFound([]{armError(404,"rota_inexistente");});
+ WiFi.mode(WIFI_STA);WiFi.setHostname("robertao-braco-esquerdo");WiFi.setAutoReconnect(true);WiFi.begin(ROBERTAO_WIFI_SSID,ROBERTAO_WIFI_SENHA);armWifiTry=millis();
+ ArduinoOTA.setHostname("robertao-braco-esquerdo");ArduinoOTA.setPassword(ROBERTAO_OTA_SENHA);
+ ArduinoOTA.onStart([]{armOta=true;armReason="ota";});ArduinoOTA.onError([](ota_error_t){armOta=false;armReason="falha_ota";});
+ Serial.println(ARM_FIRMWARE);Serial.println("MANUTENCAO: sem PCA/PWM; um servo por sessao no painel. Serial s=status, x=pausa, z=FULL-OFF.");
+}
+void cicloBraco(){
+ const uint32_t now=millis();armTick(now);
+ if(WiFi.status()==WL_CONNECTED){if(!armHttpReady){armHttp.begin();armHttpReady=true;}if(!armOtaReady){ArduinoOTA.begin();armOtaReady=true;Serial.print("IP: ");Serial.println(WiFi.localIP());}if(!armArmed||armOta)ArduinoOTA.handle();}
+ else {if(armHttpReady){armHttp.stop();armHttpReady=false;}if(armOtaReady){ArduinoOTA.end();armOtaReady=false;armOta=false;}if(uint32_t(now-armWifiTry)>=15000){armWifiTry=now;WiFi.reconnect();}}
+ if(armOta)return;
+ if(armHttpReady)armHttp.handleClient();
+ for(int i=0;i<16&&Serial.available();++i){char c=Serial.read();if(c=='s')Serial.println(armStatus());else if(c=='x')armPause("parada_serial");else if(c=='z')armDisable();else if(c!='\r'&&c!='\n'&&c!=' ')Serial.println("Movimentos seriais antigos bloqueados nesta bancada; usar painel e servo selecionado.");}
+ yield();
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-18",
+  "runtime_pid": 21032,
+  "url": "http://127.0.0.1:3000/painel",
+  "python_tests": {
+    "passed": 179
+  },
+  "js_qa": "PASS: six modules in V8, mock DOM, jaw/finger/zoom/tabs, 23/24 compatibility, zero network calls",
+  "real_browser_visual_test": "NOT_TESTED",
+  "main_entrypoint": "unchanged; SHA256 aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "new_firmware": "V5.24 compiled; NOT installed",
+  "last_proven_installed": "V5.23 app1",
+  "upload_performed": false,
+  "servo_commands_by_agent": false,
+  "high_speed_root_cause": "UNCONFIRMED",
+  "git_baseline": "e09927a",
+  "branch": "painel-v524",
+  "http": {
+    "/painel": {
+      "status": 200,
+      "bytes": 25196
+    },
+    "/painel/assets/visual_controle.js": {
+      "status": 200,
+      "bytes": 6996
+    },
+    "/painel/assets/unificado.js": {
+      "status": 200,
+      "bytes": 15284
+    },
+    "/painel/api/v1/joints": {
+      "status": 200,
+      "bytes": 13065
+    },
+    "/painel/api/v1/presets": {
+      "status": 200,
+      "bytes": 10187
+    },
+    "/painel/api/v1/safety": {
+      "status": 401
+    },
+    "/painel/api/v1/hardware": {
+      "status": 200,
+      "bytes": 604
+    }
+  }
+}

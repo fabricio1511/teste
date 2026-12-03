@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Robertron · Controle no celular</title>
+  <script type="module" crossorigin src="./assets/celular-BbAvP5rN-latenciaV2.js?v=esqueleto"></script>
+  <link rel="stylesheet" crossorigin href="./assets/celular-BBLIa3wL.css">
+</head>
+<body>
+  <div id="raiz"></div>
+  <aside id="aviso-camera-mobile" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:1000;padding:8px 12px;background:#172238;color:#f4f7ff;font:13px system-ui;box-shadow:0 -2px 8px #0005">
+    No navegador HTTP, a câmera frontal pode ficar bloqueada. Use o APK Android para espelhamento. <button type="button" id="fechar-aviso-camera" style="margin-left:8px">Fechar aviso</button>
+  </aside>
+  <script>
+    if (!window.isSecureContext) document.getElementById('aviso-camera-mobile').hidden = false;
+    document.getElementById('fechar-aviso-camera').addEventListener('click', function () { document.getElementById('aviso-camera-mobile').hidden = true; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "version": "V6.0-BANCADA-PCA-DIREITO-2026-11-19",
+  "status": "INSTALADO_USB_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "F4:2D:C9:6F:C2:10",
+  "planned_slot": "app1/0x150000",
+  "slot_bytes": 1310720,
+  "recheck_required": true,
+  "app_bytes": 1018768,
+  "app_sha256": "bfc8140c98e8a98d8b0b7493b4e6c1e6d1087db6f724fa5f536ed12b1da9062a",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 273,
+  "motor_commands_sent": false,
+  "boot": "maintenance without I2C/PCA/attach/PWM",
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "f8774015f5865efeea856dd0c753d0a1d23391e82581d3b78815e854c7211db9",
+    "ROBERTAO_BRACO_DIREITO_V6_0_PCA_BANCADA_2026_11_19.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "channels": {
+    "biceps": 5,
+    "rotacao": 4
+  },
+  "signal_reference": "MD ESP-03; mixed raw ticks/us and inverted wrist",
+  "hardware_confirmed": "CH5/CH4 connected,GPIO18/19 disconnected,OE no extra connection",
+  "backup": {
+    "path": "firmware\\bracos\\artefatos_locais\\backups_flash\\braco_d_f42dc96fc210_antes_v60_4MB.bin",
+    "bytes": 4194304,
+    "sha256": "144f75d9f948dc95c87c9907ed6e8a986c5d1d3a2da5f3cad5086c3efe77bc8d",
+    "device_digest_verified": true
+  },
+  "installation": {
+    "app": "app1/0x150000",
+    "app_digest_verified": true,
+    "selector": "F000/4096bytes/seq2/stateVALID verified",
+    "V5_app0_full_slot_digest_verified_before_and_after": true,
+    "old_E000_digest_verified": true,
+    "boot_serial_version_verified": true,
+    "boot_status_armed": false,
+    "boot_status_session": 0,
+    "boot_status_command": 0,
+    "initial_authenticated_http_contract": "PASS",
+    "reported_ip": "192.168.3.109",
+    "pwm_direct": false,
+    "gate_enabled_by_specific_approval": true,
+    "panel_final_validation": "Right unavailable after USB cable switched to left; initial authenticated HTTP contract passed; manual gate enabled",
+    "motor_commands_sent": false,
+    "network_recovery": "TP-Link reinserted; router10/10 pings and left OTA successful"
+  }
+}

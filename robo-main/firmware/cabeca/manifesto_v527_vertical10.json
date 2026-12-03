@@ -1,0 +1,84 @@
+{
+  "version": "V5.27-VERTICAL10-2026-11-23",
+  "status": "INSTALADO_OTA_FONTE5V_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "F4:2D:C9:71:87:5C",
+  "ip": "192.168.3.107",
+  "ota_port": 3232,
+  "app_path": "firmware\\cabeca\\artefatos_locais\\cabeca_v527_vertical10\\ROBERTAO_CABECA_V5_27_VERTICAL10_2026_11_23.ino.bin",
+  "app_bytes": 1078320,
+  "app_sha256": "709b4d841c853156ac6624c55f3e3e18bec0daca72a6229f5f8e83fd7f7325c5",
+  "slot_bytes": 1310720,
+  "planned_slot": "app0/0x10000",
+  "rollback": "V5.26/app1; restore CH10 left brow wiring before servo power",
+  "recheck_required": true,
+  "compile": "PASS core3.3.12",
+  "tests_offline": 303,
+  "motor_commands_sent": false,
+  "boot": "maintenance without I2C/PCA/PWM/attach; GPIO25/33 LOW",
+  "servo_count": 18,
+  "mapping": {
+    "testa_e": "GPIO33",
+    "vertical": "PCA CH10"
+  },
+  "vertical": {
+    "min": 0,
+    "max": 120,
+    "rest": 60,
+    "initial": 60
+  },
+  "power": "OTA on external5V ESP only, noUSB; PCA whole and all servos including separate8V OFF",
+  "sources": {
+    "agendamento_tracking.h": "9593ef3d50e5a6a0ade11a42e8971436745c05855bf33fa7dc2162d969f26241",
+    "bancada_h.h": "015c1798fd1a7bc2dd36bfe537a0978dc946880b779190fe21c640191af532ea",
+    "bancada_h_limites.h": "17e6b3cdf33f30d953a886877bc5b901f57097c0419bad46f16192bc339b2bdd",
+    "bancada_pca_ids.h": "f79be7eda658d01df1fbbc2c6feabcb4b50bdafc3e3e12df9409548bfd5f4e1e",
+    "config_local.example.h": "1708292ec855872fffdaa0bccabb6659202ee46600bd03cfd54a0bcfd8c2351e",
+    "eventos_bancada.h": "d3e08b1cfaa3b18d8de3328384cc2f6823d807d5a7ba7737007486d3a6f83ab1",
+    "externos_bancada.h": "f490b3c6d588a8ed260575da2d8b2177d231fb39fc3d8ced5a3d6cfe0439d896",
+    "manutencao.h": "470f2e23a20dbc6b061704e19db4c22d7f0b28be174a1a96200c33227f77dadc",
+    "pca_full_off.h": "3c4352afb5162cf5d6bc76f19ad78ee616e828046a9bd385d5f554638eece5c3",
+    "ROBERTAO_CABECA_V5_27_VERTICAL10_2026_11_23.ino": "bc05dc681e7a02b27b655c3cb4d76fac3537e1c7af15ea6cb815b0d978c7eb32",
+    "seguranca_temporaria.h": "b3dd3b7f543000ea6f26f3bdaca815a247cf516004e3eabf40e6df94a9945717",
+    "servos_pwm.h": "7c1c41dcc74222f74d97fc81501266df75e61c1cb4fdcfb2638a223edc42b803",
+    "slider_pca.h": "646b225bfbe87fe41ced6b73e5d138b88044fb828bb6b1a6a9f77f94e24e36c7",
+    "tracking_incremental.h": "dcc3c04ac4c81da484341acc0cebaacdda11ad3105f5b69510b43e16bd98b1ca",
+    "tracking_olhos.h": "3bc74bde5252006a3b67f9a455bb74c191a8976e956cbfaad4b3cb6afd6eb401",
+    "unificado.h": "3157a3642e69ddd7f8dc725e42a96d8b88bcf48212a3b2b42b84dd3a8638abb0"
+  },
+  "vertical_supply_confirmed": "RDS5180 80kg, external8V isolated from PCA V+, shared GND",
+  "installation": {
+    "source_commit": "4f26317",
+    "slot": "app0",
+    "offset": 65536,
+    "sdk_state": 2,
+    "power": "external5V, noUSB; all servo/PCA supplies off confirmed by user",
+    "manual_gate_restored_after_verification": true,
+    "panel": {
+      "can_control_head_unified": true,
+      "can_disable_all_pwm": true,
+      "head_mapping_pending": false,
+      "firmware": "V5.27-VERTICAL10-2026-11-23",
+      "map": {
+        "testa_d": {
+          "gpio": 25,
+          "canal_pca": -1
+        },
+        "testa_e": {
+          "gpio": 33,
+          "canal_pca": -1
+        },
+        "pescoco_v": {
+          "gpio": -1,
+          "canal_pca": 10,
+          "calibrado": true,
+          "habilitado": true
+        }
+      },
+      "axis_count": 18,
+      "actuators_enabled": false,
+      "commands": 0
+    },
+    "motor_commands_sent": false,
+    "no_new_flash_readback": true
+  }
+}

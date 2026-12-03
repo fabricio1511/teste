@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-18",
+  "manifest": {
+    "version": "V6.3-AMPLITUDE-TRONCO-2026-11-18",
+    "app_bytes": 1025152,
+    "app_sha256": "82abfd7b1d12853a95055b363bdcc464ada166d767c35bcd27e8e022edb95d5e",
+    "installed": true,
+    "calibration_array_unchanged": true,
+    "target_mac": "28:05:A5:30:D1:34",
+    "planned_target": "app0/0x10000/1310720",
+    "planned_usb_selection": "0xE000/4096bytes/sequence3; preserve active0xF000",
+    "preserve": "V6.2/app1 and previous backups; bootloader/table/NVS/SPIFFS",
+    "compile": "PASS core3.3.12",
+    "tests_passed": 221,
+    "physical_test": "PENDING",
+    "motor_commands_sent": false,
+    "ip": "192.168.3.110",
+    "installation": {
+      "method": "USB specifically authorized",
+      "app": "app0/0x10000",
+      "app_digest_verified": true,
+      "selection": "0xE000 only,4096bytes,sequence3,stateVALID",
+      "selection_digest_verified": true,
+      "v62_app1_digest_verified_before_and_after_app0_write": true,
+      "old_active_F000_digest_verified": true,
+      "boot_checks": 3,
+      "armed": false,
+      "pca_online": false,
+      "command_id": 0,
+      "session": 0,
+      "default_amplitudes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "panel_adjustable_amplitude_available": true,
+      "physical_test": "NOT_EXECUTED"
+    }
+  },
+  "source_supply_condition": "user confirmed external supplies/PCA whole/servos OFF; trunk ESP32 USB ONLY",
+  "authorized_binary": "82abfd7b1d12853a95055b363bdcc464ada166d767c35bcd27e8e022edb95d5e",
+  "serial_monitor": "closed only serial-monitor.exe; reopened during verification; released before remaining steps",
+  "preflight": {
+    "partitions": [
+      {
+        "type": 1,
+        "subtype": 2,
+        "offset": 36864,
+        "size": 20480,
+        "name": "nvs"
+      },
+      {
+        "type": 1,
+        "subtype": 0,
+        "offset": 57344,
+        "size": 8192,
+        "name": "otadata"
+      },
+      {
+        "type": 0,
+        "subtype": 16,
+        "offset": 65536,
+        "size": 1310720,
+        "name": "app0"
+      },
+      {
+        "type": 0,
+        "subtype": 17,
+        "offset": 1376256,
+        "size": 1310720,
+        "name": "app1"
+      },
+      {
+        "type": 1,
+        "subtype": 130,
+        "offset": 2686976,
+        "size": 1441792,
+        "name": "spiffs"
+      },
+      {
+        "type": 1,
+        "subtype": 3,
+        "offset": 4128768,
+        "size": 65536,
+        "name": "coredump"
+      }
+    ],
+    "otadata": [
+      {
+        "offset": "0xe000",
+        "seq": 1,
+        "state": 4294967295,
+        "crc_valid": true
+      },
+      {
+        "offset": "0xf000",
+        "seq": 2,
+        "state": 2,
+        "crc_valid": true
+      }
+    ],
+    "mac": "28:05:A5:30:D1:34",
+    "selected": "app1",
+    "target": "app0",
+    "metadata_sha256": "eb9967e0d620833259abea470fa724659d00ded919ee35e7af6a033ebd49489d",
+    "selector_sha256": "16a7399eaefb74d69374a78ab766ef633c475f39d16c80a2eaedc9ce3cea6803"
+  },
+  "panel_can_control": true,
+  "panel_can_adjust_amplitude": true,
+  "panel_max_radii": [
+    60,
+    60,
+    90,
+    90,
+    24,
+    95
+  ],
+  "current_firmware": "V6.3-AMPLITUDE-TRONCO-2026-11-18",
+  "slot": "app0",
+  "command_id": 0,
+  "session": 0,
+  "axes_current_and_target": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "commanded_pulses_us": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "motor_enable_targets_pause_or_pwm_off_sent_by_agent": false,
+  "physical_movement_tests": "PENDING_USER",
+  "git_prepared_commit": "b6bfd0a"
+}

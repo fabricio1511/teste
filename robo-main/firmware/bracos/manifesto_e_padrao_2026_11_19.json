@@ -1,0 +1,49 @@
+{
+  "version": "V7.2-PADRAO-ESQUERDO-2026-11-19",
+  "status": "INSTALADO_OTA_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "88:57:21:E0:7F:0C",
+  "last_known_ip": "192.168.3.112",
+  "planned_slot": "app1/0x150000",
+  "slot_bytes": 1310720,
+  "ota_port": 3232,
+  "recheck_required": true,
+  "rollback": "V7.1/app0",
+  "app_path": "firmware\\bracos\\artefatos_locais\\esquerdo_v72_padrao\\ROBERTAO_BRACO_ESQUERDO_V7_2_PADRAO_2026_11_19.ino.bin",
+  "app_bytes": 1019152,
+  "app_sha256": "ff8737defcc3c7f0fc85721f71d0246e498787dcfd638480c5e6b688cea9f80a",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 284,
+  "motor_commands_sent": false,
+  "boot": "maintenance without Wire/PCA/PWM/attach",
+  "first_enable": "all eight saved initials; only on explicit user click",
+  "signal_reference": "Historical Markdown ESP-02 left / ESP-03 right; distinct pulse domains retained",
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "b88b5ea78a7dce87940c35f5e6f159df2528051c657bf6c807ac1285b3fac50e",
+    "ROBERTAO_BRACO_ESQUERDO_V7_2_PADRAO_2026_11_19.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "installation": {
+    "slot": "app1",
+    "offset": 1376256,
+    "sdk_state": 2,
+    "http_read_confirmations": 3,
+    "panel": {
+      "can_control": true,
+      "standard_mode": true,
+      "one_axis_only": false,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V7.2-PADRAO-ESQUERDO-2026-11-19",
+      "mac": "88:57:21:E0:7F:0C",
+      "slot": "app1",
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    },
+    "source_commit": "3b46d5e",
+    "motor_commands_sent": false,
+    "backup_preserved": "existing verified full4MB and prior current app in other slot; no new full readback"
+  }
+}
