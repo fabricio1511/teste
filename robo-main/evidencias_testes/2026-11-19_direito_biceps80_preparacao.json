@@ -1,0 +1,108 @@
+{
+  "mac": "F4:2D:C9:6F:C2:10",
+  "port": "COM3",
+  "flash_bytes": 4194304,
+  "backup": {
+    "path": "firmware\\bracos\\artefatos_locais\\backups_flash\\braco_d_f42dc96fc210_antes_v60_4MB.bin",
+    "bytes": 4194304,
+    "sha256": "144f75d9f948dc95c87c9907ed6e8a986c5d1d3a2da5f3cad5086c3efe77bc8d",
+    "device_digest_verified": true
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "offset": 36864,
+      "size": 20480
+    },
+    {
+      "name": "otadata",
+      "offset": 57344,
+      "size": 8192
+    },
+    {
+      "name": "app0",
+      "offset": 65536,
+      "size": 1310720
+    },
+    {
+      "name": "app1",
+      "offset": 1376256,
+      "size": 1310720
+    },
+    {
+      "name": "spiffs",
+      "offset": 2686976,
+      "size": 1441792
+    },
+    {
+      "name": "coredump",
+      "offset": 4128768,
+      "size": 65536
+    }
+  ],
+  "otadata": [
+    {
+      "offset": "0xe000",
+      "seq": 1,
+      "state": 4294967295,
+      "crc_ok": true
+    },
+    {
+      "offset": "0xf000",
+      "seq": 0,
+      "state": 4294967295,
+      "crc_ok": true
+    }
+  ],
+  "reported_wiring": {
+    "biceps_ch": 5,
+    "rotation_ch": 4,
+    "GPIO18_19_disconnected": true,
+    "OE_extra_connection": false
+  },
+  "motor_commands_sent": false,
+  "firmware_uploads_executed": false,
+  "left_before": {
+    "revision": 14,
+    "min": 90,
+    "max": 155,
+    "rest": 130,
+    "initial": 155
+  },
+  "left_requested_only_min": 80,
+  "tests": 273,
+  "right_serial_identification": "BRACO DIREITO V5 - SERIAL + OTA",
+  "right_reported_ip": "192.168.3.109",
+  "right_ota_ready_reported": true,
+  "http": {
+    "/health": {
+      "status": 200,
+      "bytes": 349
+    },
+    "/painel": {
+      "status": 200,
+      "bytes": 29735
+    },
+    "/painel/api/v1/arms/e/status": {
+      "status": 200,
+      "bytes": 1713
+    },
+    "/painel/api/v1/arms/d/status": {
+      "status": 200,
+      "bytes": 1720
+    },
+    "/painel/api/v1/control/catalog": {
+      "status": 200,
+      "bytes": 2587,
+      "revision": 14,
+      "biceps": {
+        "min": 90,
+        "max": 155,
+        "rest": 130,
+        "initial": 155
+      }
+    }
+  },
+  "server_pid": 29768,
+  "actual_left_calibration_still_unchanged": true
+}

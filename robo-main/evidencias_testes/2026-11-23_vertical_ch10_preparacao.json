@@ -1,0 +1,30 @@
+{
+  "status": "PREPARADO_NAO_INSTALADO",
+  "tests_offline": 303,
+  "compile": "headV5.27 PASS core3.3.12",
+  "image_info": "PASS",
+  "http": {
+    "/health": 200,
+    "/painel": 200,
+    "/painel/assets/unificado.js?v=vertical10-20261123": 200,
+    "/painel/api/v1/joints": 200,
+    "/painel/api/v1/control/catalog": 200,
+    "/painel/api/v1/hardware": 200
+  },
+  "server_pid": 15188,
+  "head_gate_blocked_for_remapping": true,
+  "calibration_revision": 21,
+  "vertical": {
+    "min": 0,
+    "max": 120,
+    "rest": 60,
+    "initial": 60
+  },
+  "other_calibrations_preserved": true,
+  "motor_commands_sent": false,
+  "uploads_performed": false,
+  "serial_opened": false,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "physical_power_test": "pending",
+  "vertical_supply_confirmed": "User corrected to8V, same RDS5180 80kg; source separate from PCA V+"
+}

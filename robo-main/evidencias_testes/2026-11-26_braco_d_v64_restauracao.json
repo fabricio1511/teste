@@ -1,0 +1,131 @@
+{
+  "source_commit": "951e152",
+  "app_sha256": "793fff454645773c5713de956b14eb74edc2c6dde0af530ec70d0c184520c36d",
+  "espota_exit": 0,
+  "before": {
+    "firmware": "V6.3-DIAGNOSTICO-DIREITO-2026-11-26",
+    "mac": "F4:2D:C9:6F:C2:10",
+    "slot": "app1",
+    "ota_estado": 2,
+    "boot_id": 1902893276,
+    "uptime_ms": 194231,
+    "reset_reason": 6,
+    "rssi_dbm": -54,
+    "armado": false,
+    "ativa": false,
+    "pca_online": false,
+    "sessao": 0,
+    "ultimo_comando": 1,
+    "diagnostico_api": 1
+  },
+  "verification": [
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 3347535844,
+      "uptime_ms": 2514,
+      "reset_reason": 3,
+      "rssi_dbm": -54,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 3347535844,
+      "uptime_ms": 3575,
+      "reset_reason": 3,
+      "rssi_dbm": -54,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 3347535844,
+      "uptime_ms": 4710,
+      "reset_reason": 3,
+      "rssi_dbm": -53,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    }
+  ],
+  "after_user_reset": [
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "slot": "app0",
+      "boot_id": 756956052,
+      "uptime_ms": 26948,
+      "reset_reason": 1,
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "slot": "app0",
+      "boot_id": 756956052,
+      "uptime_ms": 28070,
+      "reset_reason": 1,
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "slot": "app0",
+      "boot_id": 756956052,
+      "uptime_ms": 29208,
+      "reset_reason": 1,
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "slot": "app0",
+      "boot_id": 756956052,
+      "uptime_ms": 30339,
+      "reset_reason": 1,
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "slot": "app0",
+      "boot_id": 756956052,
+      "uptime_ms": 31459,
+      "reset_reason": 1,
+      "ota_estado": 2,
+      "armado": false,
+      "ativa": false,
+      "pca_online": false
+    }
+  ]
+}

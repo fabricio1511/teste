@@ -1,0 +1,36 @@
+{
+  "status": "PAINEL_PUBLICADO_FIRMWARES_PENDENTES",
+  "tests_offline": 294,
+  "tests_result": "PASS",
+  "compile": "3 candidates PASS Arduino core3.3.12",
+  "http": {
+    "/health": 200,
+    "/painel": 200,
+    "/painel/assets/visual_controle.js?v=limits-20261123": 200,
+    "/openapi.json": 200,
+    "/painel/api/v1/control/catalog": 200,
+    "/painel/api/v1/safety/limits": 401
+  },
+  "server_pid": 13376,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "calibration_revision": 15,
+  "calibration_unchanged": true,
+  "limits_saved_by_agent": false,
+  "motor_commands_sent": false,
+  "uploads_performed": false,
+  "serial_opened": false,
+  "members": [
+    "cabeca",
+    "estomago",
+    "braco_e",
+    "braco_d"
+  ],
+  "registered_joints": 40,
+  "head_firmware_update_needed": false,
+  "pending_firmware_versions": [
+    "V7.3-LIMITES-ESQUERDO-2026-11-23",
+    "V6.2-LIMITES-DIREITO-2026-11-23",
+    "V6.6-LIMITES-TRONCO-2026-11-23"
+  ],
+  "unconfigured_vertical_remains_blocked": true
+}

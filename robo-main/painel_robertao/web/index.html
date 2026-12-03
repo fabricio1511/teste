@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Robertão · Laboratório de movimentos</title>
+  <link rel="stylesheet" href="/painel/assets/style.css?v=general-speed1"><script defer src="/painel/assets/bancada_h.js?v=vertical10-20261123"></script><script defer src="/painel/assets/slider_pca.js?v=vertical10-20261123"></script><script defer src="/painel/assets/externos.js?v=vertical10-20261123"></script><script defer src="/painel/assets/app.js?v=camera-reconnect1"></script>
+<script defer src="/painel/assets/unificado.js?v=vertical-slider-20261124"></script><script defer src="/painel/assets/visual_controle.js?v=vertical10-20261123"></script><script defer src="/painel/assets/tronco.js?v=vertical10-20261123"></script><script defer src="/painel/assets/bracos.js?v=vertical10-20261123"></script><script defer src="/painel/assets/microfone.js?v=mic529"></script><script defer src="/painel/assets/robot_control.js?v=camera-reconnect1"></script><script defer src="/painel/assets/camera_tracking.js?v=no-eyes1"></script><script defer src="/painel/assets/camera_mode.js?v=camera-reconnect1"></script><script defer src="/painel/assets/device_monitor.js?v=supply2"></script></head>
+<body>
+<aside class="rail">
+  <a class="brand" href="/painel" aria-label="Robertão início"><span class="brand-icon">R<span>•</span></span><div>ROBERTÃO<small>LABORATÓRIO DE MOVIMENTOS</small></div></a>
+  <div class="rail-label">CENTRAL DE CONTROLE</div>
+  <nav aria-label="Seções">
+    <button data-tab="dashboard"><span>◫</span>Dashboard</button>
+    <button data-tab="editor" class="active"><span>⌘</span>Bancada e editor</button>
+    <button data-tab="camera-control">Controle por câmera</button><button data-tab="robot-general">Controle geral</button><button data-tab="robot-poses">Subprogramas</button><button data-tab="robot-sequences">Sequências de poses</button><button data-tab="connection">Conexao e habilitacao</button><button data-tab="safety">Seguranca restrita</button><button data-tab="calibration">Calibracao restrita</button>
+    <button data-tab="sequences">Programacao de sequencias</button><button data-tab="library"><span>▤</span>Biblioteca<span id="library-count" class="count">0</span></button>
+  </nav>
+  <div class="rail-note"><i class="dot"></i> AMBIENTE LOCAL<p>Um servidor.<br>Todos os movimentos.</p><small>FastAPI · SQLite · Qwen</small></div>
+  <div class="rail-footer">SENAI / MECATRÔNICA<span>Robertão — fase de simulação</span></div>
+</aside>
+<main>
+  <header class="topbar"><span>WORKSPACE <b>/</b> ROBERTÃO</span><div><span class="badge"><i class="dot"></i> PAINEL LOCAL</span><span id="connection" class="connection">Conectando…</span></div></header><div id="member-connections" class="member-connections" role="status" aria-label="Conexao dos membros"></div>
+  <div id="safety-exception-banner" class="safety-banner" hidden role="status"></div><section class="page-heading"><div><div class="eyebrow">PROGRAMAÇÃO E VALIDAÇÃO</div><h1 id="page-title">Bancada de movimentos<span>.</span></h1><p id="page-description">Explore as articulações, construa poses e visualize sua sequência.</p></div><button id="new" class="secondary">＋ Nova sequência</button></section>
+  <div class="safety-banner"><span class="shield">◇</span><div><strong>Sequências em simulação · controle manual separado</strong><span>O editor inicia virtual. Para mover a cabeça, habilite a PCA e marque o controle físico manual. Carregar poses e simular sequências não envia movimentos.</span></div><span id="editor-mode-badge" class="badge neutral">EDITOR VIRTUAL</span></div>
+
+  <div hidden id="legacy-external-controls">  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-heading"><h2>Mandíbula e rotação · ativação separada</h2><button id="external-connect" class="secondary">Consultar cabeça</button></div>
+    <label for="external-axis">Servo externo</label><select id="external-axis"><option value="mandibula">Mandíbula · GPIO25</option><option value="pescoco_h">Rotação horizontal · CH9 na V5.30</option><option disabled>Pescoço vertical · aguardando ângulos</option></select>
+    <p id="external-limits" class="hint">Mandíbula 125–180°, início manual aberto180°. Rotação: teste88–90°, início90°, até confirmar calibração. Ativar pode mover no primeiro pulso.</p>
+    <label for="external-duration">Tempo de habilitação</label><select id="external-duration" disabled><option value="15">15 s</option><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+    <label><input id="external-confirm" type="checkbox"><span id="external-confirm-label"> Conferi alimentação do servo, mecânica e corte acessível; mandíbula aberta180° ou rotação livre para alinhar em90°, conforme o canal escolhido.</span></label>
+    <div class="actions"><button id="external-enable" class="secondary" disabled>Ativar somente este servo</button><button id="external-disable" class="stop" disabled>Desativar PWM externo</button></div>
+    <p class="hint">V5.17: ao vencer o tempo ou perder contato, a mandíbula retorna gradualmente a160° e mantém PWM, além do prazo manual. Não é corte de potência. Retomada exige conferência; rotação mantém parada anterior.</p>
+    <label><input id="external-power-off" type="checkbox"> Confirmei potência dos servos desligada para liberar o sinal da mandíbula. Não conectar USB junto com a fonte.</label>
+    <button id="external-release" class="stop" disabled>Liberar PWM — somente com servos sem energia</button>
+    <label for="external-target">Ângulo manual</label><input id="external-target" type="range" min="125" max="180" value="180" step="1" disabled><output id="external-target-value">180°</output>
+    <label for="external-speed">Velocidade · graus/s</label><input id="external-speed" type="range" min="0" max="180" value="5" step="1"><output id="external-speed-value">5°/s</output>
+    <p id="external-status" class="muted">Exige V5.16 e liberação específica. Inicialização PCA continua sem acionar esses canais. Desabilite a sessão atual antes de trocar de modo.</p>
+  </section>
+</div>
+  <section id="tab-dashboard" class="tab" hidden>
+<div hidden id="legacy-dashboard-controls">    <section class="panel" style="margin-bottom:16px"><div class="panel-heading"><h2>Bancada física · 15 canais da cabeça</h2><span class="badge neutral">PCA SEPARADA DOS EXTERNOS</span></div>
+      <p class="hint">Os botões de passo ficam em neutro ±2°. O slider usa a faixa do código. V5.15 permite habilitar por 60 s e regular a velocidade. Um canal por sessão; mandíbula e pescoço bloqueados. Arrastar não renova a sessão.</p>
+      <label for="manual-h-axis">Eixo a validar</label><select id="manual-h-axis"><option value="olho_d_h">Direito horizontal · CH8</option><option value="olho_e_h">Esquerdo horizontal · CH4</option></select>
+      <p id="manual-h-status" class="muted">Bancada ainda não consultada. O editor permanece simulado.</p>
+      <div class="actions"><button id="manual-h-minus" class="secondary" disabled>Solicitar −1° real</button><button id="manual-h-plus" class="secondary" disabled>Solicitar +1° real</button></div>
+      <label for="physical-slider">Slider físico do canal selecionado · faixa do código</label>
+      <p id="physical-slider-limits" class="hint">Limites carregados do código, sem alterar a calibração.</p>
+      <input id="physical-slider" type="range" min="67" max="103" step="1" value="85" disabled aria-describedby="physical-slider-limits physical-slider-status">
+      <output id="physical-slider-value" for="physical-slider">85 graus</output>
+      <label for="physical-speed">Velocidade física · graus por segundo</label>
+      <input id="physical-speed" type="range" min="1" max="10" step="1" value="10" disabled><output id="physical-speed-value" for="physical-speed">10°/s</output>
+      <p id="physical-slider-status" class="muted">Requer V5.14 e liberação específica. O editor de sequências continua simulado.</p>
+      <button id="physical-slider-stop" class="stop" disabled>Encerrar slider · watchdog de 1 s</button>
+      <p class="hint">Limites extraídos do código; a faixa mecânica e as colisões ainda exigem validação. Comece com pequenos deslocamentos.</p>
+      <p class="hint">Após o primeiro alvo, esse eixo fica reservado até desabilitar PWM. Para trocar de eixo, encerre a sessão e habilite novamente. A habilitação envia somente os neutros dos canais PCA, sem attach da mandíbula. Valores são comandados, sem sensor de posição.</p>
+      <button id="head-events" class="secondary">Consultar histórico da cabeça</button><pre id="head-event-log" class="muted" style="white-space:pre-wrap;max-height:220px;overflow:auto">Histórico disponível na V5.13, sem enviar movimentos.</pre>
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>Conexão e habilitação dos servos</h2><button id="hardware-connect" class="secondary">Conectar / consultar cabeça</button></div>
+      <p id="hardware-state" class="muted">Hardware ainda não consultado nesta sessão.</p>
+      <label><input id="head-power-confirm" type="checkbox"> Conferi a alimentação lógica/potência e mecânica da PCA; a versão corrigida envia somente os neutros PCA. Mandíbula e pescoço bloqueados.</label>
+      <label for="head-duration">Tempo de habilitação PCA</label><select id="head-duration" disabled><option value="15">15 s</option><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+      <div class="actions"><button id="head-pwm-enable" class="secondary" disabled>Habilitar PCA · até 20 s</button><button id="head-pwm-disable" class="stop" disabled>Desabilitar PWM da cabeça</button></div>
+      <p class="hint">Bancada dos 15 canais PCA, com mandíbula e pescoço bloqueados. Os 5 V continuam presentes; Wi-Fi e OTA ficam ativos. Sem confirmação da PCA, o estado é falha/desconhecido. Outros membros não estão incluídos.</p>
+      <div class="actions"><button id="servos-enable-all" class="secondary" disabled>Habilitar todos os servos</button><button id="servos-disable-all" class="stop" disabled>Desabilitar PWM de todos</button></div>
+      <p class="hint">Os botões globais permanecem indisponíveis. Na versão corrigida, habilitar envia os neutros PCA e pode movimentar esses canais; manutenção de boot não inicializa atuadores. Desabilitar PWM não corta os 5 V; a potência não é medida pelo software.</p>
+    </section>
+</div>    <div class="section-title"><h2>Estado do sistema</h2><span id="observed-at">Aguardando leitura</span></div>
+    <div id="status-cards" class="status-grid"></div><section class="panel" id="device-monitor">
+ <h2>Diagnóstico dos ESP32</h2>
+ <p>O histórico distingue perda de resposta, mudança de boot e motivo de pausa informado pelo firmware.</p>
+ <div id="device-monitor-cards" class="status-grid"></div>
+ <p id="device-monitor-camera" role="status"></p>
+ <details open><summary>Log por Wi-Fi</summary>
+ <p>Eventos internos recebidos por Wi-Fi. Os firmwares de diagnóstico registram reinícios, pausas e falhas de comunicação.</p>
+ <div class="actions"><button id="device-monitor-refresh">Consultar ESPs agora</button><button id="device-head-events">Ler eventos internos da cabeça</button></div>
+ <pre id="device-monitor-events" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></pre>
+ <details><summary>Eventos internos do tronco</summary><pre id="device-trunk-events-log" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></pre></details>
+ <details><summary>Eventos internos do braço esquerdo</summary><pre id="device-arm-e-events-log" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></pre></details>
+ <details><summary>Eventos internos do braço direito</summary><pre id="device-arm-d-events-log" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></pre></details>
+ <pre id="device-head-events-log" style="max-height:16rem;overflow:auto;white-space:pre-wrap" hidden></pre></details>
+ <details><summary>Monitor serial USB · 115200</summary>
+ <p>Abrir a porta pode reiniciar o ESP32. Use em manutenção com os atuadores sem energia e sem alimentar a placa ao mesmo tempo pela fonte e pelo USB.</p>
+ <label><input type="checkbox" id="device-serial-confirm"> Placa em manutenção e atuadores sem energia</label>
+ <div class="actions"><button id="device-serial-open" disabled>Abrir porta serial</button><button id="device-serial-close" disabled>Fechar porta</button></div>
+ <p id="device-serial-status" role="status"></p>
+ <pre id="device-serial-log" style="max-height:16rem;overflow:auto;white-space:pre-wrap"></pre>
+ </details>
+ </section><section class="panel"><h2>Microfone INMP441 na cabeca</h2><p>3V3/GND; V5.29: SCK13, WS14, SD27; L/R no GND. Captacao independente dos servos.</p><div class="actions"><button id="mic-connect" class="secondary">Consultar microfone</button><button id="mic-test" class="primary" disabled>Testar captacao sem conversa</button><button id="mic-conversation" class="secondary" disabled>Ativar conversa</button><button id="mic-stop" class="stop" disabled>Parar microfone</button><button id="mic-sample" class="secondary" disabled>Ouvir amostra de teste</button></div><p id="mic-status">Aguarda firmware de audio e consulta. O microfone inicia desligado.</p><meter id="mic-level" min="0" max="32768" value="0" aria-label="Nivel RMS do microfone"></meter><p id="mic-metrics" class="hint">Diagnostico mantem somente os ultimos10s em memoria, sem Whisper/Qwen/TTS. Conversa usa o fluxo de audio existente.</p><audio id="mic-player" controls hidden></audio></section>
+    <div class="dashboard-bottom"><section class="panel"><div class="panel-heading"><h2>Visão do Robertão</h2><button id="camera-toggle" class="secondary">Abrir prévia</button></div><div class="camera-stage"><img id="camera" alt="Imagem corrigida da câmera esquerda com recorte YOLO" hidden><p id="camera-caption">Prévia pausada. Reutiliza o quadro do servidor, sem iniciar outra captura.</p></div><a href="/monitor" target="_blank" rel="noopener">Abrir monitor de visão ↗</a></section><section class="panel"><h2>Condições desta fase</h2><ul class="conditions"><li>Banco de testes local ao backend Windows.</li><li>Destino futuro: mesmo Python e SQLite no iMac.</li><li>Cabeça, braços e estômago sem transporte físico no painel.</li><li>Qwen e pose ainda não comandam esta biblioteca.</li><li>Colisões, velocidades e acelerações físicas pendentes.</li></ul><p class="muted">A parada da simulação não é uma parada física de emergência.</p></section></div>
+  </section>
+
+  <section id="tab-connection" class="tab" hidden><section class="panel"><h2>Conectar e liberar em grupo</h2>
+<p>Marque os membros que quer controlar. A primeira liberação pode mover os servos às posições iniciais.</p>
+<div id="robot-members"></div>
+<label>Tempo de liberação <select id="robot-duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> s</label>
+<div class="actions"><button id="robot-connect">Consultar todos</button><button id="robot-enable">Conectar e liberar selecionados</button><button id="robot-pause" class="stop">Pausar grupo</button></div>
+<p id="robot-connection-status" role="status"></p></section><div id="robot-individual-connection"><section class="panel"><h2>Atualizacao por Wi-Fi, sem USB</h2><p>Para manutencao, alimente somente a ESP32 com a fonte de5V. Mantenha todas as fontes dos servos desligadas, inclusive os8V do vertical, e a PCA inteira sem VCC e V+. Reinicie somente a ESP32 nessas condicoes para iniciar em manutencao. Nao conecte USB junto da fonte. A atualizacao e feita pela rede, com identidade e versao conferidas; Conectar nao instala firmware.</p></section><section class="panel"><h2>Cabeca: conectar, liberar, desligar</h2>
+<p>Uma unica liberacao para os sliders e os subprogramas da cabeca.</p>
+<label>Tempo de liberacao<select id="unified-duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> segundos</label>
+<input id="unified-confirm" type="checkbox" checked hidden>
+<div class="actions"><button id="unified-connect" class="secondary">1. Conectar cabeca</button><button id="unified-enable" class="primary" disabled>2. Liberar servos e subprogramas</button><button id="unified-off" class="stop" disabled>3. Desligar servos (cancelar sinais)</button></div>
+<p id="unified-status">Desconectada. Conectar apenas consulta; nao movimenta.</p><p id="unified-off-note" class="hint">Cancelamento de sinais exige firmwareV5.25. Os 5 V permanecem ligados.</p>
+<details><summary>Diagnostico e manutencao avancada</summary><p id="unified-diagnostics" class="hint">Aguardando leitura.</p><label><input id="unified-poweroff" type="checkbox"> PCA inteira/servos sem energia, para manutencao.</label><button id="unified-release" class="secondary">Preparar manutencao com potencia desligada</button></details>
+</section><section class="panel"><h2>Tronco</h2><p>Conecte a placa, libere os seis servos e controle pelos sliders do editor.</p><label>Tempo de habilitacao<select id="trunk-duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> segundos (quando o limite geral estiver ativo)</label><div class="actions"><button id="trunk-connect" class="secondary">1. Conectar tronco</button><button id="trunk-enable" class="primary" disabled>2. Liberar os servos</button><button id="trunk-disable" class="stop" disabled>3. Desligar sinais</button></div><p id="trunk-status">Tronco desconectado.</p></section><section class="panel"><h2>Braco esquerdo</h2><p>Conecte o braco inteiro, libere os oito servos e controle pelos sliders.</p><label>Tempo<select id="arm-e-duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> segundos quando o prazo geral estiver ativo</label><div class="actions"><button id="arm-e-connect" class="secondary">1. Conectar braco esquerdo</button><button id="arm-e-enable" class="primary" disabled>2. Liberar os servos</button><button id="arm-e-disable" class="stop" disabled>3. Desligar sinais</button></div><p id="arm-e-status">Placa ainda nao identificada. Sem atuacao automatica.</p></section><section class="panel"><h2>Braco direito</h2><p>Conecte o braco inteiro, libere os oito servos e controle pelos sliders.</p><label>Tempo<select id="arm-d-duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> segundos quando o prazo geral estiver ativo</label><div class="actions"><button id="arm-d-connect" class="secondary">1. Conectar braco direito</button><button id="arm-d-enable" class="primary" disabled>2. Liberar os servos</button><button id="arm-d-disable" class="stop" disabled>3. Desligar sinais</button></div><p id="arm-d-status">Placa ainda nao identificada. Sem atuacao automatica.</p></section></div></section>
+<section id="tab-editor" class="tab"><section id="editor-head-controls" class="panel"><h2>Controle manual da cabeca</h2><label>Velocidade geral (graus/s;0=direta)<input id="unified-speed" type="range" min="0" max="180" step="1" value="10"><output id="unified-speed-value">10 graus/s</output></label><input id="unified-live" type="checkbox" hidden disabled><p>Use Conectar e Liberar na aba Conexao. A mesma sessao controla sliders e subprogramas.</p><button id="unified-stop" class="stop" disabled>Pausar e manter posicao</button></section><section id="editor-trunk-controls" class="panel" hidden><h2>Controle manual do tronco</h2><p>Uma liberacao controla os seis servos. Carregar e salvar poses nao movimenta.</p><label>Velocidade do tronco (graus/s;0=direta)<input id="trunk-speed" type="range" min="0" max="180" value="10" step="1"><output id="trunk-speed-value">10 graus/s</output></label><p id="trunk-speed-note" class="hint">0 = direto, sem rampa;1-180 = graus/s de comando.</p><button id="trunk-pause" class="stop" disabled>Pausar e manter posicao</button></section><section id="editor-arm-e-controls" class="panel" hidden><h2>Controle manual do braco esquerdo</h2><p>Uma liberacao controla os oito servos. Velocidade independente para este braco.</p><label>Velocidade (graus/s;0=direta)<input id="arm-e-speed" type="range" min="0" max="180" step="1" value="10"><output id="arm-e-speed-value">10 graus/s</output></label><button id="arm-e-pause" class="stop" disabled>Pausar mantendo posicao</button></section><section id="editor-arm-d-controls" class="panel" hidden><h2>Controle manual do braco direito</h2><p>Uma liberacao controla os oito servos. Velocidade independente para este braco.</p><label>Velocidade (graus/s;0=direta)<input id="arm-d-speed" type="range" min="0" max="180" step="1" value="10"><output id="arm-d-speed-value">10 graus/s</output></label><button id="arm-d-pause" class="stop" disabled>Pausar mantendo posicao</button></section>
+    <section class="panel"><h3>Subprogramas e sequências do robô</h3>
+<div class="actions"><button id="robot-load-main" class="secondary">Atualizar lista</button><button id="robot-main-pause" class="stop">Pausar grupo</button></div>
+<div id="robot-main-programs"></div><p id="robot-main-status" role="status"></p></section>
+    <section class="panel">      <h3>Movimentos historicos</h3><p>Com controle fisico marcado, botoes enviam poses; sem ele, apenas previa. Editar carrega a pose nos sliders; Salvar expressao substitui a pose usada pelo botao. Salvar nao envia movimento.</p><div id="preset-buttons" class="preset-grid"></div>
+    </section>
+<div hidden id="legacy-editor-controls">    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-heading"><h2>Controle manual da cabeça no editor</h2><button id="editor-connect" class="secondary">Conectar / consultar cabeça</button></div>
+      <label><input id="editor-power-confirm" type="checkbox"> Conferi alimentação, mecânica livre e corte manual acessível.</label>
+      <label for="editor-duration">Tempo de habilitação PCA</label><select id="editor-duration" disabled><option value="15">15 s</option><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+      <div class="actions"><button id="editor-pwm-enable" class="secondary" disabled>Habilitar PCA</button><button id="editor-pwm-disable" class="stop" disabled>Desabilitar PWM</button></div>
+      <label><input id="editor-live" type="checkbox"> Controle físico manual pelos sliders e campos de ângulo do editor</label>
+      <label for="editor-speed">Velocidade física · graus por segundo</label><input id="editor-speed" type="range" min="1" max="10" step="1" value="10" disabled><output id="editor-speed-value" for="editor-speed">10°/s</output>
+      <p id="editor-live-status" class="muted">Editor virtual. O controle físico exige V5.15, PCA habilitada e liberação específica.</p>
+      <p class="hint">Um canal PCA por sessão. Mandíbula, pescoço e outros membros bloqueados neste controle. Somente ajustes manuais enviam alvos; carregar poses, salvar e simular continuam sem execução física.</p>
+    </section>
+</div>    <label id="expression-live-label" hidden><input id="expression-live" type="checkbox" disabled> Testar ajustes desta expressao no servo real (sessao fisica conferida; so ajustes manuais enviam alvos)</label><button id="save" class="secondary full">Salvar na biblioteca</button><p id="expression-editor-note" class="hint" hidden></p><div class="editor-grid">
+      <section class="panel joints-panel"><div class="panel-heading"><h2>Articulações</h2><span id="joint-count" class="muted"></span></div>
+        <label for="device" class="sr-only">Membro</label><select id="device"><option value="cabeca">Cabeça</option><option value="braco_e">Braço esquerdo</option><option value="braco_d">Braço direito</option><option value="estomago">Estômago e tronco</option></select>
+        <p class="hint">Marque as juntas que participarão de todos os keyframes.</p><div id="joints" class="joints-list"></div>
+      </section>
+      <section class="panel preview-panel"><div class="panel-heading"><h2>Prévia virtual</h2><span id="preview-state" class="badge neutral">EDIÇÃO</span></div>
+        <div class="stage">
+          <div class="stage-label">ROBERTÃO <span>/ ESQUEMA VIRTUAL</span></div>
+<svg id="robot-preview" class="robot" viewBox="0 0 460 360" role="img" aria-label="Esquema animado dos angulos comandados; sem sensor de posicao"><rect width="460" height="360" fill="#101a14"/><g id="viz-trunk" fill="#243d32" stroke="#91b794" stroke-width="2"><path d="M177 190H283L302 290H158Z"/><g transform="translate(177,202)"><g id="viz-arm-e"><rect x="-12" width="24" height="52" rx="8"/><g id="viz-elbow-e"><rect x="-10" y="48" width="20" height="43" rx="7"/><g transform="translate(0,90)"><g id="viz-wrist-e"><rect x="-15" width="30" height="25" rx="5"/><g transform="translate(-14,22)"><path id="viz-e-mindinho" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(-7,22)"><path id="viz-e-anelar" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(0,22)"><path id="viz-e-medio" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(7,22)"><path id="viz-e-indicador" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(14,22)"><path id="viz-e-polegar" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g></g></g></g></g></g><g transform="translate(283,202)"><g id="viz-arm-d"><rect x="-12" width="24" height="52" rx="8"/><g id="viz-elbow-d"><rect x="-10" y="48" width="20" height="43" rx="7"/><g transform="translate(0,90)"><g id="viz-wrist-d"><rect x="-15" width="30" height="25" rx="5"/><g transform="translate(-14,22)"><path id="viz-d-mindinho" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(-7,22)"><path id="viz-d-anelar" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(0,22)"><path id="viz-d-medio" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(7,22)"><path id="viz-d-indicador" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(14,22)"><path id="viz-d-polegar" d="M0 0V20" stroke-width="5" stroke-linecap="round"/></g></g></g></g></g></g><g id="viz-head"><path d="M170 69Q230 45 290 69L299 135Q283 176 230 179Q177 176 161 135Z"/><rect x="173" y="88" width="114" height="48" rx="20" fill="#0a1710"/><path id="viz-testa-e" d="M182 73L212 73"/><path id="viz-testa-d" d="M246 73L276 73"/><path id="viz-brow-e" d="M180 86L220 86"/><path id="viz-brow-d" d="M240 86L280 86"/><circle cx="201" cy="112" r="17" fill="#bdd8ba"/><circle id="eye-e" cx="201" cy="112" r="7" fill="#101910"/><path id="viz-upper-e" d="M184 100H218" stroke-width="8"/><path id="viz-lower-e" d="M186 126H216" stroke-width="6"/><ellipse id="viz-cheek-e" cx="201" cy="139" rx="13" ry="4"/><circle cx="259" cy="112" r="17" fill="#bdd8ba"/><circle id="eye-d" cx="259" cy="112" r="7" fill="#101910"/><path id="viz-upper-d" d="M242 100H276" stroke-width="8"/><path id="viz-lower-d" d="M244 126H274" stroke-width="6"/><ellipse id="viz-cheek-d" cx="259" cy="139" rx="13" ry="4"/><path id="viz-lip" d="M212 151H248"/><path id="viz-jaw" d="M210 157Q230 174 250 157" fill="#14231a"/></g></g></svg><p class="hint">Visualizacao ilustrativa dos angulos comandados. Nao confirma movimento fisico nem colisao. Vertical CH10:0 cima,120 baixo e60 reto; requer V5.27.</p>
+          <div class="stage-footer"><i class="dot"></i> SEM PWM / SEM ENVIO ÀS ESP32 <span>Ilustração sem escala mecânica</span></div>
+        </div>
+        <div class="dial-row"><div><span class="eyebrow">JUNTA EM DESTAQUE</span><h3 id="focused-name">Olho direito horizontal</h3><p id="focused-source" class="muted"></p></div><div class="dial"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 58A38 38 0 0 1 88 58" fill="none" stroke="#304338" stroke-width="6"/><line id="needle" x1="50" y1="58" x2="50" y2="22" stroke="#b3f5b6" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="58" r="5" fill="#b3f5b6"/></svg><strong id="focused-angle">85°</strong></div></div>
+        <div class="preview-values" id="preview-values"></div>
+      </section>
+
+    </div>
+
+  </section>
+
+<section id="tab-safety" class="tab" hidden><section class="panel"><h2>Tempos gerais do painel</h2><p>Mesma configuracao para todos os membros com controle fisico integrado. Limites de angulo, falha de hardware e parada manual permanecem ativos.</p><form id="safety-login"><label>Senha<input id="safety-password" type="password" autocomplete="current-password"></label><button class="primary">Desbloquear</button></form><p id="safety-report">Acesso restrito.</p><div id="safety-controls" hidden><label><input id="safety-connection" type="checkbox" checked> Usar limite por falta de comunicacao dos membros</label><label><input id="safety-pwm" type="checkbox" checked> Usar prazo de habilitacao dos servos</label><p>Desmarcar suspende esse limite ate restaurar. Preferencia salva no Python; reaplicada na proxima liberacao explicita apos reinicio de uma placa. Alterar nao habilita nem retoma movimentos.</p><label><input id="safety-confirm" type="checkbox"> Supervisao presencial e corte fisico acessivel</label><button id="safety-apply" class="stop">Aplicar em todos os membros</button><button id="safety-restore" class="primary">Restaurar todos os tempos</button><button id="safety-read" class="secondary">Consultar confirmacoes</button><button id="safety-lock" class="secondary">Bloquear acesso</button><div id="safety-members"></div><section class="panel"><h2>Limites dos servos por membro</h2><p>Edite minimo e maximo de0 a180 graus. Valores salvos permanentemente, sem prazo. Salvar nao envia comandos: entra na proxima habilitacao do membro. Centro e inicial permanecem iguais e devem caber na faixa escolhida.</p><p>Bracos e tronco precisam do firmware com limites configuraveis para ultrapassar as faixas antigas. O painel informa a incompatibilidade antes de habilitar. Servos sem calibracao aparecem identificados, sem ativacao automatica.</p><button id="safety-limits-reload" class="secondary">Recarregar limites salvos</button><p id="safety-limits-status"></p><div id="safety-limits-members"></div></section></div></section></section>
+<section id="tab-sequences" class="tab" hidden>      <section class="panel sequence-panel"><div class="panel-heading"><h2>Sequência</h2><span id="revision" class="badge neutral">RASCUNHO</span></div>
+        <label for="name">Nome do movimento</label><input id="name" maxlength="100" value="Meu primeiro movimento">
+        <label for="description">Descrição</label><textarea id="description" maxlength="2000" rows="2" placeholder="Objetivo da sequência e observações…"></textarea>
+        <label for="profile">Interpolação entre poses</label><select id="profile"><option value="smooth">Suave · acelera e desacelera</option><option value="linear">Linear · velocidade constante</option></select>
+        <p class="hint">A duração define a velocidade. A prévia calcula os picos de velocidade e aceleração; não são limites físicos aprovados.</p>
+        <label for="frame-time">Tempo do próximo keyframe (ms)</label><input id="frame-time" type="number" min="0" max="120000" step="100" value="0">
+        <button id="add-frame" class="secondary full">＋ Capturar pose em keyframe</button>
+        <div class="sequence-summary"><span id="frame-summary">0 keyframes</span><span id="duration">0,0 s</span></div>
+        <button id="validate" class="secondary full">Verificar trajetória</button>
+        <div class="actions"><button id="play" class="primary">▶ Simular</button><button id="stop" class="stop" disabled>■ Parar prévia</button></div>
+        <button id="sequence-save" class="secondary full">Salvar sequencia</button><div id="metrics" class="metrics">Crie pelo menos duas poses, começando em 0 ms.</div>
+      </section>    <section class="panel timeline-panel"><div class="panel-heading"><h2>Timeline <span class="muted">/ keyframes sincronizados</span></h2><span class="muted">Clique em uma pose para editar e recapturar</span></div><div class="timeline-ruler"><span>INÍCIO</span><div></div><span id="timeline-end">0 ms</span></div><div id="frames" class="frames"><p class="empty">Sua sequência começa com uma pose. Ajuste os ângulos e capture o primeiro keyframe em 0 ms.</p></div><progress id="progress" max="1" value="0" aria-label="Progresso da simulação"></progress></section></section>
+  <section id="tab-library" class="tab" hidden><div class="section-title"><h2>Biblioteca de movimentos</h2><div><label for="import-file" class="button secondary">↑ Importar JSON</label><input id="import-file" type="file" accept="application/json,.json" hidden><button id="refresh-library" class="secondary">Atualizar</button></div></div><p class="muted">Revisões preservadas em SQLite. Salvar, importar e carregar nunca executa o movimento.</p><div id="library" class="library-grid"></div></section>
+  <section id="tab-calibration" class="tab" hidden><section class="panel"><h2>Calibracao restrita</h2>
+ <form id="calibration-login"><label>Senha<input id="calibration-password" type="password" autocomplete="current-password" maxlength="128"></label><button type="submit" class="primary">Desbloquear por10min</button></form>
+ <p id="calibration-status">Acesso restrito. Salvar nao move motores; aplicado na proxima habilitacao.</p>
+ <div id="calibration-content" hidden><button id="calibration-save" class="primary">Salvar revisao para proxima habilitacao</button><button id="calibration-logout" class="secondary">Bloquear</button><div id="calibration-fields"></div></div>
+ </section></section><footer class="page-footer"><span><i class="dot"></i> Editor: previa e controle manual supervisionado</span><span>Biblioteca no Python · Sem corte dos 5 V</span></footer>
+<section id="tab-robot-general" class="tab" hidden>
+<section class="panel"><p>Libere os membros na aba Conexão. Membros sem sessão ficam com os sliders bloqueados.</p>
+<label for="robot-speed">Velocidade geral <output id="robot-speed-value" for="robot-speed">10°/s</output></label>
+<input id="robot-speed" type="range" min="0" max="180" step="1" value="10">
+<p id="robot-speed-note" class="hint">0 = direta, sem rampa. A velocidade vale para os sliders, poses e sequências do grupo.</p>
+<button id="robot-general-pause" class="stop">Pausar grupo</button><p id="robot-status" role="status"></p></section>
+<div id="robot-sliders" class="robot-grid"></div>
+</section>
+<section id="tab-robot-poses" class="tab" hidden>
+<section class="panel"><h2>Salvar a posição comandada</h2>
+<p>Ajuste os sliders e aguarde os membros chegarem às posições comandadas. O subprograma grava os membros liberados.</p>
+<label>Nome <input id="robot-pose-name" maxlength="100"></label>
+<div class="actions"><button id="robot-save-pose">Salvar posição</button><button id="robot-new-pose" class="secondary">Nova pose</button><button id="robot-pose-pause" class="stop">Pausar grupo</button></div>
+<div id="robot-programs"></div><p id="robot-program-status" role="status"></p></section>
+<div id="robot-pose-sliders" class="robot-grid"></div>
+</section>
+<section id="tab-robot-sequences" class="tab" hidden>
+<section class="panel"><h2>Ordenar poses</h2>
+<p>Cada passo aguarda os ângulos comandados no firmware e a pausa escolhida. Os servos não informam a posição física.</p>
+<label>Nome da sequência <input id="robot-sequence-name" maxlength="100"></label>
+<label>Pausa após cada pose (ms) <input id="robot-settle" type="number" min="0" max="5000" step="100" value="500"></label>
+<div class="actions"><select id="robot-step-choice" aria-label="Pose existente"></select><button id="robot-add-step" class="secondary">Adicionar pose</button></div>
+<div class="actions"><input id="robot-step-name" maxlength="100" aria-label="Nome da pose capturada" placeholder="Nome da nova pose"><button id="robot-capture-step" class="secondary">Capturar posição e adicionar</button></div>
+<ol id="robot-steps"></ol>
+<div class="actions"><button id="robot-save-sequence">Salvar sequência</button><button id="robot-new-sequence" class="secondary">Nova sequência</button><button id="robot-sequence-pause" class="stop">Pausar grupo</button></div>
+<div id="robot-sequence-programs"></div><p id="robot-sequence-status" role="status"></p></section>
+<div id="robot-sequence-sliders" class="robot-grid"></div>
+</section>
+<section id="tab-camera-control" class="tab" hidden>
+<section class="panel">
+ <label>Modo de controle <select id="camera-mode">
+ <option value="remote" selected>3 - Remoto pelo painel</option>
+ <option value="camera">2 - Controle por câmera</option>
+ <option value="autonomous" disabled>1 - Autônomo (etapa futura)</option>
+ </select></label>
+ <p>Para prévia, enquadre apenas uma pessoa com rosto, mãos e quadris visíveis. Use a câmera do PC pelo endereço local do painel.</p>
+ <div class="actions"><button id="camera-preview">Iniciar câmera (prévia)</button><button id="camera-stop" class="stop">Parar câmera e teste</button></div>
+ <p id="camera-status" role="status">Câmera desligada.</p>
+ <div id="camera-preview-area" hidden style="position:relative;width:min(100%,640px);line-height:0">
+  <video id="camera-video" muted playsinline hidden style="width:100%;border-radius:10px"></video>
+  <canvas id="camera-overlay" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+ </div>
+ <div class="actions">
+  <label>Marcações na imagem <select id="camera-overlay-filter">
+   <option value="all">Todos os movimentos</option>
+   <option value="body">Ombros, cotovelos e tronco</option>
+   <option value="hands">Mãos e punhos</option>
+   <option value="face">Rosto e pescoço</option>
+   <option value="selected">Somente o eixo selecionado</option>
+  </select></label>
+ </div>
+ <p class="hint">Azul indica o lado esquerdo anatômico, laranja o direito, verde o centro e amarelo o eixo selecionado. As linhas mostram as referências usadas na estimativa.</p>
+</section>
+<section class="panel">
+ <h2>Conexão e controle pela câmera</h2>
+ <div class="actions"><button id="camera-connect-robot">Consultar todo o robô</button><button id="camera-release-robot">Liberar todo o robô</button></div>
+ <p id="camera-connection-status" role="status"></p>
+ <p>Libere os membros que vai usar. A primeira leitura de cada eixo define a referência. Sem leitura, o último alvo daquele eixo é mantido.</p>
+ <div class="actions">
+ <label>Eixo <select id="camera-axis"></select></label>
+ <label><input id="camera-invert" type="checkbox"> Inverter eixo destacado</label>
+ <label>Velocidade geral <input id="camera-speed" type="range" min="0" max="180" value="5" step="1"> <output id="camera-speed-value">5°/s</output></label>
+ <label><input id="camera-confirm" type="checkbox"> Conferi o espaço e o corte de energia para mover os membros liberados</label>
+ <label><input id="camera-auto-reconnect" type="checkbox"> Reconectar e retomar automaticamente</label>
+ <p>Em caso de perda de conexão, tenta retomar uma vez com os quatro membros na mesma sessão. Placa reiniciada exige liberação manual.</p>
+ <button id="camera-test" disabled>Iniciar controle do robô</button>
+ </div>
+ <p id="camera-test-state" role="status"></p>
+</section>
+<section class="panel"><h2>Prévia dos alvos</h2>
+<p>Os sentidos são hipóteses até a validação física. Eixos sem leitura confiável aparecem sem alvo.</p>
+<div id="camera-targets" class="robot-grid"></div></section>
+</section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

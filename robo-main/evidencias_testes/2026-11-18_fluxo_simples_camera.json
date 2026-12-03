@@ -1,0 +1,32 @@
+{
+  "head": {
+    "state": "connected",
+    "firmware": "V5.23-MANUTENCAO25-2026-11-18",
+    "atuadores_habilitados": false
+  },
+  "camera": {
+    "recebida": 97,
+    "processada": 97,
+    "idade_jpeg_s": 0.06,
+    "conectada": true
+  },
+  "jpeg": {
+    "status": 200,
+    "jpeg_bytes": 21979
+  },
+  "panel_new_html": true,
+  "openapi_new_action": true,
+  "pid": 20108,
+  "date": "2026-11-18",
+  "tests": {
+    "passed": 189,
+    "browser_controller": "V8 with mock DOM/transport; no hardware"
+  },
+  "firmware": {
+    "prepared": "V5.25",
+    "installed": "V5.23/app1",
+    "upload": "PENDING_EXPLICIT_APPROVAL"
+  },
+  "motion_commands_by_agent": false,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1"
+}

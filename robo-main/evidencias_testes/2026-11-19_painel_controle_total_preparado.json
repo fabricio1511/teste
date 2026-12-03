@@ -1,0 +1,31 @@
+{
+  "server_pid": 6468,
+  "baseline_tests": 238,
+  "current_tests": 246,
+  "firmwares_compiled": true,
+  "firmware_uploads_this_task": false,
+  "motor_commands_sent": false,
+  "real_safety_flags_changed": false,
+  "http": {
+    "/health": {
+      "status": 200,
+      "bytes": 349
+    },
+    "/painel": {
+      "status": 200,
+      "bytes": 26521,
+      "no_bench_inputs": true
+    },
+    "/painel/assets/tronco.js": {
+      "status": 200,
+      "bytes": 5807
+    },
+    "/painel/api/v1/trunk/status": {
+      "status": 200,
+      "bytes": 1499
+    },
+    "/painel/api/v1/safety/global": {
+      "status": 401
+    }
+  }
+}

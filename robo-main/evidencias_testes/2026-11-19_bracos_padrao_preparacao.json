@@ -1,0 +1,48 @@
+{
+  "status": "PREPARADO_NAO_INSTALADO",
+  "tests_offline": 284,
+  "tests_result": "PASS",
+  "baseline": {
+    "tests": 273,
+    "result": "1 failure before changes: right route test used actual local configuration; now explicitly isolated"
+  },
+  "firmware_compile": "both PASS core3.3.12",
+  "firmware_image_info": "both PASS esptool5.3.1 offline",
+  "http": {
+    "/health": 200,
+    "/painel": 200,
+    "/painel/assets/bracos.js?v=arms-normal72-61": 200,
+    "/openapi.json": 200,
+    "/painel/api/v1/control/catalog": 200,
+    "/painel/api/v1/arms/e/status": 200,
+    "/painel/api/v1/arms/d/status": 200
+  },
+  "server_pid": 16596,
+  "server_host": "0.0.0.0:3000",
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "calibration_revision_unchanged": 15,
+  "calibration_preserved": {
+    "left": {
+      "min": 80,
+      "max": 155,
+      "rest": 130,
+      "initial": 155
+    },
+    "right": {
+      "min": 25,
+      "max": 105,
+      "rest": 105,
+      "initial": 105
+    }
+  },
+  "right_firmware_new_fence": [
+    20,
+    120
+  ],
+  "physical_tests": "previous arm bench tests passed per user; new whole-arm firmware NOT tested physically",
+  "motor_commands_sent": false,
+  "uploads_performed": false,
+  "serial_opened": false,
+  "device_read_only": "both unavailable in this round; no inference about cause",
+  "rollback": "left V7.1/app0, right V6.0/app1 remain during planned OTA; original4MB verified backups retained"
+}

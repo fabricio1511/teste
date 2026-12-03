@@ -1,0 +1,919 @@
+﻿{
+    "previous_events":  [
+                            {
+                                "at":  1795705111.230649,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705111.3126278,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705119.2440383,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705120.057013,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705165.6032083,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705165.6032083,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  1299360207,
+                                "new":  46907018,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705165.6032083,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705166.0021482,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705166.0021482,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  3397122211,
+                                "new":  1794694279,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705166.0021482,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705335.7029834,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705335.6400175,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705339.3094842,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705339.3094842,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  46907018,
+                                "new":  1725529420,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705339.3094842,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705339.7253914,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705339.7253914,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1794694279,
+                                "new":  1170984163,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705339.7253914,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705344.804486,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705344.7874427,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705353.5089736,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705353.6005228,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705357.2865152,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705357.4264576,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705371.737642,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705371.708811,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705374.7159784,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705378.3790343,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  1725529420,
+                                "new":  3548772013,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705378.3790343,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705378.5509758,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705378.5509758,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1170984163,
+                                "new":  1435882580,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705378.5509758,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705383.1135068,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705383.0974889,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705385.2146797,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705385.2146797,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  3548772013,
+                                "new":  3307155505,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705385.2146797,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705388.3802478,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705388.3802478,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1435882580,
+                                "new":  1104383398,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705388.3802478,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705395.2600317,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705396.0750651,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705402.2944903,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705402.2944903,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  3307155505,
+                                "new":  3741612857,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705402.2944903,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705402.36617,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705402.36617,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1104383398,
+                                "new":  2354936139,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705402.36617,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705403.502153,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705403.855307,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705408.2807052,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705408.401582,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705413.6417115,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705413.613739,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705424.1738205,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  3741612857,
+                                "new":  3993316800,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705424.1738205,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705424.0435982,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  2354936139,
+                                "new":  3023890713,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705424.0435982,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705437.9724162,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "falha_pca",
+                                "pca_fault":  true
+                            },
+                            {
+                                "at":  1795705438.078938,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705476.285524,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705477.089528,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705480.7754967,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705480.7754967,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  3993316800,
+                                "new":  340802384,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705480.7754967,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705481.6180341,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705481.6180341,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  3023890713,
+                                "new":  1217704703,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705481.6180341,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705491.2243428,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705491.783359,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705495.0667326,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705495.4406958,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705495.4406958,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1217704703,
+                                "new":  1796021155,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705495.4406958,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705499.3122916,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  true,
+                                "reason":  "parada_manual",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705503.7435648,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705503.86225,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  true,
+                                "paused":  false,
+                                "reason":  "nenhum",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705509.665948,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705509.6810899,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "unavailable"
+                            },
+                            {
+                                "at":  1795705513.31849,
+                                "member":  "braco_e",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705513.31849,
+                                "member":  "braco_e",
+                                "kind":  "reboot",
+                                "old":  340802384,
+                                "new":  528288421,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705513.31849,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705513.5965757,
+                                "member":  "braco_d",
+                                "kind":  "connection",
+                                "value":  "connected"
+                            },
+                            {
+                                "at":  1795705513.5965757,
+                                "member":  "braco_d",
+                                "kind":  "reboot",
+                                "old":  1796021155,
+                                "new":  3079822250,
+                                "reset_reason":  null
+                            },
+                            {
+                                "at":  1795705513.5965757,
+                                "member":  "braco_d",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "manutencao",
+                                "pca_fault":  false
+                            },
+                            {
+                                "at":  1795705542.6593587,
+                                "member":  "braco_e",
+                                "kind":  "control",
+                                "active":  false,
+                                "paused":  false,
+                                "reason":  "falha_pca",
+                                "pca_fault":  true
+                            }
+                        ],
+    "samples":  [
+                    {
+                        "utc":  "2026-11-26T15:10:42.1718465Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:42.1790732Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:44.6111507Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:44.6131494Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:47.1654581Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:47.1744630Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:49.7428980Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:49.7428980Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:52.3062302Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:52.3070665Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:54.8669898Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:54.8669898Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:57.3234325Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:10:57.3289625Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:11:00.7893469Z",
+                        "side":  "e",
+                        "state":  "connected",
+                        "boot_id":  528288421,
+                        "firmware":  "V7.3-LIMITES-ESQUERDO-2026-11-23",
+                        "mac":  "88:57:21:E0:7F:0C",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  true,
+                        "motivo":  "falha_pca"
+                    },
+                    {
+                        "utc":  "2026-11-26T15:11:00.7893469Z",
+                        "side":  "d",
+                        "state":  "connected",
+                        "boot_id":  3079822250,
+                        "firmware":  "V6.1-PADRAO-DIREITO-2026-11-19",
+                        "mac":  "F4:2D:C9:6F:C2:10",
+                        "slot":  "app0",
+                        "ota_bytes":  1310720,
+                        "ota_estado":  2,
+                        "armado":  false,
+                        "ativa":  false,
+                        "falha_pca":  false,
+                        "motivo":  "manutencao"
+                    }
+                ]
+}

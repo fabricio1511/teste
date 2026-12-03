@@ -1,0 +1,17 @@
+{
+  "name": "robertron-acompanhamento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Robertron Motion Control no celular: controle pareado e acompanhamento",
+  "scripts": {
+    "apk": "node gerar_apk.mjs",
+    "test": "node --test testes/acompanhamento.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.0.1",
+    "@capacitor/core": "7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.0.1"
+  }
+}

@@ -1,0 +1,1873 @@
+{
+ "GET /painel": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/arms/{side}/status": {
+  "caminho": [
+   "side"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/calibration": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/camera-control/limits": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/connections": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/control/catalog": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/hardware": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/hardware/head/events": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/joints": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/microphone/sample.wav": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/microphone/status": {
+  "caminho": [],
+  "consulta": [
+   "refresh"
+  ],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/movements": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/movements/{id}": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [
+   "revision"
+  ],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/movements/{id}/export": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [
+   "revision"
+  ],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/movements/{id}/revisions": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/presets": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/robot-programs": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/safety": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/safety/global": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/safety/limits": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/safety/trunk": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/session": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/status": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/api/v1/trunk/status": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/assets/{filename}": {
+  "caminho": [
+   "filename"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "GET /painel/vision/{filename}": {
+  "caminho": [
+   "filename"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /audio_diagnostico": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/arms/{side}/connect": {
+  "caminho": [
+   "side"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/arms/{side}/control": {
+  "caminho": [
+   "side"
+  ],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "alvo",
+      "alvos",
+      "contato",
+      "parar",
+      "desabilitar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "angle": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Angle"
+    },
+    "axis": {
+     "default": 0,
+     "maximum": 7,
+     "minimum": 0,
+     "title": "Axis",
+     "type": "integer"
+    },
+    "boot": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "duration": {
+     "default": 60,
+     "title": "Duration",
+     "type": "integer"
+    },
+    "session": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "speed": {
+     "default": 10,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    },
+    "targets": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Targets"
+    },
+    "resume_command": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resume Command"
+    }
+   },
+   "required": [
+    "action",
+    "boot",
+    "session"
+   ],
+   "title": "ArmCommand",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/calibration/login": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "password": {
+     "maxLength": 128,
+     "minLength": 1,
+     "title": "Password",
+     "type": "string"
+    }
+   },
+   "required": [
+    "password"
+   ],
+   "title": "Login",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/calibration/logout": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/connect": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/external": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "alvo",
+      "desabilitar",
+      "retomar",
+      "liberar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "angle": {
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Angle",
+     "type": "integer"
+    },
+    "axis": {
+     "enum": [
+      "mandibula",
+      "pescoco_h"
+     ],
+     "title": "Axis",
+     "type": "string"
+    },
+    "boot_id": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot Id",
+     "type": "integer"
+    },
+    "confirmation": {
+     "enum": [
+      "EXTERNO_INICIAL_CONFERIDO",
+      "EXTERNO_MANUAL_UM_EIXO",
+      "POTENCIA_EXTERNA_DESLIGADA"
+     ],
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "duration_s": {
+     "default": 60,
+     "title": "Duration S",
+     "type": "integer"
+    },
+    "power_off": {
+     "default": false,
+     "title": "Power Off",
+     "type": "boolean"
+    },
+    "session": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "speed": {
+     "default": 5,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "axis",
+    "action",
+    "angle",
+    "boot_id",
+    "session",
+    "confirmation"
+   ],
+   "title": "ExternalManualRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/eyes/step": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "confirmation": {
+     "const": "BANCADA_H_UM_EIXO",
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "joint": {
+     "enum": [
+      "olho_d_h",
+      "olho_e_h"
+     ],
+     "title": "Joint",
+     "type": "string"
+    },
+    "step": {
+     "title": "Step",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "joint",
+    "step",
+    "confirmation"
+   ],
+   "title": "EyeStepRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/manual-pca": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "angle": {
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Angle",
+     "type": "integer"
+    },
+    "boot_id": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot Id",
+     "type": "integer"
+    },
+    "confirmation": {
+     "const": "SLIDER_PCA_LIMITES_CODIGO",
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "joint": {
+     "maxLength": 40,
+     "minLength": 1,
+     "title": "Joint",
+     "type": "string"
+    },
+    "session": {
+     "maximum": 4294967295,
+     "minimum": 1,
+     "title": "Session",
+     "type": "integer"
+    },
+    "source": {
+     "default": "bancada",
+     "enum": [
+      "bancada",
+      "editor"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "speed": {
+     "default": 10,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "joint",
+    "angle",
+    "boot_id",
+    "session",
+    "confirmation"
+   ],
+   "title": "FastSliderRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/pca/slider": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "angle": {
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Angle",
+     "type": "integer"
+    },
+    "boot_id": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot Id",
+     "type": "integer"
+    },
+    "confirmation": {
+     "const": "SLIDER_PCA_LIMITES_CODIGO",
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "joint": {
+     "maxLength": 40,
+     "minLength": 1,
+     "title": "Joint",
+     "type": "string"
+    },
+    "session": {
+     "maximum": 4294967295,
+     "minimum": 1,
+     "title": "Session",
+     "type": "integer"
+    },
+    "source": {
+     "default": "bancada",
+     "enum": [
+      "bancada",
+      "editor"
+     ],
+     "title": "Source",
+     "type": "string"
+    },
+    "speed": {
+     "default": 10,
+     "maximum": 10,
+     "minimum": 1,
+     "title": "Speed",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "joint",
+    "angle",
+    "boot_id",
+    "session",
+    "confirmation"
+   ],
+   "title": "PCASliderRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/pca/step": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "confirmation": {
+     "const": "BANCADA_PCA_UM_EIXO",
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "joint": {
+     "maxLength": 40,
+     "minLength": 1,
+     "title": "Joint",
+     "type": "string"
+    },
+    "step": {
+     "title": "Step",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "joint",
+    "step",
+    "confirmation"
+   ],
+   "title": "PCAStepRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/pwm": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "desabilitar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "confirmation": {
+     "const": "PCA_E_MANDIBULA_CONFERIDAS",
+     "title": "Confirmation",
+     "type": "string"
+    },
+    "duration_s": {
+     "default": 60,
+     "title": "Duration S",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "action",
+    "confirmation"
+   ],
+   "title": "HeadPWMRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/head/unified": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "retomar",
+      "alvos",
+      "contato",
+      "parar",
+      "manutencao",
+      "desabilitar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "boot": {
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "duration": {
+     "default": 60,
+     "title": "Duration",
+     "type": "integer"
+    },
+    "power_off": {
+     "default": false,
+     "title": "Power Off",
+     "type": "boolean"
+    },
+    "session": {
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "speed": {
+     "default": 10,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    },
+    "targets": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Targets",
+     "type": "object"
+    },
+    "resume_command": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resume Command"
+    }
+   },
+   "required": [
+    "action",
+    "boot",
+    "session"
+   ],
+   "title": "Command",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/hardware/servos": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/import": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "$defs": {
+    "Keyframe": {
+     "additionalProperties": false,
+     "properties": {
+      "targets": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "maxProperties": 40,
+       "minProperties": 1,
+       "title": "Targets",
+       "type": "object"
+      },
+      "time_ms": {
+       "maximum": 120000,
+       "minimum": 0,
+       "title": "Time Ms",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "targets"
+     ],
+     "title": "Keyframe",
+     "type": "object"
+    },
+    "Movement": {
+     "additionalProperties": false,
+     "properties": {
+      "calibration_revision": {
+       "default": "7221f07dde04f4accf4262b609b6a8339f1aaa8aa1b55c851e317125a1253746",
+       "title": "Calibration Revision",
+       "type": "string"
+      },
+      "description": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Description",
+       "type": "string"
+      },
+      "keyframes": {
+       "items": {
+        "$ref": "#/$defs/Keyframe"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "title": "Keyframes",
+       "type": "array"
+      },
+      "name": {
+       "maxLength": 100,
+       "minLength": 1,
+       "title": "Name",
+       "type": "string"
+      },
+      "profile": {
+       "default": "smooth",
+       "enum": [
+        "linear",
+        "smooth"
+       ],
+       "title": "Profile",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "keyframes"
+     ],
+     "title": "Movement",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "checksum": {
+     "title": "Checksum",
+     "type": "string"
+    },
+    "movement": {
+     "$ref": "#/$defs/Movement"
+    },
+    "schema_version": {
+     "const": 1,
+     "title": "Schema Version",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "schema_version",
+    "movement",
+    "checksum"
+   ],
+   "title": "ImportRequest",
+   "type": "object"
+  },
+  "status": 201
+ },
+ "POST /painel/api/v1/microphone/connect": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/microphone/control": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "diagnostico",
+      "conversa",
+      "parar"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "boot": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "action",
+    "boot"
+   ],
+   "title": "MicCommand",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/movements": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "$defs": {
+    "Keyframe": {
+     "additionalProperties": false,
+     "properties": {
+      "targets": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "maxProperties": 40,
+       "minProperties": 1,
+       "title": "Targets",
+       "type": "object"
+      },
+      "time_ms": {
+       "maximum": 120000,
+       "minimum": 0,
+       "title": "Time Ms",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "targets"
+     ],
+     "title": "Keyframe",
+     "type": "object"
+    },
+    "Movement": {
+     "additionalProperties": false,
+     "properties": {
+      "calibration_revision": {
+       "default": "7221f07dde04f4accf4262b609b6a8339f1aaa8aa1b55c851e317125a1253746",
+       "title": "Calibration Revision",
+       "type": "string"
+      },
+      "description": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Description",
+       "type": "string"
+      },
+      "keyframes": {
+       "items": {
+        "$ref": "#/$defs/Keyframe"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "title": "Keyframes",
+       "type": "array"
+      },
+      "name": {
+       "maxLength": 100,
+       "minLength": 1,
+       "title": "Name",
+       "type": "string"
+      },
+      "profile": {
+       "default": "smooth",
+       "enum": [
+        "linear",
+        "smooth"
+       ],
+       "title": "Profile",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "keyframes"
+     ],
+     "title": "Movement",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "expected_revision": {
+     "anyOf": [
+      {
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Expected Revision"
+    },
+    "movement": {
+     "$ref": "#/$defs/Movement"
+    }
+   },
+   "required": [
+    "movement"
+   ],
+   "title": "SaveRequest",
+   "type": "object"
+  },
+  "status": 201
+ },
+ "POST /painel/api/v1/movements/{id}/duplicate": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 201
+ },
+ "POST /painel/api/v1/presets/{id}/execute": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "retomar",
+      "alvos",
+      "contato",
+      "parar",
+      "manutencao",
+      "desabilitar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "boot": {
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "duration": {
+     "default": 60,
+     "title": "Duration",
+     "type": "integer"
+    },
+    "power_off": {
+     "default": false,
+     "title": "Power Off",
+     "type": "boolean"
+    },
+    "session": {
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "speed": {
+     "default": 10,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    },
+    "targets": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "title": "Targets",
+     "type": "object"
+    },
+    "resume_command": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resume Command"
+    }
+   },
+   "required": [
+    "action",
+    "boot",
+    "session"
+   ],
+   "title": "Command",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/robot-programs/poses": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "maxLength": 100,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "targets": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "maxProperties": 40,
+     "minProperties": 1,
+     "title": "Targets",
+     "type": "object"
+    }
+   },
+   "required": [
+    "name",
+    "targets"
+   ],
+   "title": "RobotPose",
+   "type": "object"
+  },
+  "status": 201
+ },
+ "POST /painel/api/v1/robot-programs/sequences": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "maxLength": 100,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "settle_ms": {
+     "default": 500,
+     "maximum": 5000,
+     "minimum": 0,
+     "title": "Settle Ms",
+     "type": "integer"
+    },
+    "steps": {
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "title": "Steps",
+     "type": "array"
+    }
+   },
+   "required": [
+    "name",
+    "steps"
+   ],
+   "title": "RobotSequence",
+   "type": "object"
+  },
+  "status": 201
+ },
+ "POST /painel/api/v1/safety": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "boot": {
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "contato": {
+     "title": "Contato",
+     "type": "boolean"
+    },
+    "prazo": {
+     "title": "Prazo",
+     "type": "boolean"
+    },
+    "session": {
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "ttl_s": {
+     "enum": [
+      0,
+      15,
+      30,
+      60
+     ],
+     "title": "Ttl S",
+     "type": "integer"
+    },
+    "wifi": {
+     "title": "Wifi",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "contato",
+    "wifi",
+    "prazo",
+    "ttl_s",
+    "boot",
+    "session"
+   ],
+   "title": "SafetyRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/safety/global": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "connection_timeout": {
+     "title": "Connection Timeout",
+     "type": "boolean"
+    },
+    "pwm_timeout": {
+     "title": "Pwm Timeout",
+     "type": "boolean"
+    },
+    "revision": {
+     "minimum": 0,
+     "title": "Revision",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "connection_timeout",
+    "pwm_timeout",
+    "revision"
+   ],
+   "title": "GlobalTimingRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/safety/trunk": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "boot": {
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "contato": {
+     "title": "Contato",
+     "type": "boolean"
+    },
+    "prazo": {
+     "title": "Prazo",
+     "type": "boolean"
+    },
+    "session": {
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "wifi": {
+     "title": "Wifi",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "contato",
+    "wifi",
+    "prazo",
+    "boot",
+    "session"
+   ],
+   "title": "TrunkSafetyRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/simulations": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "$defs": {
+    "Keyframe": {
+     "additionalProperties": false,
+     "properties": {
+      "targets": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "maxProperties": 40,
+       "minProperties": 1,
+       "title": "Targets",
+       "type": "object"
+      },
+      "time_ms": {
+       "maximum": 120000,
+       "minimum": 0,
+       "title": "Time Ms",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "targets"
+     ],
+     "title": "Keyframe",
+     "type": "object"
+    },
+    "Movement": {
+     "additionalProperties": false,
+     "properties": {
+      "calibration_revision": {
+       "default": "7221f07dde04f4accf4262b609b6a8339f1aaa8aa1b55c851e317125a1253746",
+       "title": "Calibration Revision",
+       "type": "string"
+      },
+      "description": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Description",
+       "type": "string"
+      },
+      "keyframes": {
+       "items": {
+        "$ref": "#/$defs/Keyframe"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "title": "Keyframes",
+       "type": "array"
+      },
+      "name": {
+       "maxLength": 100,
+       "minLength": 1,
+       "title": "Name",
+       "type": "string"
+      },
+      "profile": {
+       "default": "smooth",
+       "enum": [
+        "linear",
+        "smooth"
+       ],
+       "title": "Profile",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "keyframes"
+     ],
+     "title": "Movement",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "execution": {
+     "const": "simulation",
+     "default": "simulation",
+     "title": "Execution",
+     "type": "string"
+    },
+    "movement": {
+     "$ref": "#/$defs/Movement"
+    }
+   },
+   "required": [
+    "movement"
+   ],
+   "title": "SimulationRequest",
+   "type": "object"
+  },
+  "status": 201
+ },
+ "POST /painel/api/v1/simulations/validate": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "$defs": {
+    "Keyframe": {
+     "additionalProperties": false,
+     "properties": {
+      "targets": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "maxProperties": 40,
+       "minProperties": 1,
+       "title": "Targets",
+       "type": "object"
+      },
+      "time_ms": {
+       "maximum": 120000,
+       "minimum": 0,
+       "title": "Time Ms",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "targets"
+     ],
+     "title": "Keyframe",
+     "type": "object"
+    },
+    "Movement": {
+     "additionalProperties": false,
+     "properties": {
+      "calibration_revision": {
+       "default": "7221f07dde04f4accf4262b609b6a8339f1aaa8aa1b55c851e317125a1253746",
+       "title": "Calibration Revision",
+       "type": "string"
+      },
+      "description": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Description",
+       "type": "string"
+      },
+      "keyframes": {
+       "items": {
+        "$ref": "#/$defs/Keyframe"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "title": "Keyframes",
+       "type": "array"
+      },
+      "name": {
+       "maxLength": 100,
+       "minLength": 1,
+       "title": "Name",
+       "type": "string"
+      },
+      "profile": {
+       "default": "smooth",
+       "enum": [
+        "linear",
+        "smooth"
+       ],
+       "title": "Profile",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "keyframes"
+     ],
+     "title": "Movement",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "execution": {
+     "const": "simulation",
+     "default": "simulation",
+     "title": "Execution",
+     "type": "string"
+    },
+    "movement": {
+     "$ref": "#/$defs/Movement"
+    }
+   },
+   "required": [
+    "movement"
+   ],
+   "title": "SimulationRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "POST /painel/api/v1/simulations/{id}/cancel": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/trunk/connect": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": null,
+  "status": 200
+ },
+ "POST /painel/api/v1/trunk/control": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "action": {
+     "enum": [
+      "habilitar",
+      "alvo",
+      "alvos",
+      "contato",
+      "parar",
+      "desabilitar_pwm"
+     ],
+     "title": "Action",
+     "type": "string"
+    },
+    "amplitude": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Amplitude"
+    },
+    "angle": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Angle"
+    },
+    "axis": {
+     "default": 0,
+     "maximum": 5,
+     "minimum": 0,
+     "title": "Axis",
+     "type": "integer"
+    },
+    "boot": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Boot",
+     "type": "integer"
+    },
+    "confirmed": {
+     "default": false,
+     "title": "Confirmed",
+     "type": "boolean"
+    },
+    "duration": {
+     "default": 60,
+     "title": "Duration",
+     "type": "integer"
+    },
+    "session": {
+     "maximum": 4294967295,
+     "minimum": 0,
+     "title": "Session",
+     "type": "integer"
+    },
+    "speed": {
+     "default": 1,
+     "maximum": 180,
+     "minimum": 0,
+     "title": "Speed",
+     "type": "integer"
+    },
+    "targets": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Targets"
+    },
+    "resume_command": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Resume Command"
+    }
+   },
+   "required": [
+    "action",
+    "boot",
+    "session"
+   ],
+   "title": "TrunkCommand",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/calibration": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "joints": {
+     "additionalProperties": true,
+     "title": "Joints",
+     "type": "object"
+    },
+    "revision": {
+     "minimum": 0,
+     "title": "Revision",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "revision",
+    "joints"
+   ],
+   "title": "CalibrationSave",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/movements/{id}": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": {
+   "$defs": {
+    "Keyframe": {
+     "additionalProperties": false,
+     "properties": {
+      "targets": {
+       "additionalProperties": {
+        "type": "number"
+       },
+       "maxProperties": 40,
+       "minProperties": 1,
+       "title": "Targets",
+       "type": "object"
+      },
+      "time_ms": {
+       "maximum": 120000,
+       "minimum": 0,
+       "title": "Time Ms",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "time_ms",
+      "targets"
+     ],
+     "title": "Keyframe",
+     "type": "object"
+    },
+    "Movement": {
+     "additionalProperties": false,
+     "properties": {
+      "calibration_revision": {
+       "default": "7221f07dde04f4accf4262b609b6a8339f1aaa8aa1b55c851e317125a1253746",
+       "title": "Calibration Revision",
+       "type": "string"
+      },
+      "description": {
+       "default": "",
+       "maxLength": 2000,
+       "title": "Description",
+       "type": "string"
+      },
+      "keyframes": {
+       "items": {
+        "$ref": "#/$defs/Keyframe"
+       },
+       "maxItems": 200,
+       "minItems": 2,
+       "title": "Keyframes",
+       "type": "array"
+      },
+      "name": {
+       "maxLength": 100,
+       "minLength": 1,
+       "title": "Name",
+       "type": "string"
+      },
+      "profile": {
+       "default": "smooth",
+       "enum": [
+        "linear",
+        "smooth"
+       ],
+       "title": "Profile",
+       "type": "string"
+      }
+     },
+     "required": [
+      "name",
+      "keyframes"
+     ],
+     "title": "Movement",
+     "type": "object"
+    }
+   },
+   "additionalProperties": false,
+   "properties": {
+    "expected_revision": {
+     "anyOf": [
+      {
+       "minimum": 1,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Expected Revision"
+    },
+    "movement": {
+     "$ref": "#/$defs/Movement"
+    }
+   },
+   "required": [
+    "movement"
+   ],
+   "title": "SaveRequest",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/presets/{id}": {
+  "caminho": [
+   "id"
+  ],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "checksum": {
+     "maxLength": 64,
+     "minLength": 64,
+     "title": "Checksum",
+     "type": "string"
+    },
+    "targets": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "maxProperties": 18,
+     "minProperties": 1,
+     "title": "Targets",
+     "type": "object"
+    }
+   },
+   "required": [
+    "targets",
+    "checksum"
+   ],
+   "title": "ExpressionSave",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/robot-programs/poses/{program_id}": {
+  "caminho": [
+   "program_id"
+  ],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "maxLength": 100,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "targets": {
+     "additionalProperties": {
+      "type": "integer"
+     },
+     "maxProperties": 40,
+     "minProperties": 1,
+     "title": "Targets",
+     "type": "object"
+    }
+   },
+   "required": [
+    "name",
+    "targets"
+   ],
+   "title": "RobotPose",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/robot-programs/sequences/{program_id}": {
+  "caminho": [
+   "program_id"
+  ],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "maxLength": 100,
+     "minLength": 1,
+     "title": "Name",
+     "type": "string"
+    },
+    "settle_ms": {
+     "default": 500,
+     "maximum": 5000,
+     "minimum": 0,
+     "title": "Settle Ms",
+     "type": "integer"
+    },
+    "steps": {
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 100,
+     "minItems": 1,
+     "title": "Steps",
+     "type": "array"
+    }
+   },
+   "required": [
+    "name",
+    "steps"
+   ],
+   "title": "RobotSequence",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "PUT /painel/api/v1/safety/limits": {
+  "caminho": [],
+  "consulta": [],
+  "corpo": {
+   "additionalProperties": false,
+   "properties": {
+    "joints": {
+     "additionalProperties": true,
+     "title": "Joints",
+     "type": "object"
+    },
+    "revision": {
+     "minimum": 0,
+     "title": "Revision",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "revision",
+    "joints"
+   ],
+   "title": "CalibrationSave",
+   "type": "object"
+  },
+  "status": 200
+ },
+ "WS /painel/ws/v1": {}
+}

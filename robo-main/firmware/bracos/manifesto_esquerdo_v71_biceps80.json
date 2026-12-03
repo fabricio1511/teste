@@ -1,0 +1,62 @@
+{
+  "version": "V7.1-BICEPS80-ESQUERDO-2026-11-19",
+  "status": "INSTALADO_OTA_VERIFICADO",
+  "mac": "88:57:21:E0:7F:0C",
+  "planned_slot": "app0/0x10000",
+  "slot_bytes": 1310720,
+  "recheck_required": true,
+  "app_bytes": 1018336,
+  "app_sha256": "84a78c2e44b7e9c7b96252bcb606561c52942a01a96b23945ab4afc068e8787a",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 273,
+  "motor_commands_sent": false,
+  "boot": "maintenance without I2C/PCA/attach/PWM",
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "6a201c5e6d69ec81cb131e6db33aeb2319a69fc4f0b8f8db6a8b18feef991cb5",
+    "ROBERTAO_BRACO_ESQUERDO_V7_1_BICEPS80_2026_11_19.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "requested_change": {
+    "min": 80
+  },
+  "saved_left_biceps_before": {
+    "min": 90,
+    "max": 155,
+    "rest": 130,
+    "initial": 155
+  },
+  "saved_calibration_revision_before": 14,
+  "preserve_other_saved_fields": true,
+  "library_minimum_update": {
+    "before_revision": 14,
+    "after_revision": 15,
+    "before": {
+      "min": 90,
+      "max": 155,
+      "rest": 130,
+      "initial": 155
+    },
+    "after": {
+      "min": 80,
+      "max": 155,
+      "rest": 130,
+      "initial": 155
+    },
+    "only_minimum_changed": true
+  },
+  "preserve": [
+    "V7.0/app1",
+    "V5 full flash backup"
+  ],
+  "installation": {
+    "app": "app0/0x10000",
+    "ota_state": 2,
+    "ota_return_code": 0,
+    "V70_app1_preserved": true,
+    "maintenance_verified": true,
+    "panel_verified": true,
+    "command_id": 0,
+    "session": 0,
+    "motor_commands_sent": false
+  }
+}

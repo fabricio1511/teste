@@ -1,0 +1,22 @@
+{
+  "manifest": {
+    "version": "V6.3-AMPLITUDE-TRONCO-2026-11-18",
+    "app_bytes": 1025152,
+    "app_sha256": "82abfd7b1d12853a95055b363bdcc464ada166d767c35bcd27e8e022edb95d5e",
+    "installed": false,
+    "calibration_array_unchanged": true,
+    "target_mac": "28:05:A5:30:D1:34",
+    "planned_target": "app0/0x10000/1310720",
+    "planned_usb_selection": "0xE000/4096bytes/sequence3; preserve active0xF000",
+    "preserve": "V6.2/app1 and previous backups; bootloader/table/NVS/SPIFFS",
+    "compile": "PASS core3.3.12",
+    "tests_passed": 221,
+    "physical_test": "PENDING",
+    "motor_commands_sent": false
+  },
+  "last_proven_installed": "V6.2/app1",
+  "current_network_query": "unavailable",
+  "git_baseline": "faf0aa3",
+  "main_server_source_unchanged": true,
+  "upload_performed": false
+}

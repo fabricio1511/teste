@@ -1,0 +1,26 @@
+{
+  "version": "V6.7-DIAGNOSTICO-TRONCO-2026-11-26",
+  "status": "INSTALADO_VERIFICADO_TESTE_DE_MOVIMENTO_PENDENTE",
+  "ip": "192.168.3.110",
+  "mac": "28:05:A5:30:D1:34",
+  "ota_port": 3232,
+  "planned_slot": "app0/0x10000",
+  "slot_bytes": 1310720,
+  "rollback": "V6.6/app1; preservar OE no GPIO27",
+  "app_path": "firmware\\tronco\\artefatos_locais\\tronco_v67_diagnostico\\ROBERTAO_TRONCO_V6_7_DIAGNOSTICO_2026_11_26.ino.bin",
+  "app_bytes": 1029056,
+  "app_sha256": "4bd6c8c44aa3be81c35e5a73bddc6d9b0137a0f8a4f1fa794c017de1bc1c566e",
+  "tests_offline": 325,
+  "sources": {
+    "ROBERTAO_TRONCO_V6_7_DIAGNOSTICO_2026_11_26.ino": "66ef66c00fa5abcb0f2b5496f85a1d13f79a317039bd3fb19f0441c5b420bd2e",
+    "bancada_tronco.h": "ef3faf9a76ef719c9dc562327b979eaa363a08ac2767af73dda66fdfb581d11a",
+    "config_local.example.h": "57e5e5eabb07fbf97e755769407cdae10f3ce3d35c6ec7b4b0d5b7a719a4a38f"
+  },
+  "installed_slot": "app0/0x10000",
+  "source_commit": "16a0111",
+  "verification_readings": 3,
+  "reset_reason": 3,
+  "rssi_dbm": -55,
+  "server_pid": 8668,
+  "panel_http": 200
+}

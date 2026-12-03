@@ -1,0 +1,25 @@
+{
+  "name": "robertron-motion-control",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Controle de movimentos do robô Robertron",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --mode app && vite build --mode acompanhar && vite build --mode celular",
+    "test": "vitest run",
+    "dev": "vite --mode app"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.5.2",
+    "jsdom": "26.1.0",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  }
+}

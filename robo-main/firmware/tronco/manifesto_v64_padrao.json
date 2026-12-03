@@ -1,0 +1,60 @@
+{
+  "firmware": "V6.4-PADRAO-TRONCO-2026-11-19",
+  "status": "INSTALADO_USB_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "28:05:A5:30:D1:34",
+  "last_known_ip": "192.168.3.110",
+  "ota_port": 3232,
+  "planned_partition": {
+    "name": "app1",
+    "offset": "0x150000",
+    "size": 1310720,
+    "recheck_required": false
+  },
+  "app": {
+    "path": "firmware/tronco/artefatos_locais/v64_padrao/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19.ino.bin",
+    "bytes": 1027696,
+    "sha256": "d58a3ec8fbab2b11ea0e22dba3ca7cf038db925ce0add1180e570c8b5012ee77"
+  },
+  "preserve": [
+    "V6.3/app0",
+    "bootloader",
+    "partition table",
+    "NVS",
+    "SPIFFS",
+    "active otadata sector after recheck"
+  ],
+  "boot": "maintenance, OE HIGH, no PCA initialization or targets",
+  "tests": {
+    "baseline": 229,
+    "current": 238,
+    "arduino_compile": true,
+    "physical_test_by_agent": false,
+    "previous_V63_physical_pass": "reported by user"
+  },
+  "sources": {
+    "bancada_tronco.h": "0d323295e4af9189d71d2516a71f42e88129907da4bdbd72bd5ff0b4ab71d654",
+    "config_local.example.h": "57e5e5eabb07fbf97e755769407cdae10f3ce3d35c6ec7b4b0d5b7a719a4a38f",
+    "ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19.ino": "ec2279bc032e42eec9007fa49625806490242bc06be76a75a5c60f922624953c"
+  },
+  "main_server_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "installation": {
+    "date": "2026-11-19",
+    "port": "COM3",
+    "method": "USB specifically authorized",
+    "app": "app1/0x150000",
+    "app_digest_verified": true,
+    "selector": "0xF000 only,4096bytes,sequence4,stateVALID",
+    "selector_digest_verified": true,
+    "V63_app0_preserved_digest_verified": true,
+    "old_E000_preserved_digest_verified": true,
+    "read_only_api_validation": "PASS",
+    "firmware_exact_match": true,
+    "armed": false,
+    "session": 0,
+    "command_id": 0,
+    "safety_timers_enabled_on_boot": true,
+    "motor_commands_sent": false,
+    "physical_movement_test": "NOT_EXECUTED",
+    "full_4MB_backup": "NOT_COMPLETED; selective backups preserved"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "head": {
+    "state": "unavailable",
+    "firmware": null,
+    "mac": null,
+    "atuadores_habilitados": null,
+    "pca_inicializada": null,
+    "ota_configuration_present": true,
+    "ota_requires_usb": false,
+    "boot_without_pca_offline_verified": true,
+    "external5V_power_test": "PENDING user preparation/measurement; HTTP cannot identify power source"
+  },
+  "arm_e": {
+    "state": "unavailable",
+    "firmware": null,
+    "mac": null,
+    "slot": null,
+    "slot_bytes": null,
+    "armado": null,
+    "ativa": null,
+    "pca_online": null,
+    "ota_configuration_present": true,
+    "ota_requires_usb": false,
+    "boot_without_pca_offline_verified": true,
+    "external5V_power_test": "PENDING user preparation/measurement; HTTP cannot identify power source"
+  },
+  "arm_d": {
+    "state": "unavailable",
+    "firmware": null,
+    "mac": null,
+    "slot": null,
+    "slot_bytes": null,
+    "armado": null,
+    "ativa": null,
+    "pca_online": null,
+    "ota_configuration_present": true,
+    "ota_requires_usb": false,
+    "boot_without_pca_offline_verified": true,
+    "external5V_power_test": "PENDING user preparation/measurement; HTTP cannot identify power source"
+  },
+  "trunk": {
+    "state": "unavailable",
+    "firmware": null,
+    "mac": null,
+    "slot": null,
+    "slot_bytes": null,
+    "armado": null,
+    "ativa": null,
+    "pca_online": null,
+    "ota_configuration_present": true,
+    "ota_requires_usb": false,
+    "boot_without_pca_offline_verified": true,
+    "external5V_power_test": "PENDING user preparation/measurement; HTTP cannot identify power source"
+  },
+  "camera_e": {
+    "firmware_reference": "V4.1 OTA",
+    "ota_configuration_present": true,
+    "ota_requires_usb": false,
+    "code_changed": false,
+    "images_unchanged": true,
+    "physical_power_test": "pending; camera has no PCA"
+  }
+}

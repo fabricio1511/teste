@@ -1,0 +1,327 @@
+{
+  "authorized": true,
+  "app_sha256": "c8d34d5dab0e9e48619a2ad74577cbea702b12fa3b57a298cff976b4fad4d6c2",
+  "mac": "28:05:A5:30:D1:34",
+  "preflight": {
+    "partitions": [
+      {
+        "name": "nvs",
+        "offset": 36864,
+        "size": 20480
+      },
+      {
+        "name": "otadata",
+        "offset": 57344,
+        "size": 8192
+      },
+      {
+        "name": "app0",
+        "offset": 65536,
+        "size": 1310720
+      },
+      {
+        "name": "app1",
+        "offset": 1376256,
+        "size": 1310720
+      },
+      {
+        "name": "spiffs",
+        "offset": 2686976,
+        "size": 1441792
+      },
+      {
+        "name": "coredump",
+        "offset": 4128768,
+        "size": 65536
+      }
+    ],
+    "otadata": [
+      {
+        "offset": "0xe000",
+        "seq": 3,
+        "state": 2,
+        "crc_ok": true
+      },
+      {
+        "offset": "0xf000",
+        "seq": 4,
+        "state": 2,
+        "crc_ok": true
+      }
+    ]
+  },
+  "motor_commands_sent": false,
+  "status": "INSTALADO_USB_VERIFICADO",
+  "usb_transfer": {
+    "initial_attempt": "interrupted at about56percent: no more serial data",
+    "boot_selection_changed_during_failure": false,
+    "V64_app1_digest_reverified_after_interruption": true,
+    "active_F000_digest_reverified_after_interruption": true,
+    "recovery": "128KiB chunks, each with device digest verification; full app digest required before selection"
+  },
+  "installation": {
+    "app_digest_verified_full": true,
+    "eight_chunks_verified": true,
+    "selector": "E000/seq5/stateVALID,4096bytes verified",
+    "preserved_F000_verified": true,
+    "preserved_V64_app1_verified": true,
+    "serial_version": "V6.5 CONTROLE TOTAL",
+    "serial_maintenance_confirmed": true,
+    "serial_pwm_enabled": false,
+    "serial_angles": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "serial_pulses_us": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wifi_reported_connected": true,
+    "reported_ip": "192.168.3.110",
+    "motor_commands_sent": false,
+    "network_contract_validation": "PASS"
+  },
+  "recovery_notes": "USB interrupted initial write and later chunk7; first6 blocks verified at115200, block7 and8 verified at57600, then complete image digest matched before selecting app0. One invocation for last chunk was rejected because the chunk file did not exist yet; file created from authorized app and then written/verified.",
+  "network_snapshot": {
+    "trunk": {
+      "versao": "V6.3",
+      "hostname": "robertao-tronco",
+      "pca_online": false,
+      "falha_pca_travada": false,
+      "armado": false,
+      "ota_em_andamento": false,
+      "wifi_conectado": true,
+      "ip": "192.168.3.110",
+      "eixos": [
+        {
+          "id": 0,
+          "nome": "lateral_direito",
+          "canal": 0,
+          "min": 120,
+          "neutro": 180,
+          "max": 180,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 180,
+          "inicial_configurado": 180,
+          "amplitude": 2,
+          "teste_min": 120,
+          "teste_max": 180
+        },
+        {
+          "id": 1,
+          "nome": "lateral_esquerdo",
+          "canal": 1,
+          "min": 120,
+          "neutro": 180,
+          "max": 180,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 180,
+          "inicial_configurado": 180,
+          "amplitude": 2,
+          "teste_min": 120,
+          "teste_max": 180
+        },
+        {
+          "id": 2,
+          "nome": "frontal_direito",
+          "canal": 2,
+          "min": 90,
+          "neutro": 180,
+          "max": 180,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 180,
+          "inicial_configurado": 180,
+          "amplitude": 2,
+          "teste_min": 90,
+          "teste_max": 180
+        },
+        {
+          "id": 3,
+          "nome": "frontal_esquerdo",
+          "canal": 3,
+          "min": 90,
+          "neutro": 180,
+          "max": 180,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 180,
+          "inicial_configurado": 180,
+          "amplitude": 2,
+          "teste_min": 90,
+          "teste_max": 180
+        },
+        {
+          "id": 4,
+          "nome": "inclinacao_tronco",
+          "canal": 4,
+          "min": 105,
+          "neutro": 129,
+          "max": 150,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 129,
+          "inicial_configurado": 129,
+          "amplitude": 2,
+          "teste_min": 105,
+          "teste_max": 150
+        },
+        {
+          "id": 5,
+          "nome": "rotacao_tronco",
+          "canal": 5,
+          "min": 0,
+          "neutro": 95,
+          "max": 180,
+          "atual_comandado": -1,
+          "destino": -1,
+          "pulso_us_comandado": 0,
+          "centro_configurado": 95,
+          "inicial_configurado": 95,
+          "amplitude": 2,
+          "teste_min": 0,
+          "teste_max": 180
+        }
+      ],
+      "firmware": "V6.5-CONTROLE-TOTAL-2026-11-19",
+      "mac": "28:05:A5:30:D1:34",
+      "bancada_api": 4,
+      "boot_id": 2408930565,
+      "sessao_pwm": 0,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "eixo_ativo": -1,
+      "ativa": false,
+      "pausada": false,
+      "motivo": "manutencao",
+      "pwm_off_confirmados": 0,
+      "velocidade": 1,
+      "watchdog_ms": 1000,
+      "prazo_ms": 60000,
+      "somente_bancada": false,
+      "modo_padrao": true,
+      "seguranca": {
+        "api": 1,
+        "contato": true,
+        "wifi": true,
+        "prazo": true
+      },
+      "slot": "app0",
+      "slot_offset": 65536,
+      "slot_bytes": 1310720,
+      "ota_bytes": 1310720,
+      "state": "connected",
+      "observed_at": 1795095681.6326776,
+      "age_s": 0.0
+    },
+    "axes": [
+      {
+        "id": 0,
+        "joint": "estomago.lateral_d",
+        "name": "Elevacao lateral direita",
+        "channel": 0,
+        "min": 120,
+        "max": 180,
+        "rest": 180,
+        "test_min": 120,
+        "test_max": 180,
+        "firmware_name": "lateral_direito",
+        "amplitude": 2,
+        "amplitude_max": 60
+      },
+      {
+        "id": 1,
+        "joint": "estomago.lateral_e",
+        "name": "Elevacao lateral esquerda",
+        "channel": 1,
+        "min": 120,
+        "max": 180,
+        "rest": 180,
+        "test_min": 120,
+        "test_max": 180,
+        "firmware_name": "lateral_esquerdo",
+        "amplitude": 2,
+        "amplitude_max": 60
+      },
+      {
+        "id": 2,
+        "joint": "estomago.frente_d",
+        "name": "Elevacao frontal direita",
+        "channel": 2,
+        "min": 90,
+        "max": 180,
+        "rest": 180,
+        "test_min": 90,
+        "test_max": 180,
+        "firmware_name": "frontal_direito",
+        "amplitude": 2,
+        "amplitude_max": 90
+      },
+      {
+        "id": 3,
+        "joint": "estomago.frente_e",
+        "name": "Elevacao frontal esquerda",
+        "channel": 3,
+        "min": 90,
+        "max": 180,
+        "rest": 180,
+        "test_min": 90,
+        "test_max": 180,
+        "firmware_name": "frontal_esquerdo",
+        "amplitude": 2,
+        "amplitude_max": 90
+      },
+      {
+        "id": 4,
+        "joint": "estomago.tronco",
+        "name": "Inclinacao do tronco",
+        "channel": 4,
+        "min": 105,
+        "max": 150,
+        "rest": 129,
+        "test_min": 105,
+        "test_max": 150,
+        "firmware_name": "inclinacao_tronco",
+        "amplitude": 2,
+        "amplitude_max": 24
+      },
+      {
+        "id": 5,
+        "joint": "estomago.rotacao",
+        "name": "Rotacao do tronco",
+        "channel": 5,
+        "min": 0,
+        "max": 180,
+        "rest": 95,
+        "test_min": 0,
+        "test_max": 180,
+        "firmware_name": "rotacao_tronco",
+        "amplitude": 2,
+        "amplitude_max": 95
+      }
+    ],
+    "can_control": true,
+    "hardware_block_reason": null,
+    "can_adjust_amplitude": false,
+    "standard_mode": true,
+    "bench_only": false,
+    "speed_min": 0,
+    "speed_max": 180,
+    "physical_power_cut": false
+  }
+}

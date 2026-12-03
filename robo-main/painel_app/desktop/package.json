@@ -1,0 +1,46 @@
+{
+  "name": "robertron-motion-control",
+  "productName": "Robertron Motion Control",
+  "description": "Controle de movimentos do robô Robertron",
+  "version": "1.0.0",
+  "author": "Equipe HeadTech - SENAI Roberto Simonsen",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test testes/configuracao.test.cjs",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "br.senai.headtech.robertron",
+    "productName": "Robertron Motion Control",
+    "copyright": "Equipe HeadTech - SENAI Roberto Simonsen",
+    "directories": {
+      "output": "dist",
+      "buildResources": "recursos"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "configuracao.cjs",
+      "inicio/**",
+      "recursos/icone.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "recursos/icone.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Robertron Motion Control",
+      "uninstallDisplayName": "Robertron Motion Control"
+    }
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  }
+}

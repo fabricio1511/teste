@@ -1,0 +1,146 @@
+{
+  "side": "d",
+  "ip": "192.168.3.109",
+  "source_commit": "f8fad03",
+  "ota_port": 3232,
+  "app_bytes": 1021728,
+  "app_sha256": "a8e0a662fe83ce16d37a7e684db11196a41033d239906e07c85ee53daa4e77ea",
+  "binary": "firmware\\bracos\\artefatos_locais\\ROBERTAO_BRACO_DIREITO_V6_3_DIAGNOSTICO_2026_11_26\\ROBERTAO_BRACO_DIREITO_V6_3_DIAGNOSTICO_2026_11_26.ino.bin",
+  "old": {
+    "firmware": "V6.1-PADRAO-DIREITO-2026-11-19",
+    "mac": "F4:2D:C9:6F:C2:10",
+    "slot": "app0",
+    "slot_offset": 65536,
+    "slot_bytes": 1310720,
+    "ota_bytes": 1310720,
+    "ota_estado": 2,
+    "boot_id": 3079822250,
+    "armado": false,
+    "ativa": false,
+    "pausada": false,
+    "falha_pca_travada": false,
+    "pca_online": false,
+    "sessao": 0,
+    "ultimo_comando": 1
+  },
+  "verification": [
+    {
+      "firmware": "V6.3-DIAGNOSTICO-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app1",
+      "slot_offset": 1376256,
+      "slot_bytes": 1310720,
+      "ota_bytes": 1310720,
+      "ota_estado": 2,
+      "boot_id": 4020004100,
+      "reset_reason": 3,
+      "rssi_dbm": -55,
+      "uptime_ms": 2495,
+      "armado": false,
+      "ativa": false,
+      "pausada": false,
+      "falha_pca_travada": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "eventos": [
+        {
+          "ms": 70,
+          "motivo": "boot",
+          "wifi": false,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        },
+        {
+          "ms": 1316,
+          "motivo": "wifi_conectado",
+          "wifi": true,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        }
+      ]
+    },
+    {
+      "firmware": "V6.3-DIAGNOSTICO-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app1",
+      "slot_offset": 1376256,
+      "slot_bytes": 1310720,
+      "ota_bytes": 1310720,
+      "ota_estado": 2,
+      "boot_id": 4020004100,
+      "reset_reason": 3,
+      "rssi_dbm": -60,
+      "uptime_ms": 3796,
+      "armado": false,
+      "ativa": false,
+      "pausada": false,
+      "falha_pca_travada": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "eventos": [
+        {
+          "ms": 70,
+          "motivo": "boot",
+          "wifi": false,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        },
+        {
+          "ms": 1316,
+          "motivo": "wifi_conectado",
+          "wifi": true,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        }
+      ]
+    },
+    {
+      "firmware": "V6.3-DIAGNOSTICO-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app1",
+      "slot_offset": 1376256,
+      "slot_bytes": 1310720,
+      "ota_bytes": 1310720,
+      "ota_estado": 2,
+      "boot_id": 4020004100,
+      "reset_reason": 3,
+      "rssi_dbm": -57,
+      "uptime_ms": 4951,
+      "armado": false,
+      "ativa": false,
+      "pausada": false,
+      "falha_pca_travada": false,
+      "pca_online": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "eventos": [
+        {
+          "ms": 70,
+          "motivo": "boot",
+          "wifi": false,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        },
+        {
+          "ms": 1316,
+          "motivo": "wifi_conectado",
+          "wifi": true,
+          "sem_contato_ms": 0,
+          "falha_pca": false,
+          "wifi_reason": 0
+        }
+      ]
+    }
+  ],
+  "espota_exit": 0
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PREPARADO_NAO_INSTALADO",
+  "tests_offline": 314,
+  "test_result": "PASS",
+  "compile": "PASS Arduino core3.3.12",
+  "offline_existing_rms": "silence0/amplitude4000 PASS using extracted real function, no live POST",
+  "http": {
+    "/health": 200,
+    "/painel": 200,
+    "/painel/assets/microfone.js?v=mic528": 200,
+    "/openapi.json": 200,
+    "/painel/api/v1/microphone/status": 200,
+    "/painel/api/v1/microphone/sample.wav": 409
+  },
+  "server_pid": 27336,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "calibration_unchanged": true,
+  "calibration_revision": 21,
+  "audio_posts_live": 0,
+  "physical_microphone_test": "PENDING wiring, authorized OTA and diagnostic",
+  "motor_commands_sent": false,
+  "uploads_performed": false,
+  "serial_opened": false,
+  "recorded_real_audio": false,
+  "diagnostic_buffer": "RAM only, last10s",
+  "pins": {
+    "vdd": "3V3",
+    "gnd": "GND",
+    "bclk": 18,
+    "ws": 19,
+    "sd": 34,
+    "lr": "GND"
+  }
+}

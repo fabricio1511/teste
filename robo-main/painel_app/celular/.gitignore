@@ -1,0 +1,7 @@
+node_modules/
+dist/
+assinatura-teste/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties

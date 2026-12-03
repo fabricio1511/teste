@@ -1,0 +1,348 @@
+﻿{
+    "at":  "2026-11-26T12:22:20.1176560-03:00",
+    "events":  [
+                   {
+                       "at":  1795706418.2618375,
+                       "member":  "braco_e",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706418.2618375,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  true,
+                       "reason":  "parada_manual",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706418.3681848,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706418.3681848,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706449.6234179,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706450.0271406,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706484.1913433,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  true,
+                       "reason":  "parada_manual",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706484.0687375,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  true,
+                       "reason":  "parada_manual",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706495.593018,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706495.5665345,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706505.7573478,
+                       "member":  "braco_e",
+                       "kind":  "connection",
+                       "value":  "unavailable"
+                   },
+                   {
+                       "at":  1795706505.7575004,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "unavailable"
+                   },
+                   {
+                       "at":  1795706506.2327273,
+                       "member":  "braco_e",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706506.2327273,
+                       "member":  "braco_e",
+                       "kind":  "reboot",
+                       "old":  660557311,
+                       "new":  2949165341,
+                       "reset_reason":  9
+                   },
+                   {
+                       "at":  1795706506.2327273,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706506.2337275,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706506.2337275,
+                       "member":  "braco_d",
+                       "kind":  "reboot",
+                       "old":  308936376,
+                       "new":  196800064,
+                       "reset_reason":  9
+                   },
+                   {
+                       "at":  1795706506.2337275,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706517.0716558,
+                       "member":  "braco_e",
+                       "kind":  "reboot",
+                       "old":  2949165341,
+                       "new":  1710173477,
+                       "reset_reason":  9
+                   },
+                   {
+                       "at":  1795706515.602509,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "unavailable"
+                   },
+                   {
+                       "at":  1795706519.1306918,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706519.1306918,
+                       "member":  "braco_d",
+                       "kind":  "reboot",
+                       "old":  196800064,
+                       "new":  565592088,
+                       "reset_reason":  6
+                   },
+                   {
+                       "at":  1795706519.1306918,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706522.6982503,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706522.7310991,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  true,
+                       "paused":  false,
+                       "reason":  "nenhum",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706528.1724205,
+                       "member":  "braco_e",
+                       "kind":  "connection",
+                       "value":  "unavailable"
+                   },
+                   {
+                       "at":  1795706528.172317,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "unavailable"
+                   },
+                   {
+                       "at":  1795706532.3235292,
+                       "member":  "braco_e",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706532.3235292,
+                       "member":  "braco_e",
+                       "kind":  "reboot",
+                       "old":  1710173477,
+                       "new":  4157503341,
+                       "reset_reason":  6
+                   },
+                   {
+                       "at":  1795706532.3235292,
+                       "member":  "braco_e",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   },
+                   {
+                       "at":  1795706532.6517313,
+                       "member":  "braco_d",
+                       "kind":  "connection",
+                       "value":  "connected"
+                   },
+                   {
+                       "at":  1795706532.6517313,
+                       "member":  "braco_d",
+                       "kind":  "reboot",
+                       "old":  565592088,
+                       "new":  1511251289,
+                       "reset_reason":  6
+                   },
+                   {
+                       "at":  1795706532.6517313,
+                       "member":  "braco_d",
+                       "kind":  "control",
+                       "active":  false,
+                       "paused":  false,
+                       "reason":  "manutencao",
+                       "pca_fault":  false
+                   }
+               ],
+    "devices":  {
+                    "braco_e":  {
+                                    "state":  "connected",
+                                    "firmware":  "V7.4-DIAGNOSTICO-ESQUERDO-2026-11-26",
+                                    "boot_id":  4157503341,
+                                    "reset_reason":  6,
+                                    "uptime_ms":  10509,
+                                    "rssi":  -43,
+                                    "active":  false,
+                                    "paused":  false,
+                                    "reason":  "manutencao",
+                                    "command":  0,
+                                    "session":  0,
+                                    "pca_fault":  false,
+                                    "pca_online":  false,
+                                    "observed_at":  1795706538.3698692,
+                                    "events_in_device":  [
+                                                             {
+                                                                 "ms":  19,
+                                                                 "motivo":  "boot",
+                                                                 "wifi":  false,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  0
+                                                             },
+                                                             {
+                                                                 "ms":  212,
+                                                                 "motivo":  "wifi_desassociado",
+                                                                 "wifi":  false,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  2
+                                                             },
+                                                             {
+                                                                 "ms":  1364,
+                                                                 "motivo":  "wifi_conectado",
+                                                                 "wifi":  true,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  0
+                                                             }
+                                                         ],
+                                    "events_boot":  4157503341
+                                },
+                    "braco_d":  {
+                                    "state":  "connected",
+                                    "firmware":  "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+                                    "boot_id":  1511251289,
+                                    "reset_reason":  6,
+                                    "uptime_ms":  10614,
+                                    "rssi":  -56,
+                                    "active":  false,
+                                    "paused":  false,
+                                    "reason":  "manutencao",
+                                    "command":  0,
+                                    "session":  0,
+                                    "pca_fault":  false,
+                                    "pca_online":  false,
+                                    "observed_at":  1795706538.4661655,
+                                    "events_in_device":  [
+                                                             {
+                                                                 "ms":  20,
+                                                                 "motivo":  "boot",
+                                                                 "wifi":  false,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  0
+                                                             },
+                                                             {
+                                                                 "ms":  198,
+                                                                 "motivo":  "wifi_desassociado",
+                                                                 "wifi":  false,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  2
+                                                             },
+                                                             {
+                                                                 "ms":  1885,
+                                                                 "motivo":  "wifi_conectado",
+                                                                 "wifi":  true,
+                                                                 "sem_contato_ms":  0,
+                                                                 "falha_pca":  false,
+                                                                 "wifi_reason":  0
+                                                             }
+                                                         ],
+                                    "events_boot":  1511251289
+                                }
+                }
+}

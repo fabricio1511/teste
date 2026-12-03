@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-18",
+  "source_zip": "ROBERTAO_TRONCO_V6_1_SERIAL_HTTP_OTA_2026-11-18.zip",
+  "source_zip_sha256": "9fe95c306e9f7b5d3e77b25331065b7496930909513fa21b6685384afc0e6c78",
+  "calibration_array_matches_original": true,
+  "pins_pwm_parameters_match_original": true,
+  "one_axis_per_session": true,
+  "bench_windows": [
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      127,
+      131
+    ],
+    [
+      93,
+      97
+    ]
+  ],
+  "tests_passed": 208,
+  "compiler": "Arduino ESP32 core3.3.12",
+  "compile": "PASS",
+  "image_validation": "PASS",
+  "installed": false,
+  "upload_performed": false,
+  "motion_commands_sent": false,
+  "chip": "ESP32-D0WD-V3 rev3.1",
+  "mac": "28:05:A5:30:D1:34",
+  "flash_bytes": 4194304,
+  "usb_port": "COM3",
+  "oe_gpio27_and_pullup": "confirmed by user",
+  "external_supply_pca_servos_off": "confirmed by user",
+  "backup_460800": "FAILED, transfer stopped",
+  "backup_115200": "full dump stalled; not valid",
+  "runtime_pid": 2192,
+  "main_server_source": "unchanged",
+  "http": {
+    "/painel": {
+      "status": 200,
+      "bytes": 26992
+    },
+    "/painel/assets/tronco.js": {
+      "status": 200,
+      "bytes": 6103
+    },
+    "/painel/api/v1/joints": {
+      "status": 200,
+      "bytes": 14152
+    },
+    "/painel/api/v1/trunk/status": {
+      "status": 200,
+      "bytes": 1238
+    },
+    "/health": {
+      "status": 200,
+      "bytes": 348
+    }
+  },
+  "backup_app1": "complete, digest verified",
+  "backup_metadata": "second read identical for partition table/otadata",
+  "installed_firmware_before": "V6.1 observed on UART",
+  "planned_write": "app1/0x150000 then inactive otadata0xF000 only; app0/active0xE000 preserved",
+  "manifest": {
+    "firmware": "V6.2-BANCADA-TRONCO-2026-11-18",
+    "app_bytes": 1024416,
+    "app_sha256": "80e32c42b36f8ad49465a6ea1ae57fb6f9b98f1c2085e96e4be66f2b4279c64a",
+    "installed": false,
+    "target_mac": "28:05:A5:30:D1:34",
+    "port": "COM3",
+    "chip": "ESP32-D0WD-V3 rev3.1",
+    "flash_bytes": 4194304,
+    "partitions": {
+      "app0": {
+        "offset": "0x10000",
+        "size": 1310720,
+        "preserve_current_v61": true
+      },
+      "target_app1": {
+        "offset": "0x150000",
+        "size": 1310720
+      },
+      "active_otadata_sector": "0xE000",
+      "target_otadata_sector": "0xF000",
+      "target_sequence": 2,
+      "target_state": 2
+    },
+    "original_zip_sha256": "9fe95c306e9f7b5d3e77b25331065b7496930909513fa21b6685384afc0e6c78",
+    "calibration_and_pwm_config_unchanged": true,
+    "compile": "PASS Arduino core3.3.12",
+    "tests_passed": 208,
+    "motion_test": "PENDING",
+    "upload_performed": false,
+    "motor_commands_sent": false,
+    "backup": {
+      "app1_complete_and_digest_verified": true,
+      "metadata_second_read_match": true,
+      "full_4mb": "not_completed"
+    },
+    "image_validation": "PASS"
+  }
+}

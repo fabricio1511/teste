@@ -1,0 +1,49 @@
+{
+  "status": "CABECA_E_TRONCO_INSTALADOS_OTA_FONTE5V_SEM_USB",
+  "panel": {
+    "head": {
+      "can_control_head_unified": true,
+      "can_disable_all_pwm": true,
+      "head_mapping_pending": false,
+      "firmware": "V5.27-VERTICAL10-2026-11-23",
+      "map": {
+        "testa_d": {
+          "gpio": 25,
+          "canal_pca": -1
+        },
+        "testa_e": {
+          "gpio": 33,
+          "canal_pca": -1
+        },
+        "pescoco_v": {
+          "gpio": -1,
+          "canal_pca": 10,
+          "calibrado": true,
+          "habilitado": true
+        }
+      },
+      "axis_count": 18,
+      "actuators_enabled": false,
+      "commands": 0
+    },
+    "trunk": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V6.6-LIMITES-TRONCO-2026-11-23",
+      "slot": "app1",
+      "configurable_limits_api": 1,
+      "armed": false,
+      "active": false,
+      "commands": 0
+    }
+  },
+  "calibration_unchanged_since_preparation": true,
+  "calibration_revision": 21,
+  "main_sha256": "aa18b072c3c81f5b637467a3d95fd35f5509b591f39dedd83be0adb5231195c1",
+  "motor_commands_sent": false,
+  "serial_opened": false,
+  "usb_upload": false,
+  "power_condition": "user confirmed, not electrically measured by agent"
+}

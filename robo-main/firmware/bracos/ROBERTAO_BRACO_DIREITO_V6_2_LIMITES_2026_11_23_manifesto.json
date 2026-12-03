@@ -1,0 +1,53 @@
+{
+  "version": "V6.2-LIMITES-DIREITO-2026-11-23",
+  "status": "INSTALADO_OTA_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "F4:2D:C9:6F:C2:10",
+  "last_known_ip": "192.168.3.109",
+  "planned_slot": "app1/0x150000",
+  "slot_bytes": 1310720,
+  "rollback": "V6.1/app0",
+  "ota_port": 3232,
+  "app_path": "firmware\\bracos\\artefatos_locais\\direito_v62_limites\\ROBERTAO_BRACO_DIREITO_V6_2_LIMITES_2026_11_23.ino.bin",
+  "app_bytes": 1019616,
+  "app_sha256": "3a2a72184135729f5f5097b2878d9f368eabe048d7ca6ebf282c13b4dff29069",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 294,
+  "recheck_required": true,
+  "motor_commands_sent": false,
+  "original_defaults_preserved": true,
+  "boot": "maintenance without PCA/PWM; trunk OE blocked",
+  "configurable_limits_api": 1,
+  "command_space": [
+    0,
+    180
+  ],
+  "sources": {
+    "config_local.example.h": "272935ce922a238801377e0fed15ed762ba85ab91b07bfe3f932c2f85134f7ed",
+    "executor_braco.h": "39a2915e2aca57a00f8b8610889407f84f5a55db0922edd4eed2acc72d2c2ea6",
+    "ROBERTAO_BRACO_DIREITO_V6_2_LIMITES_2026_11_23.ino": "1612687ad48ecfa39a39de758a3a64081254fa1a708d68c4bcfaadb6dd720fca"
+  },
+  "installation": {
+    "source_commit": "5db653a",
+    "sdk_state": 2,
+    "slot": "app1",
+    "offset": 1376256,
+    "panel": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V6.2-LIMITES-DIREITO-2026-11-23",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app1",
+      "ota_estado": 2,
+      "limites_configuraveis_api": 1,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0
+    },
+    "motor_commands_sent": false,
+    "backup_preserved": true,
+    "no_new_full_flash_readback": true
+  }
+}

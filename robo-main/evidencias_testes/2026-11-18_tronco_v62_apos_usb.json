@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-18",
+  "version": "V6.2-BANCADA-TRONCO-2026-11-18",
+  "app_bytes": 1024416,
+  "app_sha256": "80e32c42b36f8ad49465a6ea1ae57fb6f9b98f1c2085e96e4be66f2b4279c64a",
+  "mac": "28:05:A5:30:D1:34",
+  "ip": "192.168.3.110",
+  "upload_authorization": "specific USB/COM3/app1+inactive selection sector; sources/PCA/servos OFF/head-of-device USB only confirmed",
+  "installation": {
+    "method": "USB explicitly authorized",
+    "app_written_and_digest_verified": "app1/0x150000",
+    "selection_sector_written_and_verified": "0xF000 only,4096 bytes",
+    "sequence": 2,
+    "state": 2,
+    "old_app0_header_and_active_metadata_digest_verified": true,
+    "boot_samples": 3,
+    "pca_online": false,
+    "armed": false,
+    "command_id": 0,
+    "session": 0,
+    "physical_test": "PENDING"
+  },
+  "calibration_and_hardware_map_unchanged": true,
+  "panel_can_control": true,
+  "gate": "liberar_bancada=true; oe_gpio27_confirmado=true",
+  "bench_ranges": [
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      127,
+      131
+    ],
+    [
+      93,
+      97
+    ]
+  ],
+  "watchdog_ms": 1000,
+  "speeds_deg_s": [
+    1,
+    5
+  ],
+  "main_server_source_unchanged": true,
+  "server_pid": 2192,
+  "tests_passed": 208,
+  "enable_angle_pause_or_pwm_off_commands_sent_by_agent": false,
+  "physical_test": "PENDING_MANUAL_TEST",
+  "backup": {
+    "app0_header_sha256": "e1eaeb001b7f11b7cdb98cf1b4934afa2a030943243252aa28069b1da65cd7c0",
+    "metadata_sha256": "10a0f76e3bf90764ae37e693aa404ea45c30414d92722cf01bac4036932fd35f",
+    "partition_and_otadata_second_read_match": true,
+    "app1_backup_bytes": 1310720,
+    "app1_backup_sha256": "30895cd4db131a5638c4a7a32fb9631311a6176d3b41de95c809a1cdaffcaa16",
+    "app1_erased": false,
+    "current_selected_app": "app0",
+    "active_sector": "0xE000",
+    "active_sequence": 1,
+    "active_crc_valid": true,
+    "plan_app": "app1/0x150000",
+    "plan_selection_sector": "0xF000",
+    "plan_sequence": 2,
+    "plan_state": 2,
+    "prepared_sector_sha256": "27d37171903e36378b7298a5917998c7282bb21a270484860a7e83f41a00a214",
+    "written": false,
+    "full_4mb_backup": "NOT_COMPLETED"
+  },
+  "full_4mb_backup": "NOT_COMPLETED; selective backups verified; old app0 and active metadata preserved"
+}

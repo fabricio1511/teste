@@ -1,0 +1,17 @@
+:root { color-scheme: dark; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05070D; color: #F4F7FF; }
+.caixa { width: min(520px, calc(100% - 32px)); background: #0B1020; border: 1px solid #22304F; border-radius: 16px; padding: 28px; }
+.logo { width: 64px; height: 64px; border-radius: 18px; background: #2146D0; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 2rem; }
+h1 { margin: 14px 0 4px; font-size: 1.5rem; }
+.sub, .dica, .nota { color: #9FB0D3; }
+label { display: block; margin: 18px 0 6px; font-weight: 600; }
+input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #22304F; background: #121A30; color: #F4F7FF; font: inherit; font-size: 1.05rem; }
+button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #22304F; background: #121A30; color: #F4F7FF; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primario { background: #2146D0; border-color: #2146D0; }
+:focus-visible { outline: none; box-shadow: 0 0 0 3px #05070D, 0 0 0 5px #5B8DEF; }
+.linha { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ok { color: #CFE0FF; }
+.erro { color: #FFD7D9; }
+#estado { min-height: 1.5em; margin-top: 12px; }

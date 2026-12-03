@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Robertron Motion Control</string>
+    <string name="title_activity_main">Robertron Motion Control</string>
+    <string name="package_name">br.senai.headtech.robertron.acompanhamento</string>
+    <string name="custom_url_scheme">br.senai.headtech.robertron.acompanhamento</string>
+</resources>

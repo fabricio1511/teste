@@ -1,0 +1,83 @@
+--- V5.23/manutencao.h
++++ V5.25/manutencao.h
+@@ -15,0 +16 @@
++  restaurarSeguranca();
+--- V5.23/ROBERTAO_CABECA_V5_23_MANUTENCAO25_2026_11_18.ino
++++ V5.25/ROBERTAO_CABECA_V5_25_FLUXO_SIMPLES_2026_11_18.ino
+@@ -2 +2 @@
+-  ROBERTAO V5.22-FILA-TEMPORARIA-2026-11-17
++  ROBERTAO V5.25-FLUXO-SIMPLES-2026-11-18
+@@ -293,0 +294 @@
++void restaurarSeguranca();
+--- V5.23/seguranca_temporaria.h
++++ V5.25/seguranca_temporaria.h
+@@ -0,0 +1,12 @@
++#pragma once
++bool segExcecao=false,segContato=true,segWifi=true,segPrazo=true;
++uint32_t segInicio=0,segDuracao=0;
++constexpr bool segExpirou(uint32_t agora,uint32_t inicio,uint32_t duracao){return uint32_t(agora-inicio)>=duracao;}
++static_assert(!segExpirou(29999,0,30000) && segExpirou(30000,0,30000),"Expiracao local independente do PC");
++static_assert(segExpirou(10,UINT32_MAX-9,20),"Wrap do relogio");
++void restaurarSeguranca(){segExcecao=false;segContato=true;segWifi=true;segPrazo=true;segDuracao=0;}
++void atualizarSeguranca(uint32_t agora){if(segExcecao && segExpirou(agora,segInicio,segDuracao))restaurarSeguranca();}
++void statusSeguranca(String &json){
++ const uint32_t agora=millis();atualizarSeguranca(agora);
++ json+=String(",\"seguranca\":{\"api\":1,\"excecao_ativa\":")+(segExcecao?"true":"false")+",\"contato\":"+(segContato?"true":"false")+",\"wifi\":"+(segWifi?"true":"false")+",\"prazo\":"+(segPrazo?"true":"false")+",\"restante_ms\":"+(segExcecao?segDuracao-uint32_t(agora-segInicio):0)+",\"limites_sempre_ativos\":true,\"parada_manual_sempre_ativa\":true}";
++}
+--- V5.23/servos_pwm.h
++++ V5.25/servos_pwm.h
+@@ -1,0 +2 @@
++#include "seguranca_temporaria.h"
+@@ -57,0 +59 @@
++  atualizarSeguranca(agora);
+@@ -59,4 +61,6 @@
+-  if (atuadoresHabilitados && (WiFi.status() != WL_CONNECTED ||
+-                             prazoPwmExpirado(agora, pwmInicioSessao, pwmDuracaoSessaoMs))) {
+-    registrarEventoBancada(WiFi.status() != WL_CONNECTED ? "perda_wifi" : "prazo_sessao");
+-    if(!iniciarProtecaoMandibula(WiFi.status()!=WL_CONNECTED?"perda_wifi":"prazo_sessao"))desabilitarPwmCabeca();
++  const bool falhaWifi=segWifi && WiFi.status()!=WL_CONNECTED;
++  const bool prazo=segPrazo && prazoPwmExpirado(agora,pwmInicioSessao,pwmDuracaoSessaoMs);
++  if(atuadoresHabilitados && (falhaWifi || prazo)){
++    const char* motivo=falhaWifi?"perda_wifi":"prazo_sessao";
++    registrarEventoBancada(motivo);
++    if(!iniciarProtecaoMandibula(motivo))desabilitarPwmCabeca();
+--- V5.23/tracking_olhos.h
++++ V5.25/tracking_olhos.h
+@@ -5 +5 @@
+-constexpr const char* TRACKING_FIRMWARE = "V5.23-MANUTENCAO25-2026-11-18";
++constexpr const char* TRACKING_FIRMWARE = "V5.25-FLUXO-SIMPLES-2026-11-18";
+--- V5.23/unificado.h
++++ V5.25/unificado.h
+@@ -48 +48 @@
+-  json+=String(",\"unificado\":{\"api\":3,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
++  json+=String(",\"unificado\":{\"api\":5,\"cancelamento_pwm_api\":1,\"ativo\":")+(unificadoAtivo?"true":"false")+String(",\"pausado\":")+(unificadoPausado?"true":"false")+",\"velocidade\":"+uniVelocidade+",\"retorno_automatico_mandibula\":false,\"posicoes\":{";
+@@ -53,0 +54 @@
++  statusSeguranca(json);
+@@ -57 +58,2 @@
+-  if(uint32_t(agora-uniContato)>=1000){iniciarProtecaoMandibula("perda_contato_unificado");return;}
++  atualizarSeguranca(agora);
++  if(segContato && uint32_t(agora-uniContato)>=1000){iniciarProtecaoMandibula("perda_contato_unificado");return;}
+@@ -94,0 +97,23 @@
++  }
++  if(acao=="seguranca"){
++    uint32_t dur=0;
++    const String c=servidorControle.arg("seg_contato"),w=servidorControle.arg("seg_wifi"),p=servidorControle.arg("seg_prazo");
++    if((c!="0"&&c!="1") || (w!="0"&&w!="1") || (p!="0"&&p!="1") || !trackingInteiro(servidorControle.arg("excecao_s"),dur) || !(dur==0||dur==15||dur==30||dur==60)){
++      servidorControle.send(409,"application/json","{\"erro\":\"excecao_invalida\"}");return;
++    }
++    pwmUltimoComando=seq;
++    restaurarSeguranca();
++    if(dur && (c=="0"||w=="0"||p=="0")){segContato=c=="1";segWifi=w=="1";segPrazo=p=="1";segInicio=millis();segDuracao=dur*1000;segExcecao=true;}
++    responderServosPwmStatus();return;
++  }
++  if(acao=="desabilitar_pwm"){
++    // Acao explicita do operador: cancelar sinais, sem enviar angulos.
++    pwmUltimoComando=seq;cancelarFilaTemporaria();
++    unificadoAtivo=false;unificadoPausado=false;
++    mandibulaLiberacaoConferida=true; // nao converter cancelamento em pausa com PWM
++    const bool pcaOff=desabilitarPwmCabeca(false); // nunca abrir I2C ausente
++    mandibulaLiberacaoConferida=false;
++    digitalWrite(GPIO_CABECA_HORIZONTAL,LOW);pinMode(GPIO_CABECA_HORIZONTAL,OUTPUT);
++    registrarEventoBancada(pcaOff?"cancelar_sinais_ok":"cancelar_sinais_pca_nao_confirmada");
++    if(!pcaOff){servidorControle.send(409,"application/json","{\"erro\":\"pca_off_nao_confirmado_gpio_sem_pwm\"}");return;}
++    responderServosPwmStatus();return;

@@ -1,0 +1,29 @@
+{
+  "version": "V5.29-MIC131427-2026-11-23",
+  "source_commit": "383111b",
+  "ota_return": 0,
+  "slot": "app0/0x10000",
+  "ota_state": 2,
+  "verification_readings": 3,
+  "pins": {
+    "bclk": 13,
+    "ws": 14,
+    "sd": 27
+  },
+  "microphone_active": false,
+  "captured_blocks": 0,
+  "pca_initialized": false,
+  "actuators_enabled": false,
+  "servo_last_command": 0,
+  "calibration_written_by_agent": false,
+  "calibration_revision_observed": 34,
+  "calibration_note": "Current SQLite revision34 differs from prior-task backup21 in arm rotation entries. No calibration writes or restoration performed in this task.",
+  "main_unchanged": true,
+  "tests_offline": 316,
+  "server_pid": 30632,
+  "http_health_panel_asset_microphone": 200,
+  "physical_capture": "PENDING explicit user panel test",
+  "audio_commands_sent": false,
+  "motor_commands_sent": false,
+  "serial_opened": false
+}

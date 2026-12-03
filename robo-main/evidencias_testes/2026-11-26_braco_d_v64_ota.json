@@ -1,0 +1,54 @@
+{
+  "source_commit": "951e152",
+  "app_sha256": "793fff454645773c5713de956b14eb74edc2c6dde0af530ec70d0c184520c36d",
+  "app_bytes": 1021712,
+  "espota_exit": 0,
+  "previous_boot": 3054725253,
+  "verification": [
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 308936376,
+      "reset_reason": 3,
+      "rssi_dbm": -57,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 308936376,
+      "reset_reason": 3,
+      "rssi_dbm": -55,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    },
+    {
+      "firmware": "V6.4-DIAGNOSTICO-LIMITES-DIREITO-2026-11-26",
+      "mac": "F4:2D:C9:6F:C2:10",
+      "slot": "app0",
+      "ota_estado": 2,
+      "boot_id": 308936376,
+      "reset_reason": 3,
+      "rssi_dbm": -55,
+      "armado": false,
+      "ativa": false,
+      "sessao": 0,
+      "ultimo_comando": 0,
+      "diagnostico_api": 1,
+      "limites_configuraveis_api": 1
+    }
+  ]
+}

@@ -1,0 +1,1214 @@
+{
+  "authorized": true,
+  "source_commit": "4f26317",
+  "app_sha256": "709b4d841c853156ac6624c55f3e3e18bec0daca72a6229f5f8e83fd7f7325c5",
+  "ota_return": 0,
+  "power_preparation": "user confirmed ESP on external5V only/noUSB; PCA whole/ALL servos including8V OFF",
+  "before": {
+    "maintenance": {
+      "firmware": "V5.26-TEMPOS-GLOBAIS-2026-11-19",
+      "mac": "F4:2D:C9:71:87:5C",
+      "uptime_ms": 248677,
+      "reset_reason": 1,
+      "slot_executado": "app1",
+      "slot_executado_offset": 1376256,
+      "slot_selecionado": "app1",
+      "slot_selecionado_offset": 1376256,
+      "ota_estado": 2,
+      "manutencao": true,
+      "atuadores_habilitados": false,
+      "pca_inicializada": false,
+      "posicao_e_apenas_referencia": true,
+      "armado": false,
+      "sessao": 0,
+      "ultimo_id": 0,
+      "tracking_id": 0,
+      "ganho_graus_pixel": 0.035,
+      "zona_morta_px": 35,
+      "janela_graus": 2,
+      "motivo": "boot_sem_atuadores",
+      "flash_bytes": 4194304,
+      "slot_atual_bytes": 1310720,
+      "slot_ota_bytes": 1310720,
+      "direito_h": {
+        "canal": 8,
+        "min": 67,
+        "max": 103,
+        "centro": 85,
+        "direita": 69,
+        "esquerda": 101,
+        "atual_comandado": 85,
+        "alvo": 85
+      },
+      "esquerdo_h": {
+        "canal": 4,
+        "min": 50,
+        "max": 101,
+        "centro": 70,
+        "direita": 50,
+        "esquerda": 93,
+        "atual_comandado": 70,
+        "alvo": 70
+      }
+    },
+    "pwm": {
+      "firmware": "V5.26-TEMPOS-GLOBAIS-2026-11-19",
+      "mac": "F4:2D:C9:71:87:5C",
+      "pwm_api": 2,
+      "boot_id": 2138315962,
+      "ultimo_comando": 0,
+      "atuadores_habilitados": false,
+      "estado_pwm": "desconhecido",
+      "canais_off_ultima_conferencia": 0,
+      "sessao_max_ms": 60000,
+      "duracoes_permitidas_s": [
+        15,
+        30,
+        60,
+        120,
+        300
+      ],
+      "corte_5v": false,
+      "escopo": "pca_sem_mandibula_sem_pescoco",
+      "mandibula_bloqueada": true,
+      "manual_api": 5,
+      "sessao_pwm": 0,
+      "manual_eixo": "nenhum",
+      "posicoes_comandadas": {
+        "bochecha_e": 90,
+        "bochecha_d": 90,
+        "sobrancelha_e": 80,
+        "sobrancelha_d": 75,
+        "testa_e": 84,
+        "testa_d": 137,
+        "olho_d_h": 85,
+        "olho_d_v": 100,
+        "olho_e_h": 70,
+        "olho_e_v": 90,
+        "labio": 5,
+        "palpebra_sup_e": 5,
+        "palpebra_inf_e": 45,
+        "palpebra_sup_d": 30,
+        "palpebra_inf_d": 10
+      },
+      "alvos": {
+        "bochecha_e": 90,
+        "bochecha_d": 90,
+        "sobrancelha_e": 80,
+        "sobrancelha_d": 75,
+        "testa_e": 84,
+        "testa_d": 137,
+        "olho_d_h": 85,
+        "olho_d_v": 100,
+        "olho_e_h": 70,
+        "olho_e_v": 90,
+        "labio": 5,
+        "palpebra_sup_e": 5,
+        "palpebra_inf_e": 45,
+        "palpebra_sup_d": 30,
+        "palpebra_inf_d": 10
+      },
+      "slider_api": 3,
+      "slider_ativo": false,
+      "velocidade_direta": true,
+      "slider_passo_ms": 100,
+      "slider_watchdog_ms": 1000,
+      "velocidade_min": 0,
+      "velocidade_max": 180,
+      "limites_pca": {
+        "bochecha_e": {
+          "min": 66,
+          "max": 110,
+          "neutro": 90
+        },
+        "bochecha_d": {
+          "min": 66,
+          "max": 110,
+          "neutro": 90
+        },
+        "sobrancelha_e": {
+          "min": 55,
+          "max": 100,
+          "neutro": 80
+        },
+        "sobrancelha_d": {
+          "min": 50,
+          "max": 95,
+          "neutro": 75
+        },
+        "testa_e": {
+          "min": 84,
+          "max": 105,
+          "neutro": 84
+        },
+        "testa_d": {
+          "min": 119,
+          "max": 137,
+          "neutro": 137
+        },
+        "olho_d_h": {
+          "min": 67,
+          "max": 103,
+          "neutro": 85
+        },
+        "olho_d_v": {
+          "min": 74,
+          "max": 127,
+          "neutro": 100
+        },
+        "olho_e_h": {
+          "min": 50,
+          "max": 101,
+          "neutro": 70
+        },
+        "olho_e_v": {
+          "min": 72,
+          "max": 113,
+          "neutro": 90
+        },
+        "labio": {
+          "min": 5,
+          "max": 15,
+          "neutro": 5
+        },
+        "palpebra_sup_e": {
+          "min": 0,
+          "max": 150,
+          "neutro": 5
+        },
+        "palpebra_inf_e": {
+          "min": 0,
+          "max": 100,
+          "neutro": 45
+        },
+        "palpebra_sup_d": {
+          "min": 0,
+          "max": 50,
+          "neutro": 30
+        },
+        "palpebra_inf_d": {
+          "min": 0,
+          "max": 50,
+          "neutro": 10
+        }
+      },
+      "externos_manual_api": 3,
+      "externo_manual": "nenhum",
+      "externos": {
+        "mandibula": {
+          "gpio": -1,
+          "canal_pca": 13,
+          "min": 115,
+          "max": 160,
+          "inicial": 160,
+          "ativo": false,
+          "atual_comandado": 125,
+          "alvo": 125
+        },
+        "pescoco_h": {
+          "gpio": 32,
+          "canal_pca": -1,
+          "min": 20,
+          "max": 90,
+          "inicial": 90,
+          "ativo": false,
+          "atual_comandado": 90,
+          "alvo": 90
+        }
+      },
+      "mandibula_protecao": {
+        "ativa": false,
+        "angulo": 125,
+        "motivo": "nenhum",
+        "pwm_mantido": false
+      },
+      "unificado": {
+        "api": 6,
+        "cancelamento_pwm_api": 1,
+        "ativo": false,
+        "pausado": false,
+        "velocidade": 10,
+        "retorno_automatico_mandibula": false,
+        "posicoes": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10,
+          "mandibula": 125,
+          "pescoco_h": 90
+        },
+        "alvos": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10,
+          "mandibula": 125,
+          "pescoco_h": 90
+        },
+        "fila_temporaria_api": 1,
+        "proxima_pose_pendente": false,
+        "max_escritas_ciclo": 4,
+        "escritas_ultimo_ciclo": 0,
+        "ciclo_max_us": 0,
+        "i2c_timeout_ms": 10,
+        "rssi_dbm": -23,
+        "mapa": {
+          "testa_d": {
+            "gpio": 25,
+            "canal_pca": -1
+          },
+          "pescoco_v": {
+            "gpio": -1,
+            "canal_pca": 9,
+            "calibrado": false,
+            "habilitado": false
+          }
+        }
+      },
+      "seguranca": {
+        "api": 2,
+        "excecao_ativa": false,
+        "contato": true,
+        "wifi": true,
+        "prazo": true,
+        "restante_ms": 0,
+        "sem_prazo": false,
+        "limites_sempre_ativos": true,
+        "parada_manual_sempre_ativa": true
+      }
+    }
+  },
+  "after": [
+    {
+      "maintenance": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "uptime_ms": 1367,
+        "reset_reason": 3,
+        "slot_executado": "app0",
+        "slot_executado_offset": 65536,
+        "slot_selecionado": "app0",
+        "slot_selecionado_offset": 65536,
+        "ota_estado": 2,
+        "manutencao": true,
+        "atuadores_habilitados": false,
+        "pca_inicializada": false,
+        "posicao_e_apenas_referencia": true,
+        "armado": false,
+        "sessao": 0,
+        "ultimo_id": 0,
+        "tracking_id": 0,
+        "ganho_graus_pixel": 0.035,
+        "zona_morta_px": 35,
+        "janela_graus": 2,
+        "motivo": "boot_sem_atuadores",
+        "flash_bytes": 4194304,
+        "slot_atual_bytes": 1310720,
+        "slot_ota_bytes": 1310720,
+        "direito_h": {
+          "canal": 8,
+          "min": 67,
+          "max": 103,
+          "centro": 85,
+          "direita": 69,
+          "esquerda": 101,
+          "atual_comandado": 85,
+          "alvo": 85
+        },
+        "esquerdo_h": {
+          "canal": 4,
+          "min": 50,
+          "max": 101,
+          "centro": 70,
+          "direita": 50,
+          "esquerda": 93,
+          "atual_comandado": 70,
+          "alvo": 70
+        }
+      },
+      "pwm": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "pwm_api": 2,
+        "boot_id": 171530139,
+        "ultimo_comando": 0,
+        "atuadores_habilitados": false,
+        "estado_pwm": "desconhecido",
+        "canais_off_ultima_conferencia": 0,
+        "sessao_max_ms": 60000,
+        "duracoes_permitidas_s": [
+          15,
+          30,
+          60,
+          120,
+          300
+        ],
+        "corte_5v": false,
+        "escopo": "pca_sem_mandibula_sem_pescoco",
+        "mandibula_bloqueada": true,
+        "manual_api": 5,
+        "sessao_pwm": 0,
+        "manual_eixo": "nenhum",
+        "posicoes_comandadas": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "alvos": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "slider_api": 3,
+        "slider_ativo": false,
+        "velocidade_direta": true,
+        "slider_passo_ms": 100,
+        "slider_watchdog_ms": 1000,
+        "velocidade_min": 0,
+        "velocidade_max": 180,
+        "limites_pca": {
+          "bochecha_e": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "bochecha_d": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "sobrancelha_e": {
+            "min": 55,
+            "max": 100,
+            "neutro": 80
+          },
+          "sobrancelha_d": {
+            "min": 50,
+            "max": 95,
+            "neutro": 75
+          },
+          "testa_e": {
+            "min": 84,
+            "max": 105,
+            "neutro": 84
+          },
+          "testa_d": {
+            "min": 119,
+            "max": 137,
+            "neutro": 137
+          },
+          "olho_d_h": {
+            "min": 67,
+            "max": 103,
+            "neutro": 85
+          },
+          "olho_d_v": {
+            "min": 74,
+            "max": 127,
+            "neutro": 100
+          },
+          "olho_e_h": {
+            "min": 50,
+            "max": 101,
+            "neutro": 70
+          },
+          "olho_e_v": {
+            "min": 72,
+            "max": 113,
+            "neutro": 90
+          },
+          "labio": {
+            "min": 5,
+            "max": 15,
+            "neutro": 5
+          },
+          "palpebra_sup_e": {
+            "min": 0,
+            "max": 150,
+            "neutro": 5
+          },
+          "palpebra_inf_e": {
+            "min": 0,
+            "max": 100,
+            "neutro": 45
+          },
+          "palpebra_sup_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 30
+          },
+          "palpebra_inf_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 10
+          }
+        },
+        "externos_manual_api": 3,
+        "externo_manual": "nenhum",
+        "externos": {
+          "mandibula": {
+            "gpio": -1,
+            "canal_pca": 13,
+            "min": 115,
+            "max": 160,
+            "inicial": 160,
+            "ativo": false,
+            "atual_comandado": 125,
+            "alvo": 125
+          },
+          "pescoco_h": {
+            "gpio": 32,
+            "canal_pca": -1,
+            "min": 20,
+            "max": 90,
+            "inicial": 90,
+            "ativo": false,
+            "atual_comandado": 90,
+            "alvo": 90
+          }
+        },
+        "mandibula_protecao": {
+          "ativa": false,
+          "angulo": 125,
+          "motivo": "nenhum",
+          "pwm_mantido": false
+        },
+        "unificado": {
+          "api": 7,
+          "cancelamento_pwm_api": 1,
+          "ativo": false,
+          "pausado": false,
+          "velocidade": 10,
+          "retorno_automatico_mandibula": false,
+          "posicoes": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "alvos": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "fila_temporaria_api": 1,
+          "proxima_pose_pendente": false,
+          "max_escritas_ciclo": 4,
+          "escritas_ultimo_ciclo": 0,
+          "ciclo_max_us": 0,
+          "i2c_timeout_ms": 10,
+          "rssi_dbm": -31,
+          "mapa": {
+            "testa_d": {
+              "gpio": 25,
+              "canal_pca": -1
+            },
+            "testa_e": {
+              "gpio": 33,
+              "canal_pca": -1
+            },
+            "pescoco_v": {
+              "gpio": -1,
+              "canal_pca": 10,
+              "calibrado": true,
+              "habilitado": true
+            }
+          }
+        },
+        "seguranca": {
+          "api": 2,
+          "excecao_ativa": false,
+          "contato": true,
+          "wifi": true,
+          "prazo": true,
+          "restante_ms": 0,
+          "sem_prazo": false,
+          "limites_sempre_ativos": true,
+          "parada_manual_sempre_ativa": true
+        }
+      }
+    },
+    {
+      "maintenance": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "uptime_ms": 2507,
+        "reset_reason": 3,
+        "slot_executado": "app0",
+        "slot_executado_offset": 65536,
+        "slot_selecionado": "app0",
+        "slot_selecionado_offset": 65536,
+        "ota_estado": 2,
+        "manutencao": true,
+        "atuadores_habilitados": false,
+        "pca_inicializada": false,
+        "posicao_e_apenas_referencia": true,
+        "armado": false,
+        "sessao": 0,
+        "ultimo_id": 0,
+        "tracking_id": 0,
+        "ganho_graus_pixel": 0.035,
+        "zona_morta_px": 35,
+        "janela_graus": 2,
+        "motivo": "boot_sem_atuadores",
+        "flash_bytes": 4194304,
+        "slot_atual_bytes": 1310720,
+        "slot_ota_bytes": 1310720,
+        "direito_h": {
+          "canal": 8,
+          "min": 67,
+          "max": 103,
+          "centro": 85,
+          "direita": 69,
+          "esquerda": 101,
+          "atual_comandado": 85,
+          "alvo": 85
+        },
+        "esquerdo_h": {
+          "canal": 4,
+          "min": 50,
+          "max": 101,
+          "centro": 70,
+          "direita": 50,
+          "esquerda": 93,
+          "atual_comandado": 70,
+          "alvo": 70
+        }
+      },
+      "pwm": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "pwm_api": 2,
+        "boot_id": 171530139,
+        "ultimo_comando": 0,
+        "atuadores_habilitados": false,
+        "estado_pwm": "desconhecido",
+        "canais_off_ultima_conferencia": 0,
+        "sessao_max_ms": 60000,
+        "duracoes_permitidas_s": [
+          15,
+          30,
+          60,
+          120,
+          300
+        ],
+        "corte_5v": false,
+        "escopo": "pca_sem_mandibula_sem_pescoco",
+        "mandibula_bloqueada": true,
+        "manual_api": 5,
+        "sessao_pwm": 0,
+        "manual_eixo": "nenhum",
+        "posicoes_comandadas": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "alvos": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "slider_api": 3,
+        "slider_ativo": false,
+        "velocidade_direta": true,
+        "slider_passo_ms": 100,
+        "slider_watchdog_ms": 1000,
+        "velocidade_min": 0,
+        "velocidade_max": 180,
+        "limites_pca": {
+          "bochecha_e": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "bochecha_d": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "sobrancelha_e": {
+            "min": 55,
+            "max": 100,
+            "neutro": 80
+          },
+          "sobrancelha_d": {
+            "min": 50,
+            "max": 95,
+            "neutro": 75
+          },
+          "testa_e": {
+            "min": 84,
+            "max": 105,
+            "neutro": 84
+          },
+          "testa_d": {
+            "min": 119,
+            "max": 137,
+            "neutro": 137
+          },
+          "olho_d_h": {
+            "min": 67,
+            "max": 103,
+            "neutro": 85
+          },
+          "olho_d_v": {
+            "min": 74,
+            "max": 127,
+            "neutro": 100
+          },
+          "olho_e_h": {
+            "min": 50,
+            "max": 101,
+            "neutro": 70
+          },
+          "olho_e_v": {
+            "min": 72,
+            "max": 113,
+            "neutro": 90
+          },
+          "labio": {
+            "min": 5,
+            "max": 15,
+            "neutro": 5
+          },
+          "palpebra_sup_e": {
+            "min": 0,
+            "max": 150,
+            "neutro": 5
+          },
+          "palpebra_inf_e": {
+            "min": 0,
+            "max": 100,
+            "neutro": 45
+          },
+          "palpebra_sup_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 30
+          },
+          "palpebra_inf_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 10
+          }
+        },
+        "externos_manual_api": 3,
+        "externo_manual": "nenhum",
+        "externos": {
+          "mandibula": {
+            "gpio": -1,
+            "canal_pca": 13,
+            "min": 115,
+            "max": 160,
+            "inicial": 160,
+            "ativo": false,
+            "atual_comandado": 125,
+            "alvo": 125
+          },
+          "pescoco_h": {
+            "gpio": 32,
+            "canal_pca": -1,
+            "min": 20,
+            "max": 90,
+            "inicial": 90,
+            "ativo": false,
+            "atual_comandado": 90,
+            "alvo": 90
+          }
+        },
+        "mandibula_protecao": {
+          "ativa": false,
+          "angulo": 125,
+          "motivo": "nenhum",
+          "pwm_mantido": false
+        },
+        "unificado": {
+          "api": 7,
+          "cancelamento_pwm_api": 1,
+          "ativo": false,
+          "pausado": false,
+          "velocidade": 10,
+          "retorno_automatico_mandibula": false,
+          "posicoes": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "alvos": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "fila_temporaria_api": 1,
+          "proxima_pose_pendente": false,
+          "max_escritas_ciclo": 4,
+          "escritas_ultimo_ciclo": 0,
+          "ciclo_max_us": 0,
+          "i2c_timeout_ms": 10,
+          "rssi_dbm": -32,
+          "mapa": {
+            "testa_d": {
+              "gpio": 25,
+              "canal_pca": -1
+            },
+            "testa_e": {
+              "gpio": 33,
+              "canal_pca": -1
+            },
+            "pescoco_v": {
+              "gpio": -1,
+              "canal_pca": 10,
+              "calibrado": true,
+              "habilitado": true
+            }
+          }
+        },
+        "seguranca": {
+          "api": 2,
+          "excecao_ativa": false,
+          "contato": true,
+          "wifi": true,
+          "prazo": true,
+          "restante_ms": 0,
+          "sem_prazo": false,
+          "limites_sempre_ativos": true,
+          "parada_manual_sempre_ativa": true
+        }
+      }
+    },
+    {
+      "maintenance": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "uptime_ms": 3621,
+        "reset_reason": 3,
+        "slot_executado": "app0",
+        "slot_executado_offset": 65536,
+        "slot_selecionado": "app0",
+        "slot_selecionado_offset": 65536,
+        "ota_estado": 2,
+        "manutencao": true,
+        "atuadores_habilitados": false,
+        "pca_inicializada": false,
+        "posicao_e_apenas_referencia": true,
+        "armado": false,
+        "sessao": 0,
+        "ultimo_id": 0,
+        "tracking_id": 0,
+        "ganho_graus_pixel": 0.035,
+        "zona_morta_px": 35,
+        "janela_graus": 2,
+        "motivo": "boot_sem_atuadores",
+        "flash_bytes": 4194304,
+        "slot_atual_bytes": 1310720,
+        "slot_ota_bytes": 1310720,
+        "direito_h": {
+          "canal": 8,
+          "min": 67,
+          "max": 103,
+          "centro": 85,
+          "direita": 69,
+          "esquerda": 101,
+          "atual_comandado": 85,
+          "alvo": 85
+        },
+        "esquerdo_h": {
+          "canal": 4,
+          "min": 50,
+          "max": 101,
+          "centro": 70,
+          "direita": 50,
+          "esquerda": 93,
+          "atual_comandado": 70,
+          "alvo": 70
+        }
+      },
+      "pwm": {
+        "firmware": "V5.27-VERTICAL10-2026-11-23",
+        "mac": "F4:2D:C9:71:87:5C",
+        "pwm_api": 2,
+        "boot_id": 171530139,
+        "ultimo_comando": 0,
+        "atuadores_habilitados": false,
+        "estado_pwm": "desconhecido",
+        "canais_off_ultima_conferencia": 0,
+        "sessao_max_ms": 60000,
+        "duracoes_permitidas_s": [
+          15,
+          30,
+          60,
+          120,
+          300
+        ],
+        "corte_5v": false,
+        "escopo": "pca_sem_mandibula_sem_pescoco",
+        "mandibula_bloqueada": true,
+        "manual_api": 5,
+        "sessao_pwm": 0,
+        "manual_eixo": "nenhum",
+        "posicoes_comandadas": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "alvos": {
+          "bochecha_e": 90,
+          "bochecha_d": 90,
+          "sobrancelha_e": 80,
+          "sobrancelha_d": 75,
+          "testa_e": 84,
+          "testa_d": 137,
+          "olho_d_h": 85,
+          "olho_d_v": 100,
+          "olho_e_h": 70,
+          "olho_e_v": 90,
+          "labio": 5,
+          "palpebra_sup_e": 5,
+          "palpebra_inf_e": 45,
+          "palpebra_sup_d": 30,
+          "palpebra_inf_d": 10
+        },
+        "slider_api": 3,
+        "slider_ativo": false,
+        "velocidade_direta": true,
+        "slider_passo_ms": 100,
+        "slider_watchdog_ms": 1000,
+        "velocidade_min": 0,
+        "velocidade_max": 180,
+        "limites_pca": {
+          "bochecha_e": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "bochecha_d": {
+            "min": 66,
+            "max": 110,
+            "neutro": 90
+          },
+          "sobrancelha_e": {
+            "min": 55,
+            "max": 100,
+            "neutro": 80
+          },
+          "sobrancelha_d": {
+            "min": 50,
+            "max": 95,
+            "neutro": 75
+          },
+          "testa_e": {
+            "min": 84,
+            "max": 105,
+            "neutro": 84
+          },
+          "testa_d": {
+            "min": 119,
+            "max": 137,
+            "neutro": 137
+          },
+          "olho_d_h": {
+            "min": 67,
+            "max": 103,
+            "neutro": 85
+          },
+          "olho_d_v": {
+            "min": 74,
+            "max": 127,
+            "neutro": 100
+          },
+          "olho_e_h": {
+            "min": 50,
+            "max": 101,
+            "neutro": 70
+          },
+          "olho_e_v": {
+            "min": 72,
+            "max": 113,
+            "neutro": 90
+          },
+          "labio": {
+            "min": 5,
+            "max": 15,
+            "neutro": 5
+          },
+          "palpebra_sup_e": {
+            "min": 0,
+            "max": 150,
+            "neutro": 5
+          },
+          "palpebra_inf_e": {
+            "min": 0,
+            "max": 100,
+            "neutro": 45
+          },
+          "palpebra_sup_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 30
+          },
+          "palpebra_inf_d": {
+            "min": 0,
+            "max": 50,
+            "neutro": 10
+          }
+        },
+        "externos_manual_api": 3,
+        "externo_manual": "nenhum",
+        "externos": {
+          "mandibula": {
+            "gpio": -1,
+            "canal_pca": 13,
+            "min": 115,
+            "max": 160,
+            "inicial": 160,
+            "ativo": false,
+            "atual_comandado": 125,
+            "alvo": 125
+          },
+          "pescoco_h": {
+            "gpio": 32,
+            "canal_pca": -1,
+            "min": 20,
+            "max": 90,
+            "inicial": 90,
+            "ativo": false,
+            "atual_comandado": 90,
+            "alvo": 90
+          }
+        },
+        "mandibula_protecao": {
+          "ativa": false,
+          "angulo": 125,
+          "motivo": "nenhum",
+          "pwm_mantido": false
+        },
+        "unificado": {
+          "api": 7,
+          "cancelamento_pwm_api": 1,
+          "ativo": false,
+          "pausado": false,
+          "velocidade": 10,
+          "retorno_automatico_mandibula": false,
+          "posicoes": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "alvos": {
+            "bochecha_e": 90,
+            "bochecha_d": 90,
+            "sobrancelha_e": 80,
+            "sobrancelha_d": 75,
+            "testa_e": 84,
+            "testa_d": 137,
+            "olho_d_h": 85,
+            "olho_d_v": 100,
+            "olho_e_h": 70,
+            "olho_e_v": 90,
+            "labio": 5,
+            "palpebra_sup_e": 5,
+            "palpebra_inf_e": 45,
+            "palpebra_sup_d": 30,
+            "palpebra_inf_d": 10,
+            "mandibula": 125,
+            "pescoco_h": 90,
+            "pescoco_v": -1
+          },
+          "fila_temporaria_api": 1,
+          "proxima_pose_pendente": false,
+          "max_escritas_ciclo": 4,
+          "escritas_ultimo_ciclo": 0,
+          "ciclo_max_us": 0,
+          "i2c_timeout_ms": 10,
+          "rssi_dbm": -32,
+          "mapa": {
+            "testa_d": {
+              "gpio": 25,
+              "canal_pca": -1
+            },
+            "testa_e": {
+              "gpio": 33,
+              "canal_pca": -1
+            },
+            "pescoco_v": {
+              "gpio": -1,
+              "canal_pca": 10,
+              "calibrado": true,
+              "habilitado": true
+            }
+          }
+        },
+        "seguranca": {
+          "api": 2,
+          "excecao_ativa": false,
+          "contato": true,
+          "wifi": true,
+          "prazo": true,
+          "restante_ms": 0,
+          "sem_prazo": false,
+          "limites_sempre_ativos": true,
+          "parada_manual_sempre_ativa": true
+        }
+      }
+    }
+  ],
+  "motor_commands_sent": false,
+  "serial_opened": false,
+  "no_new_full_flash_readback": true
+}

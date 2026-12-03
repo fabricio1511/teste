@@ -1,0 +1,120 @@
+--- firmware/tronco/ROBERTAO_TRONCO_V6_3_AMPLITUDE_2026_11_18/bancada_tronco.h
++++ firmware/tronco/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19/bancada_tronco.h
+@@ -2 +2 @@
+-// Contrato de bancada: uma unica saida ativa; sem biblioteca de movimentos na ESP32.
++// Contrato padrao: seis saidas coordenadas; sem biblioteca de movimentos na ESP32.
+@@ -7 +7 @@
+-constexpr char TRONCO_FIRMWARE[]="V6.3-AMPLITUDE-TRONCO-2026-11-18";
++constexpr char TRONCO_FIRMWARE[]="V6.4-PADRAO-TRONCO-2026-11-19";
+@@ -13 +13,4 @@
+-int BANC_MIN[6]={178,178,178,178,127,93},BANC_MAX[6]={180,180,180,180,131,97};
++int BANC_MIN[6]={120,120,90,90,105,0},BANC_MAX[6]={180,180,180,180,150,180};
++int BANC_CENTER[6]={180,180,180,180,129,95},BANC_INITIAL[6]={180,180,180,180,129,95};
++bool segContato=true,segWifi=true,segPrazo=true;
++uint32_t normalLast[6]={0},normalResto[6]={0};
+@@ -37 +40 @@
+- bloquearOE();
++ if(!armado)bloquearOE();
+@@ -56,4 +59,2 @@
+- if(!autorizarAlteracao())return;
+- cuidarBancada(millis());
+- uint32_t boot,seq,sessao,id=0,angle=0,speed=1,dur=60,amp=2;
+- const String acao=http.arg("acao");
++ if(!autorizarAlteracao())return;cuidarBancada(millis());
++ uint32_t boot,seq,sessao,speed=1,dur=60;String acao=http.arg("acao");
+@@ -61,4 +62,4 @@
+- if(acao=="desabilitar_pwm"){
+-  bancComando=seq;desabilitarSaidas();bancMotivo="cancelamento_manual";
+-  if(bancCanaisOff!=16){erroBancada(503,"pca_off_nao_confirmado_oe_bloqueado");return;}
+-  respostaBancada();return;
++ if(acao=="seguranca"){
++  String c=http.arg("seg_contato"),w=http.arg("seg_wifi"),p=http.arg("seg_prazo");
++  if((c!="0"&&c!="1")||(w!="0"&&w!="1")||(p!="0"&&p!="1")){erroBancada(422,"seguranca_invalida");return;}
++  segContato=c=="1";segWifi=w=="1";segPrazo=p=="1";bancComando=seq;respostaBancada();return;
+@@ -65,0 +67 @@
++ if(acao=="desabilitar_pwm"){bancComando=seq;desabilitarSaidas();bancMotivo="cancelamento_manual";if(bancCanaisOff!=16){erroBancada(503,"pca_off_nao_confirmado_oe_bloqueado");return;}respostaBancada();return;}
+@@ -67,3 +69 @@
+- if(acao!="habilitar"&&http.hasArg("amplitude_graus")){erroBancada(422,"amplitude_somente_na_liberacao");return;}
+- if(acao!="habilitar"&&acao!="alvos"&&acao!="contato"){erroBancada(400,"acao_invalida");return;}
+- if(!numeroBancada(http.arg("eixo"),id)||id>=6||!numeroBancada(http.arg("velocidade"),speed)||speed<1||speed>5){erroBancada(422,"eixo_ou_velocidade");return;}
++ if(!numeroBancada(http.arg("velocidade"),speed)||speed<1||speed>180){erroBancada(422,"velocidade_invalida");return;}
+@@ -71,16 +71,5 @@
+-  const Eixo &cal=eixos[id];const uint32_t maxAmp=max(cal.neutro-cal.minimo,cal.maximo-cal.neutro);
+-  if((http.hasArg("amplitude_graus")&&!numeroBancada(http.arg("amplitude_graus"),amp))||amp<1||amp>maxAmp){erroBancada(422,"amplitude_fora_dos_limites_calibrados");return;}
+-  const int novoMin=janelaMin(cal.minimo,cal.neutro,amp),novoMax=janelaMax(cal.maximo,cal.neutro,amp);
+-  if(http.arg("confirmacao")!="TRONCO_UM_EIXO_CONFERIDO"||!numeroBancada(http.arg("duracao_s"),dur)||(dur!=15&&dur!=30&&dur!=60)){erroBancada(409,"conferencia_ou_prazo");return;}
+-  if(armado){
+-   if(!bancPausada||bancEixo!=int(id)||eixos[id].atual<novoMin||eixos[id].atual>novoMax){erroBancada(409,"encerre_antes_de_trocar_eixo");return;}
+-   if(!verificarPCAParaComando()){erroBancada(503,"falha_pca");return;}
+-   BANC_MIN[id]=novoMin;BANC_MAX[id]=novoMax;BANC_AMPLITUDE[id]=amp;
+-  }else{
+-   if(!iniciarPcaBancada()){erroBancada(503,"pca_ausente_ou_travada");return;}
+-   bloquearOE();bancCanaisOff=fullOffTronco();zerarEstadoEixos();
+-   bancEixo=int(id);BANC_MIN[id]=novoMin;BANC_MAX[id]=novoMax;BANC_AMPLITUDE[id]=amp;
+-   if(bancCanaisOff!=16||!dentroBancada(id,eixos[id].neutro)||!escreverAngulo(eixos[id],eixos[id].neutro)){desabilitarSaidas();erroBancada(503,"falha_habilitacao");return;}
+-   eixos[id].atual=eixos[id].destino=eixos[id].neutro;
+-   if(!verificarPCAParaComando()){erroBancada(503,"falha_pca");return;}
+-   armado=true;bancEixo=int(id);liberarOE();
++  if(http.arg("confirmacao")!="TRONCO_COMPLETO_CONFERIDO"||!numeroBancada(http.arg("duracao_s"),dur)||(dur!=15&&dur!=30&&dur!=60&&dur!=120&&dur!=300)||(armado&&!bancPausada)){erroBancada(409,"conferencia_ou_sessao");return;}
++  int lo[6],hi[6],center[6],initial[6];
++  for(int i=0;i<6;++i){uint32_t a,b,c,d;
++   if(!numeroBancada(http.arg("lo_"+String(i)),a)||!numeroBancada(http.arg("hi_"+String(i)),b)||!numeroBancada(http.arg("ce_"+String(i)),c)||!numeroBancada(http.arg("in_"+String(i)),d)||a<uint32_t(eixos[i].minimo)||b>uint32_t(eixos[i].maximo)||a>b||c<a||c>b||d<a||d>b||(armado&&(eixos[i].atual<int(a)||eixos[i].atual>int(b)))){erroBancada(422,"calibracao_invalida");return;}
++   lo[i]=a;hi[i]=b;center[i]=c;initial[i]=d;
+@@ -88 +77,9 @@
+-  ++bancSessao;bancInicio=bancContato=bancUltimo=millis();bancFracao=0;bancDuracao=dur*1000;bancVelocidade=speed;bancAtiva=true;bancPausada=false;bancMotivo="nenhum";bancComando=seq;respostaBancada();return;
++  const bool resume=armado;
++  if(!iniciarPcaBancada()){erroBancada(503,"pca_ausente_ou_travada");return;}
++  if(!resume){bloquearOE();bancCanaisOff=fullOffTronco();zerarEstadoEixos();if(bancCanaisOff!=16){erroBancada(503,"falha_habilitacao");return;}}
++  for(int i=0;i<6;++i){BANC_MIN[i]=lo[i];BANC_MAX[i]=hi[i];BANC_CENTER[i]=center[i];BANC_INITIAL[i]=initial[i];
++   if(!resume){if(!escreverAngulo(eixos[i],initial[i])){desabilitarSaidas();erroBancada(503,"falha_habilitacao");return;}eixos[i].atual=initial[i];}
++   eixos[i].destino=eixos[i].atual;normalLast[i]=millis();normalResto[i]=0;
++  }
++  if(!verificarPCAParaComando()){erroBancada(503,"falha_pca");return;}
++  armado=true;bancEixo=-1;liberarOE();++bancSessao;bancInicio=bancContato=millis();bancDuracao=dur*1000;bancVelocidade=speed;bancAtiva=true;bancPausada=false;bancMotivo="nenhum";bancComando=seq;respostaBancada();return;
+@@ -90,3 +87,3 @@
+- if(!armado||!bancAtiva||bancEixo!=int(id)){erroBancada(409,"eixo_nao_liberado");return;}
+- for(int i=0;i<6;++i)if(http.hasArg("t_"+String(i))&&(acao=="contato"||i!=int(id))){erroBancada(422,"somente_o_eixo_liberado");return;}
+- if(acao=="alvos"&&(!numeroBancada(http.arg("t_"+String(id)),angle)||!dentroBancada(id,angle)||angle<uint32_t(eixos[id].minimo)||angle>uint32_t(eixos[id].maximo))){erroBancada(422,"fora_da_faixa_de_bancada");return;}
++ if((acao!="alvos"&&acao!="contato")||!armado||!bancAtiva){erroBancada(409,"controle_inativo");return;}
++ int targets[6];bool present[6];
++ for(int i=0;i<6;++i){uint32_t v;present[i]=http.hasArg("t_"+String(i));if(present[i]&&(acao=="contato"||!numeroBancada(http.arg("t_"+String(i)),v)||!dentroBancada(i,int(v)))){erroBancada(422,"alvo_invalido");return;}targets[i]=present[i]?int(v):eixos[i].destino;}
+@@ -94,3 +91 @@
+- bancComando=seq;bancContato=millis();bancVelocidade=speed;
+- if(acao=="alvos")eixos[id].destino=angle;
+- respostaBancada();
++ bancComando=seq;bancContato=millis();bancVelocidade=speed;for(int i=0;i<6;++i)if(present[i])eixos[i].destino=targets[i];respostaBancada();
+@@ -101,7 +96,4 @@
+- if(WiFi.status()!=WL_CONNECTED){pausarBancada("perda_wifi");return;}
+- if(uint32_t(agora-bancContato)>=1000){pausarBancada("perda_contato");return;}
+- if(uint32_t(agora-bancInicio)>=bancDuracao){pausarBancada("prazo_sessao");return;}
+- Eixo &e=eixos[bancEixo];
+- const uint64_t credit=uint64_t(uint32_t(agora-bancUltimo))*bancVelocidade+bancFracao;
+- bancUltimo=agora;bancFracao=credit%1000;const int passos=min(int(credit/1000),abs(e.destino-e.atual));
+- if(passos){const int novo=e.atual+(e.destino>e.atual?passos:-passos);if(!dentroBancada(bancEixo,novo)||!escreverAngulo(e,novo)){travarPorFalhaPCA();return;}e.atual=novo;}
++ if(segWifi&&WiFi.status()!=WL_CONNECTED){pausarBancada("perda_wifi");return;}
++ if(segContato&&uint32_t(agora-bancContato)>=1000){pausarBancada("perda_contato");return;}
++ if(segPrazo&&uint32_t(agora-bancInicio)>=bancDuracao){pausarBancada("prazo_sessao");return;}
++ for(int i=0;i<6;++i){Eixo &e=eixos[i];uint64_t credit=uint64_t(uint32_t(agora-normalLast[i]))*bancVelocidade+normalResto[i];normalLast[i]=agora;normalResto[i]=credit%1000;int step=min(int(credit/1000),abs(e.destino-e.atual));if(step){int v=e.atual+(e.destino>e.atual?step:-step);if(!dentroBancada(i,v)||!escreverAngulo(e,v)){travarPorFalhaPCA();return;}e.atual=v;}yield();}
+@@ -110 +102,2 @@
+- s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":2,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":true";
++ s+=String(",\"firmware\":\"")+TRONCO_FIRMWARE+"\",\"mac\":\""+WiFi.macAddress()+"\",\"bancada_api\":3,\"boot_id\":"+bancBoot+",\"sessao_pwm\":"+bancSessao+",\"sessao\":"+bancSessao+",\"ultimo_comando\":"+bancComando+",\"eixo_ativo\":"+bancEixo+",\"ativa\":"+(bancAtiva?"true":"false")+",\"pausada\":"+(bancPausada?"true":"false")+",\"motivo\":\""+bancMotivo+"\",\"pwm_off_confirmados\":"+bancCanaisOff+",\"velocidade\":"+bancVelocidade+",\"watchdog_ms\":1000,\"prazo_ms\":"+bancDuracao+",\"somente_bancada\":false,\"modo_padrao\":true";
++ s+=String(",\"seguranca\":{\"api\":1,\"contato\":")+(segContato?"true":"false")+",\"wifi\":"+(segWifi?"true":"false")+",\"prazo\":"+(segPrazo?"true":"false")+"}";
+--- firmware/tronco/ROBERTAO_TRONCO_V6_3_AMPLITUDE_2026_11_18/ROBERTAO_TRONCO_V6_3_AMPLITUDE_2026_11_18.ino
++++ firmware/tronco/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19/ROBERTAO_TRONCO_V6_4_PADRAO_2026_11_19.ino
+@@ -11 +11 @@
+-// ROBERTAO TRONCO V6.3 BANCADA - derivado do V6.1 recebido em18/11/2026.
++// ROBERTAO TRONCO V6.4 PADRAO - derivado do V6.1 recebido em18/11/2026.
+@@ -17,2 +17,2 @@
+-// Habilitacao individual explicita; primeira referencia pode causar salto.
+-// Amplitude selecionavel no neutro (padrao2), sempre dentro da calibracao; velocidade1-5, watchdog1s.
++// Habilitacao dos seis canais explicita; primeira referencia pode causar salto.
++// Faixas reais com calibracao no Python; velocidade1-180. Tempos ativos por padrao, suspensao autenticada.
+@@ -241 +241 @@
+-  if(bancEixo<0||bancEixo>=QUANTIDADE_EIXOS||&e!=&eixos[bancEixo]||!dentroBancada(bancEixo,angulo))return false;
++  const int index=int(&e-eixos);if(!dentroBancada(index,angulo))return false;
+@@ -450 +450 @@
+-    s += ",\"amplitude\":"+String(BANC_AMPLITUDE[i])+",\"teste_min\":"+String(BANC_MIN[i])+",\"teste_max\":"+String(BANC_MAX[i]);
++    s += ",\"centro_configurado\":"+String(BANC_CENTER[i])+",\"inicial_configurado\":"+String(BANC_INITIAL[i])+",\"amplitude\":"+String(BANC_AMPLITUDE[i])+",\"teste_min\":"+String(BANC_MIN[i])+",\"teste_max\":"+String(BANC_MAX[i]);
+@@ -606 +606 @@
+-  Serial.println("TRONCO V6.3 BANCADA: um eixo, amplitude ajustavel, velocidade1-5, watchdog1s");
++  Serial.println("TRONCO V6.4 PADRAO: seis eixos, limites reais, velocidade1-180, watchdog1s por padrao");

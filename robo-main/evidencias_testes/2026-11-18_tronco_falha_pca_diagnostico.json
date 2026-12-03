@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-18",
+  "firmware": "V6.3-AMPLITUDE-TRONCO-2026-11-18",
+  "mac": "28:05:A5:30:D1:34",
+  "url": "http://192.168.3.110",
+  "initial": {
+    "boot_id": 276171585,
+    "pca_online": false,
+    "falha_pca_travada": true,
+    "armado": false,
+    "ativa": false,
+    "ultimo_comando": 0,
+    "sessao": 0,
+    "motivo": "falha_pca"
+  },
+  "power_report": "user confirmed VCC from3V3 on, only V+ off",
+  "user_reset": "user pressed EN/RESET, servo power remains off",
+  "final": {
+    "boot_id": 1013349446,
+    "pca_online": false,
+    "falha_pca_travada": false,
+    "armado": false,
+    "ativa": false,
+    "ultimo_comando": 0,
+    "sessao": 0,
+    "motivo": "manutencao"
+  },
+  "network_state": "connected",
+  "panel_can_control": true,
+  "physical_cause": "UNCONFIRMED",
+  "pca_i2c_probe_by_agent": false,
+  "motor_commands_sent_by_agent": false,
+  "firmware_upload_or_tool_reset": false,
+  "tests_passed": 229,
+  "server_pid": 25536
+}

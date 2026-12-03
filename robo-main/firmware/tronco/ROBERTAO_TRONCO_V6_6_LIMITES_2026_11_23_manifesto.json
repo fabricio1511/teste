@@ -1,0 +1,51 @@
+{
+  "version": "V6.6-LIMITES-TRONCO-2026-11-23",
+  "status": "INSTALADO_OTA_FONTE5V_VERIFICADO_SEM_MOVIMENTOS",
+  "mac": "28:05:A5:30:D1:34",
+  "last_known_ip": "192.168.3.110",
+  "planned_slot": "app1/0x150000",
+  "slot_bytes": 1310720,
+  "rollback": "V6.5/app0",
+  "ota_port": 3232,
+  "app_path": "firmware\\tronco\\artefatos_locais\\tronco_v66_limites\\ROBERTAO_TRONCO_V6_6_LIMITES_2026_11_23.ino.bin",
+  "app_bytes": 1027696,
+  "app_sha256": "aa441741ca5697b965ef8f2472d51aa053795e5a3aadbb75358c1ebdbc40fa04",
+  "compile": "PASS core3.3.12",
+  "tests_offline": 294,
+  "recheck_required": true,
+  "motor_commands_sent": false,
+  "original_defaults_preserved": true,
+  "boot": "maintenance without PCA/PWM; trunk OE blocked",
+  "configurable_limits_api": 1,
+  "command_space": [
+    0,
+    180
+  ],
+  "sources": {
+    "bancada_tronco.h": "183fe1e5b04ed852484e5527e13d17b2e72e6942db0af3121757b989c9142853",
+    "config_local.example.h": "57e5e5eabb07fbf97e755769407cdae10f3ce3d35c6ec7b4b0d5b7a719a4a38f",
+    "ROBERTAO_TRONCO_V6_6_LIMITES_2026_11_23.ino": "c50d16e5ea9f5b463895756c9581fd22ca5299bb2a4d495d28e17991b7da2c30"
+  },
+  "upload_authorized": true,
+  "power_policy": "ESP external5V only, noUSB; PCA VCC/V+ and ALL servo sources OFF; boot maintenance required",
+  "installation": {
+    "slot": "app1",
+    "offset": 1376256,
+    "power": "external5V, noUSB; all servo/PCA supplies off confirmed by user",
+    "panel": {
+      "can_control": true,
+      "standard_mode": true,
+      "speed_min": 0,
+      "speed_max": 180,
+      "firmware": "V6.6-LIMITES-TRONCO-2026-11-23",
+      "slot": "app1",
+      "configurable_limits_api": 1,
+      "armed": false,
+      "active": false,
+      "commands": 0
+    },
+    "motor_commands_sent": false,
+    "no_new_flash_readback": true,
+    "backups": "existing selective; no completed full4MB dump"
+  }
+}

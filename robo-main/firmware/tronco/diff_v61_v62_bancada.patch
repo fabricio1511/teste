@@ -1,0 +1,139 @@
+--- V6.1_received_redacted.ino
++++ ROBERTAO_TRONCO_V6_2_BANCADA_2026_11_18.ino
+@@ -1,0 +2,2 @@
++#include "config_local.h"
++#include <esp_ota_ops.h>
+@@ -9,31 +11,11 @@
+-// ============================================================================
+-// ROBERTAO - TRONCO V6.1 CONTROLE OPERACIONAL (18/11/2026)
+-// ESP32 + PCA9685 + Monitor Serial + API HTTP local + ArduinoOTA
+-// APENAS FIRMWARE DE CONTROLE DO TRONCO. NENHUMA IA EXECUTADA NA ESP32.
+-//
+-// BASE: V5 de 17/11/2026, cujos seis servos foram testados com sucesso
+-// pelo operador. Os angulos, canais, 50 Hz, 25 MHz nominais e conversao
+-// ESP32Servo 544..2400 us FORAM PRESERVADOS. Nao se usam pulsos livres.
+-//
+-// ATENCAO A FALHA ENCONTRADA NA BANCADA:
+-// Havia MAU CONTATO NO FIO DE ALIMENTACAO DA PCA, causando ligamentos/
+-// desligamentos e pulsos anormais. CORRIJA A FIAÇÃO FISICA DEFINITIVAMENTE.
+-// NENHUM SOFTWARE GARANTE PROTECAO CONTRA MAU CONTATO/BROWNOUT, NEM SUBSTITUI
+-// CHAVE FISICA DE DESLIGAMENTO, FONTE ADEQUADA E INTERTRAVAMENTO ELETRICO.
+-//
+-// BOOT SEGURO: OE HIGH + FULL_OFF; SEM PWM ate comando '0' ou 'g'.
+-// PRIMEIRO '0' (ou 'g') ARMA TODOS OS SEIS SERVOS NOS NEUTROS CALIBRADOS.
+-// Essa PRIMEIRA habilitacao PODE CAUSAR SALTO (nao ha encoder de posicao).
+-// '1'..'8' exigem armamento previo. 'z' corta o PWM, podendo soltar a carga.
+-// 'x' congela destinos, mas PWM continua ativo (NAO e parada de emergencia).
+-// OTA e atendido APENAS com PWM DESABILITADO (use 'z', com tronco apoiado).
+-//
+-// API DE COMANDOS PARA PAINEL EXTERNO (SEM IA):
+-// GET  /health
+-// GET  /api/status
+-// GET  /api/comandos
+-// POST /api/comando  (form n=0..8 OU cmd=0..8,a,b,c,d,e,f,t,u,r,l,g,x,z)
+-// Header obrigatorio para POST: X-Robertao-Token: <TOKEN_API>
+-// API no HTTP porta 80 SOMENTE NA REDE LOCAL; sem TLS. Nao publicar na internet.
+-// Configure um token forte. Se nao configurado, POST fica BLOQUEADO.
+-// ============================================================================
++// ROBERTAO TRONCO V6.2 BANCADA - derivado do V6.1 recebido em18/11/2026.
++// Calibracao/PCA preservadas; afirmacoes de testes do arquivo original sao
++// referencia do remetente, nao prova de teste fisico desta versao.
++// Mesmo padrao HTTP da cabeca: X-Robertao-Token, boot/sessao/sequencia,
++// /api/servos/status, /api/manutencao/status e /api/manual/controle.
++// Manutencao no boot: OE HIGH, sem I2C e sem angulos automaticos.
++// Habilitacao individual explicita; primeira referencia pode causar salto.
++// Pequena faixa neutro +/-2 (recortada), velocidade1-5, watchdog local1s.
++// Serial: s/m/w diagnostico; x pausa; z cancela sinais. Extremos bloqueados.
++// Sequencias e biblioteca ficam no Python. Nenhuma IA ou movimento salvo aqui.
++// Nao substitui apoio mecanico nem corte fisico da potencia dos servos.
+@@ -42,4 +24,4 @@
+-const char WIFI_SSID[]  = "<PRIVATE_OR_PLACEHOLDER>";
+-const char WIFI_SENHA[] = "<PRIVATE_OR_PLACEHOLDER>";
+-const char OTA_SENHA[]  = "<PRIVATE_OR_PLACEHOLDER>";
+-const char TOKEN_API[]  = "<PRIVATE_OR_PLACEHOLDER>";
++const char WIFI_SSID[]  = ROBERTAO_WIFI_SSID;
++const char WIFI_SENHA[] = ROBERTAO_WIFI_SENHA;
++const char OTA_SENHA[]  = ROBERTAO_OTA_SENHA;
++const char TOKEN_API[]  = ROBERTAO_TOKEN_API;
+@@ -177,0 +160,2 @@
++#include "bancada_tronco.h"
++
+@@ -191,0 +176 @@
++  bancCanaisOff=0;
+@@ -194 +179 @@
+-  for (uint8_t ch = 0; ch < 16; ++ch) pca.setPWM(ch, 0, 4096);
++  bancCanaisOff = fullOffTronco();
+@@ -200 +185 @@
+-  zerarEstadoEixos();
++  zerarEstadoEixos();bancAtiva=false;bancPausada=false;bancEixo=-1;
+@@ -214 +199 @@
+-  falhaPCATravada = true;
++  falhaPCATravada = true;bancAtiva=false;bancPausada=false;bancMotivo="falha_pca";
+@@ -255,0 +241 @@
++  if(bancEixo<0||bancEixo>=QUANTIDADE_EIXOS||&e!=&eixos[bancEixo]||!dentroBancada(bancEixo,angulo))return false;
+@@ -267,0 +254,2 @@
++  return erro(423,"Bancada individual: habilite um eixo pelo painel");
++  // Rotina original preservada abaixo; indisponivel nesta versao de testes.
+@@ -361,0 +350,2 @@
++  if(cmd=='x'||cmd=='X'){pausarBancada("parada_serial_http");return sucesso("Pausado com PWM mantido");}
++  if(cmd!='z'&&cmd!='Z')return erro(423,"Extremos bloqueados: use bancada individual do painel");
+@@ -440 +430 @@
+-  s += "{\"versao\":\"V6.1\",\"hostname\":\"robertao-tronco\"";
++  s += "{\"versao\":\"V6.2\",\"hostname\":\"robertao-tronco\"";
+@@ -459,0 +450 @@
++    s += ",\"teste_min\":"+String(BANC_MIN[i])+",\"teste_max\":"+String(BANC_MAX[i]);
+@@ -462 +453 @@
+-  s += "]}";
++  s += "]";statusBancada(s);s+="}";
+@@ -517,11 +508 @@
+-    http.send(200, "application/json; charset=utf-8",
+-      "{\"0\":\"neutro/armar\",\"1\":\"rotacao_direita_180\","
+-      "\"2\":\"rotacao_esquerda_0\",\"3\":\"inclinacao_direita_150\","
+-      "\"4\":\"inclinacao_esquerda_105\",\"5\":\"lateral_direito_120\","
+-      "\"6\":\"lateral_esquerdo_120\",\"7\":\"frontal_direito_90\","
+-      "\"8\":\"frontal_esquerdo_90\",\"a\":\"lateral_direito_neutro\","
+-      "\"b\":\"lateral_esquerdo_neutro\",\"c\":\"frontal_direito_neutro\","
+-      "\"d\":\"frontal_esquerdo_neutro\",\"e\":\"laterais_neutros\","
+-      "\"f\":\"frontais_neutros\",\"t\":\"rotacao_centro_95\","
+-      "\"u\":\"inclinacao_centro_129\",\"g\":\"armar/neutro\","
+-      "\"x\":\"congelar_rampas\",\"z\":\"desabilitar_pwm\"}");
++    http.send(200,"application/json","{\"modo\":\"bancada_individual\",\"controle\":\"/api/manual/controle\",\"extremos_bloqueados\":true}");
+@@ -529 +510,4 @@
+-  http.on("/api/comando", HTTP_POST, rotaComando);
++  // POST legado n/cmd nao e registrado nesta bancada; somente protocolo da cabeca.
++  http.on("/api/manual/controle",HTTP_POST,receberBancada);
++  http.on("/api/servos/status",HTTP_GET,respostaBancada);
++  http.on("/api/manutencao/status",HTTP_GET,respostaBancada);
+@@ -622 +606,3 @@
+-  Serial.println("=== ROBERTAO TRONCO V6.1 - SERIAL + HTTP + OTA ===");
++  Serial.println("TRONCO V6.2 BANCADA: um eixo, neutro +/-2, velocidade1-5, watchdog1s");
++  Serial.println("Serial: s/m/w diagnostico; x pausa; z cancela sinais. Outros movimentos bloqueados.");
++  return; // Ajuda operacional original abaixo para referencia da migracao
+@@ -646,0 +633 @@
++    if(!pcaInicializada){Serial.println("PCA nao inicializada: manutencao; somente habilitacao explicita abre I2C.");return;}
+@@ -668,16 +655 @@
+-  Wire.begin(I2C_SDA, I2C_SCL);
+-  Wire.setClock(100000);
+-  Wire.setTimeOut(15);
+-
+-  if (pca.begin()) {
+-    pcaInicializada = true;
+-    pcaOnline = true;
+-    pca.setOscillatorFrequency(PCA_OSCILADOR_HZ);
+-    pca.setPWMFreq(PWM_FREQUENCIA_HZ);
+-    prescalePCAConfigurado = pca.readPrescale();
+-    desligarPwmPCA();
+-    if (!testarACKPCA()) travarPorFalhaPCA();
+-  } else {
+-    Serial.println("PCA AUSENTE! PWM bloqueado ate verificar e reiniciar.");
+-    travarPorFalhaPCA();
+-  }
++  // Manutencao: sem abrir I2C/inicializar PCA. Rede e OTA independentes.
+@@ -699 +671 @@
+-  Serial.println("PRONTO: PWM OFF. Primeiro '0' arma neutros; NAO HA MOVIMENTO AUTOMATICO.");
++  Serial.println("PRONTO: manutencao sem I2C/PWM. Habilitacao individual somente pelo painel.");
+@@ -713,2 +685,2 @@
+-  atualizarMovimentos(agora);
+-}
++  cuidarBancada(millis()); // substitui apenas o produtor de rampas nesta bancada
++}
